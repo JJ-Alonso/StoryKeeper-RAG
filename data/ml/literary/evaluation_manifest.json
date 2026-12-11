@@ -1,0 +1,176 @@
+{
+  "experiment_version": "1.0",
+  "source_type": "literary",
+  "selection_method": "Annotated chapters selected before model evaluation",
+  "independently_reviewed": false,
+  "embedding_model": "nomic-embed-text",
+  "chunk_size": 900,
+  "chunk_overlap": 150,
+  "top_k": 4,
+  "work_count": 4,
+  "fact_count": 40,
+  "scene_count": 160,
+  "chapter_count": 15,
+  "chunk_count": 555,
+  "compatible": 80,
+  "contradictory": 80,
+  "works": [
+    {
+      "source_work": "don_quijote",
+      "annotation_path": "annotations/don_quijote.json",
+      "annotation_sha256": "1483f10d48b4ff956dfd71193aeac769613064612f9b38e83fc07a90e10c39d6",
+      "facts": 10,
+      "scenes": 40,
+      "compatible": 20,
+      "contradictory": 20,
+      "chapter_count": 4,
+      "chunk_count": 80,
+      "chapters": [
+        {
+          "chapter_id": "don_quijote/part_01_chapter_001",
+          "path": "chapters/don_quijote/part_01_chapter_001.txt",
+          "sha256": "6bb89e1f8b801e44fc710463107ffb6ab7b5f661ca4465719c44ef9f688e6322",
+          "characters": 10478,
+          "chunks": 14
+        },
+        {
+          "chapter_id": "don_quijote/part_01_chapter_007",
+          "path": "chapters/don_quijote/part_01_chapter_007.txt",
+          "sha256": "ce135a15a6104ed6ea3b5fffd4fc84f8884b5bc2cd88e73852ff3ac56c755520",
+          "characters": 10234,
+          "chunks": 14
+        },
+        {
+          "chapter_id": "don_quijote/part_01_chapter_008",
+          "path": "chapters/don_quijote/part_01_chapter_008.txt",
+          "sha256": "b18dcd0e3e32b4623511f5019f49d2c53bd85859b62d598f8953c04e1a3634a1",
+          "characters": 16674,
+          "chunks": 22
+        },
+        {
+          "chapter_id": "don_quijote/part_02_chapter_001",
+          "path": "chapters/don_quijote/part_02_chapter_001.txt",
+          "sha256": "c02be41db78fc7f5e414d48cacdb0369f307331df08a9c26f9b80c2ba66e78d7",
+          "characters": 22663,
+          "chunks": 30
+        }
+      ]
+    },
+    {
+      "source_work": "la_regenta",
+      "annotation_path": "annotations/la_regenta.json",
+      "annotation_sha256": "e5bf1bec324ce3139787d5ceedfdbb1396dcc137c430906e293116a4d6d8bc4e",
+      "facts": 10,
+      "scenes": 40,
+      "compatible": 20,
+      "contradictory": 20,
+      "chapter_count": 3,
+      "chunk_count": 277,
+      "chapters": [
+        {
+          "chapter_id": "la_regenta/chapter_001",
+          "path": "chapters/la_regenta/chapter_001.txt",
+          "sha256": "7b9e57fafd3fe3abaeebabc1629e83a70f9b0717fbeefebb74367633bf77981e",
+          "characters": 73221,
+          "chunks": 98
+        },
+        {
+          "chapter_id": "la_regenta/chapter_003",
+          "path": "chapters/la_regenta/chapter_003.txt",
+          "sha256": "c63b8798c4ce3b61998813dfe177a5169ba14336f396c5d2b96ad9455f254193",
+          "characters": 39659,
+          "chunks": 53
+        },
+        {
+          "chapter_id": "la_regenta/chapter_030",
+          "path": "chapters/la_regenta/chapter_030.txt",
+          "sha256": "655eaf50832242769f0cc0efb684754659624ded56b3097da1623d0703a96f49",
+          "characters": 94473,
+          "chunks": 126
+        }
+      ]
+    },
+    {
+      "source_work": "lazarillo_de_tormes",
+      "annotation_path": "annotations/lazarillo_de_tormes.json",
+      "annotation_sha256": "1ce0920426a7074c4e0fdf9578d7b496be8e861fd1fa5a1136e622081a1b84a8",
+      "facts": 10,
+      "scenes": 40,
+      "compatible": 20,
+      "contradictory": 20,
+      "chapter_count": 4,
+      "chunk_count": 114,
+      "chapters": [
+        {
+          "chapter_id": "lazarillo_de_tormes/treatise_001",
+          "path": "chapters/lazarillo_de_tormes/treatise_001.txt",
+          "sha256": "e4a884332a1c638c6ed2b5ba57cac0e3838c6d7655d9ea309dfb2b20ae7a7be4",
+          "characters": 25280,
+          "chunks": 34
+        },
+        {
+          "chapter_id": "lazarillo_de_tormes/treatise_002",
+          "path": "chapters/lazarillo_de_tormes/treatise_002.txt",
+          "sha256": "0cfeeefd0c0fb02f7b12bddb91f5e9b0d9889b1257a883360eaff8b11a8dda7c",
+          "characters": 21286,
+          "chunks": 29
+        },
+        {
+          "chapter_id": "lazarillo_de_tormes/treatise_003",
+          "path": "chapters/lazarillo_de_tormes/treatise_003.txt",
+          "sha256": "c89dd9ef1fd99e6fa4dda41fc554b9faa9dc61568d6c1f365a21563944875c7e",
+          "characters": 33216,
+          "chunks": 44
+        },
+        {
+          "chapter_id": "lazarillo_de_tormes/treatise_007",
+          "path": "chapters/lazarillo_de_tormes/treatise_007.txt",
+          "sha256": "dd32b7a6a9c57c4b89f63cd4d7a692c12a510cc211eee4837117dc8fb73ce8c7",
+          "characters": 5361,
+          "chunks": 7
+        }
+      ]
+    },
+    {
+      "source_work": "los_pazos_de_ulloa",
+      "annotation_path": "annotations/los_pazos_de_ulloa.json",
+      "annotation_sha256": "ef7a256c11f5ec31e7ea367531da29ed4080ebc880e8df53da01fb4cad30f415",
+      "facts": 10,
+      "scenes": 40,
+      "compatible": 20,
+      "contradictory": 20,
+      "chapter_count": 4,
+      "chunk_count": 84,
+      "chapters": [
+        {
+          "chapter_id": "los_pazos_de_ulloa/chapter_001",
+          "path": "chapters/los_pazos_de_ulloa/chapter_001.txt",
+          "sha256": "f95203459d19f6e74ec717af2ce1bd19f3e0120162242db962ac68b39627fffd",
+          "characters": 13898,
+          "chunks": 19
+        },
+        {
+          "chapter_id": "los_pazos_de_ulloa/chapter_002",
+          "path": "chapters/los_pazos_de_ulloa/chapter_002.txt",
+          "sha256": "0abda172d2acd27e7d5a2cc3c64dd97adb8d8d4528212aefb2d8dacc47049b86",
+          "characters": 15694,
+          "chunks": 21
+        },
+        {
+          "chapter_id": "los_pazos_de_ulloa/chapter_011",
+          "path": "chapters/los_pazos_de_ulloa/chapter_011.txt",
+          "sha256": "1a1b31eb442a8e486d1b82cd11a249ddbc0d799fd431d403ee279aa0035fbc8f",
+          "characters": 21310,
+          "chunks": 29
+        },
+        {
+          "chapter_id": "los_pazos_de_ulloa/chapter_030",
+          "path": "chapters/los_pazos_de_ulloa/chapter_030.txt",
+          "sha256": "a53a162aaabd60d3d25d3435f494d0e7bf19d0f064f7fa0b3aa207159d8e33a9",
+          "characters": 10762,
+          "chunks": 15
+        }
+      ]
+    }
+  ]
+}

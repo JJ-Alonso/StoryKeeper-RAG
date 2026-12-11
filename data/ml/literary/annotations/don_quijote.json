@@ -1,0 +1,301 @@
+{
+  "source_work": "don_quijote",
+  "title": "Don Quijote de la Mancha",
+  "author": "Miguel de Cervantes",
+  "gutenberg_id": 2000,
+  "source_type": "literary",
+  "annotation_method": "manually_authored_scenes",
+  "independently_reviewed": false,
+  "facts": [
+    {
+      "fact_id": "housekeeper_age",
+      "chapter_id": "don_quijote/part_01_chapter_001",
+      "category": "age",
+      "canon_quote": "una ama que pasaba de los cuarenta",
+      "canon_fact": "El ama de don Quijote tenía más de cuarenta años.",
+      "scenes": [
+        {
+          "scene": "El ama de don Quijote superaba los cuarenta años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Al comienzo de la historia, el ama ya había cumplido cuarenta años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Al comienzo de la historia, el ama tenía treinta años.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El ama de don Quijote todavía no había cumplido cuarenta años.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "ancestral_weapons",
+      "chapter_id": "don_quijote/part_01_chapter_001",
+      "category": "ownership",
+      "canon_quote": "unas armas que habían sido de sus bisabuelos",
+      "canon_fact": "Las armas que limpió don Quijote habían pertenecido a sus bisabuelos.",
+      "scenes": [
+        {
+          "scene": "Don Quijote limpió las armas de sus bisabuelos.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Las armas que preparó el hidalgo procedían de sus antepasados.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Las armas que limpió don Quijote nunca habían pertenecido a sus bisabuelos.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Las armas que limpió don Quijote eran nuevas y no habían tenido ningún propietario anterior.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "helmet_material",
+      "chapter_id": "don_quijote/part_01_chapter_001",
+      "category": "material",
+      "canon_quote": "de cartones hizo un modo de media celada",
+      "canon_fact": "Don Quijote fabricó la primera media celada con cartón.",
+      "scenes": [
+        {
+          "scene": "La primera media celada de don Quijote estaba hecha de cartón.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El hidalgo empleó cartones para fabricar su primera media celada.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La primera media celada de don Quijote estaba hecha exclusivamente de acero, sin cartón.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Don Quijote no utilizó cartón para fabricar aquella primera media celada.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "horse_name",
+      "chapter_id": "don_quijote/part_01_chapter_001",
+      "category": "identity",
+      "canon_quote": "le vino a llamar Rocinante",
+      "canon_fact": "Don Quijote puso a su caballo el nombre de Rocinante.",
+      "scenes": [
+        {
+          "scene": "Don Quijote llamó Rocinante a su caballo.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El nombre elegido por el hidalgo para su rocín fue Rocinante.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El nombre que don Quijote eligió para su caballo fue Bucéfalo, no Rocinante.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Don Quijote nunca puso a su caballo el nombre de Rocinante.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "dulcinea_identity",
+      "chapter_id": "don_quijote/part_01_chapter_001",
+      "category": "identity",
+      "canon_quote": "Llamábase Aldonza Lorenzo, y a ésta le pareció ser bien darle título de señora de sus pensamientos; y, buscándole nombre que no desdijese mucho del suyo, y que tirase y se encaminase al de princesa y gran señora, vino a llamarla Dulcinea del Toboso",
+      "canon_fact": "Don Quijote dio a Aldonza Lorenzo el nombre de Dulcinea del Toboso.",
+      "scenes": [
+        {
+          "scene": "Aldonza Lorenzo era la mujer a la que don Quijote llamaba Dulcinea.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Dulcinea del Toboso era el nombre elegido por el hidalgo para Aldonza Lorenzo.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La mujer a la que don Quijote dio el nombre de Dulcinea no era Aldonza Lorenzo.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Don Quijote nunca llamó Dulcinea del Toboso a Aldonza Lorenzo.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "sancho_role",
+      "chapter_id": "don_quijote/part_01_chapter_007",
+      "category": "relationship",
+      "canon_quote": "Sancho Panza, que así se llamaba el labrador, dejó su mujer y hijos y asentó por escudero de su vecino",
+      "canon_fact": "Sancho Panza se convirtió en escudero de don Quijote.",
+      "scenes": [
+        {
+          "scene": "Sancho Panza aceptó servir como escudero de don Quijote.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El labrador Sancho Panza se puso al servicio de su vecino como escudero.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Sancho Panza rechazó convertirse en escudero de don Quijote en su segunda salida.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Durante la segunda salida, Sancho Panza nunca sirvió como escudero de don Quijote.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "second_departure",
+      "chapter_id": "don_quijote/part_01_chapter_007",
+      "category": "chronology",
+      "canon_quote": "una noche se salieron del lugar sin que persona los viese",
+      "canon_fact": "Don Quijote y Sancho abandonaron el pueblo de noche en la segunda salida.",
+      "scenes": [
+        {
+          "scene": "Don Quijote y Sancho salieron del pueblo durante la noche.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La segunda salida del hidalgo comenzó antes del amanecer, en plena noche.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Don Quijote y Sancho iniciaron aquella segunda salida a mediodía.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "En su segunda salida, don Quijote y Sancho abandonaron el pueblo de día y no de noche.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "windmills_identity",
+      "chapter_id": "don_quijote/part_01_chapter_008",
+      "category": "identity",
+      "canon_quote": "descubrieron treinta o cuarenta molinos de viento que hay en aquel campo",
+      "canon_fact": "Los objetos que don Quijote confundió con gigantes eran molinos de viento.",
+      "scenes": [
+        {
+          "scene": "Don Quijote confundió los molinos de viento con gigantes.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Sancho reconoció que los supuestos gigantes eran molinos de viento.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Don Quijote y Sancho encontraron gigantes reales en lugar de molinos de viento durante aquella aventura.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Los objetos que don Quijote confundió con gigantes no eran molinos de viento.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "night_awake",
+      "chapter_id": "don_quijote/part_01_chapter_008",
+      "category": "state",
+      "canon_quote": "Toda aquella noche no durmió don Quijote",
+      "canon_fact": "Don Quijote no durmió durante la noche que pasó entre los árboles después de los molinos.",
+      "scenes": [
+        {
+          "scene": "Don Quijote permaneció despierto toda aquella noche entre los árboles.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Después de la aventura de los molinos, el hidalgo pasó aquella noche sin dormir.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Don Quijote durmió toda aquella noche entre los árboles.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Aquella noche entre los árboles, don Quijote durmió profundamente hasta el amanecer.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "green_garment",
+      "chapter_id": "don_quijote/part_02_chapter_001",
+      "category": "color",
+      "canon_quote": "vestida una almilla de bayeta verde",
+      "canon_fact": "Don Quijote vestía una almilla verde cuando lo visitaron el cura y el barbero.",
+      "scenes": [
+        {
+          "scene": "Don Quijote llevaba una almilla verde cuando lo visitaron el cura y el barbero.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El cura y el barbero encontraron al hidalgo vestido con una almilla de color verde.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Cuando lo visitaron el cura y el barbero, la almilla de don Quijote era azul y no verde.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "La almilla que vestía don Quijote al recibir al cura y al barbero era roja, no verde.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    }
+  ]
+}

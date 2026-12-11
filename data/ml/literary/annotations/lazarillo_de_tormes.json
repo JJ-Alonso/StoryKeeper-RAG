@@ -1,0 +1,301 @@
+{
+  "source_work": "lazarillo_de_tormes",
+  "title": "Lazarillo de Tormes",
+  "author": "Anonymous",
+  "gutenberg_id": 320,
+  "source_type": "literary",
+  "annotation_method": "manually_authored_scenes",
+  "independently_reviewed": false,
+  "facts": [
+    {
+      "fact_id": "parents_identity",
+      "chapter_id": "lazarillo_de_tormes/treatise_001",
+      "category": "relationship",
+      "canon_quote": "a mí llaman Lázaro de Tormes, hijo de Tomé González y de Antona Pérez",
+      "canon_fact": "Los padres de Lázaro son Tomé González y Antona Pérez.",
+      "scenes": [
+        {
+          "scene": "Lázaro era hijo de Tomé González y Antona Pérez.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Antona Pérez era la madre de Lázaro de Tormes.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El padre biológico de Lázaro era Zaide y no Tomé González.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Antona Pérez no era la madre de Lázaro.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "birth_location",
+      "chapter_id": "lazarillo_de_tormes/treatise_001",
+      "category": "location",
+      "canon_quote": "Mi nacimiento fue dentro del río Tormes",
+      "canon_fact": "Lázaro nació dentro del río Tormes.",
+      "scenes": [
+        {
+          "scene": "Lázaro nació en el río Tormes.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El lugar de nacimiento de Lázaro fue el río Tormes.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Lázaro nació en Madrid, lejos del río Tormes.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Lázaro nunca nació en el río Tormes.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "father_arrest_age",
+      "chapter_id": "lazarillo_de_tormes/treatise_001",
+      "category": "chronology",
+      "canon_quote": "siendo yo niño de ocho años, achacaron a mi padre ciertas sangrías mal hechas en los costales de los que allí a moler venían, por lo que fue preso",
+      "canon_fact": "El padre de Lázaro fue encarcelado cuando este tenía ocho años.",
+      "scenes": [
+        {
+          "scene": "Lázaro tenía ocho años cuando encarcelaron a su padre por los hurtos del molino.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Cuando apresaron a Tomé González por los hurtos del molino, su hijo Lázaro era un niño de ocho años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Lázaro tenía veinte años cuando apresaron a su padre por aquellos hurtos.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El encarcelamiento de su padre por los hurtos del molino ocurrió antes de que Lázaro naciera.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "bag_ring_material",
+      "chapter_id": "lazarillo_de_tormes/treatise_001",
+      "category": "material",
+      "canon_quote": "un fardel de lienzo que por la boca se cerraba con una argolla de hierro",
+      "canon_fact": "La argolla del fardel del ciego era de hierro.",
+      "scenes": [
+        {
+          "scene": "El ciego cerraba su fardel con una argolla de hierro.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La argolla que cerraba el fardel del primer amo de Lázaro era de hierro.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La argolla que cerraba aquel fardel era de madera y no de hierro.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "La argolla original del fardel del ciego estaba hecha exclusivamente de plata.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "sausage_replacement",
+      "chapter_id": "lazarillo_de_tormes/treatise_001",
+      "category": "event",
+      "canon_quote": "saqué la longaniza y muy presto metí el sobredicho nabo en el asador",
+      "canon_fact": "Lázaro sustituyó la longaniza por un nabo.",
+      "scenes": [
+        {
+          "scene": "Lázaro puso un nabo en el asador en lugar de la longaniza.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "En el mesón de Escalona, Lázaro cambió la longaniza del ciego por un nabo.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "En aquel episodio de Escalona, Lázaro sustituyó la longaniza por una manzana, no por un nabo.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Durante aquel engaño en Escalona, Lázaro no retiró la longaniza del asador.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "onion_ration",
+      "chapter_id": "lazarillo_de_tormes/treatise_002",
+      "category": "quantity",
+      "canon_quote": "Destas tenía yo de ración una para cada cuatro días",
+      "canon_fact": "La ración habitual de Lázaro era una cebolla cada cuatro días.",
+      "scenes": [
+        {
+          "scene": "El clérigo daba a Lázaro una cebolla cada cuatro días.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La ración establecida por el clérigo consistía en una cebolla para cuatro días.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La ración habitual que el clérigo asignaba a Lázaro era de tres cebollas diarias.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El clérigo había establecido una ración de una cebolla cada diez días, no cada cuatro.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "hidden_key",
+      "chapter_id": "lazarillo_de_tormes/treatise_002",
+      "category": "ownership",
+      "canon_quote": "metía cada noche la llave en la boca",
+      "canon_fact": "Lázaro escondía la llave del arca en su boca durante la noche.",
+      "scenes": [
+        {
+          "scene": "Lázaro ocultaba la llave del arca en su boca mientras dormía.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Para evitar que el clérigo encontrara la llave, Lázaro se la metía en la boca cada noche.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Durante aquella etapa, Lázaro nunca escondió la llave del arca en su boca.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "En la noche en que el clérigo lo golpeó, Lázaro no tenía la llave en la boca.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "recovery_consciousness",
+      "chapter_id": "lazarillo_de_tormes/treatise_002",
+      "category": "state",
+      "canon_quote": "A cabo de tres días yo torné en mi sentido",
+      "canon_fact": "Lázaro recuperó el conocimiento tres días después del golpe del clérigo.",
+      "scenes": [
+        {
+          "scene": "Lázaro recuperó el conocimiento al cabo de tres días.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Tras el golpe del clérigo, Lázaro tardó tres días en recobrar el sentido.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Lázaro recuperó el conocimiento inmediatamente después del golpe del clérigo.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Después de aquel golpe, Lázaro permaneció inconsciente durante diez días completos.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "third_master_meeting",
+      "chapter_id": "lazarillo_de_tormes/treatise_003",
+      "category": "chronology",
+      "canon_quote": "Era de mañana cuando este mi tercero amo topé",
+      "canon_fact": "Lázaro conoció a su tercer amo por la mañana.",
+      "scenes": [
+        {
+          "scene": "Lázaro encontró al escudero por la mañana.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El primer encuentro de Lázaro con su tercer amo tuvo lugar durante la mañana.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Lázaro conoció a su tercer amo a medianoche.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El primer encuentro con el escudero ocurrió por la tarde y no por la mañana.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "marriage",
+      "chapter_id": "lazarillo_de_tormes/treatise_007",
+      "category": "relationship",
+      "canon_quote": "procuró casarme con una criada suya; y visto por mí que de tal persona no podía venir sino bien y favor, acordé de lo hacer. Y así me casé con ella",
+      "canon_fact": "Lázaro se casó con una criada del arcipreste de Sant Salvador.",
+      "scenes": [
+        {
+          "scene": "Lázaro contrajo matrimonio con una criada del arcipreste.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La mujer con la que Lázaro se casó estaba al servicio del arcipreste de Sant Salvador.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Lázaro rechazó definitivamente el matrimonio propuesto por el arcipreste y nunca se casó con su criada.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "La mujer con la que Lázaro contrajo aquel matrimonio nunca había sido criada del arcipreste.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    }
+  ]
+}

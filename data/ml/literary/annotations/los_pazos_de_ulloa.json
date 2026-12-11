@@ -1,0 +1,301 @@
+{
+  "source_work": "los_pazos_de_ulloa",
+  "title": "Los pazos de Ulloa",
+  "author": "Emilia Pardo Bazán",
+  "gutenberg_id": 18005,
+  "source_type": "literary",
+  "annotation_method": "manually_authored_scenes",
+  "independently_reviewed": false,
+  "facts": [
+    {
+      "fact_id": "julian_clothing_color",
+      "chapter_id": "los_pazos_de_ulloa/chapter_001",
+      "category": "color",
+      "canon_quote": "el traje del mozo era de paño negro liso",
+      "canon_fact": "Julián vestía un traje de paño negro durante su viaje inicial.",
+      "scenes": [
+        {
+          "scene": "Julián llevaba un traje negro durante su primer viaje a los Pazos.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El joven capellán viajaba vestido con un traje de paño negro.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Durante aquel primer viaje, el traje de Julián era blanco y no negro.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El traje que llevaba Julián al comienzo de su viaje era rojo.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "road_cross_material",
+      "chapter_id": "los_pazos_de_ulloa/chapter_001",
+      "category": "material",
+      "canon_quote": "una cruz de madera, pintada de negro con filetes blancos",
+      "canon_fact": "La cruz que encontró Julián junto al camino era de madera.",
+      "scenes": [
+        {
+          "scene": "Julián encontró una cruz de madera junto al camino.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La cruz negra con filetes blancos estaba fabricada con madera.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La cruz negra con filetes blancos estaba hecha exclusivamente de hierro.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Aquella cruz que encontró Julián era de piedra y no de madera.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "julian_surname",
+      "chapter_id": "los_pazos_de_ulloa/chapter_001",
+      "category": "identity",
+      "canon_quote": "¿Y usted se llama Julián Álvarez?",
+      "canon_fact": "El nombre del capellán era Julián Álvarez.",
+      "scenes": [
+        {
+          "scene": "El capellán se llamaba Julián Álvarez.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El apellido del joven sacerdote era Álvarez.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El apellido del capellán era González y no Álvarez.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El sacerdote que llegó a los Pazos se llamaba Julián Martínez, no Julián Álvarez.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "first_arrival_time",
+      "chapter_id": "los_pazos_de_ulloa/chapter_002",
+      "category": "chronology",
+      "canon_quote": "Era noche cerrada, sin luna, cuando desembocaron en el soto",
+      "canon_fact": "Julián llegó a las inmediaciones de los Pazos durante la noche.",
+      "scenes": [
+        {
+          "scene": "Julián llegó por primera vez a los Pazos de noche.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Cuando la comitiva desembocó en el soto de los Pazos ya era noche cerrada.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Julián llegó por primera vez a los Pazos a pleno mediodía.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Cuando la comitiva desembocó en aquel soto todavía era de día.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "sabel_eye_color",
+      "chapter_id": "los_pazos_de_ulloa/chapter_002",
+      "category": "color",
+      "canon_quote": "Sus ojos azules, húmedos y sumisos",
+      "canon_fact": "Sabel tenía los ojos azules.",
+      "scenes": [
+        {
+          "scene": "Sabel tenía los ojos azules.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Los ojos de la criada Sabel eran de color azul.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Sabel tenía los ojos verdes y no azules.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El color natural de los ojos de Sabel era negro, no azul.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "perucho_mother",
+      "chapter_id": "los_pazos_de_ulloa/chapter_002",
+      "category": "relationship",
+      "canon_quote": "Sabel se alejó cargada con el niño, cuyas piernas se balanceaban inertes, a cada movimiento de su madre",
+      "canon_fact": "Sabel era la madre de Perucho.",
+      "scenes": [
+        {
+          "scene": "Sabel era la madre de Perucho.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Perucho era hijo de la criada Sabel.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Sabel no era la madre de Perucho.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Perucho no era hijo de Sabel, sino de otra mujer.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "gabriel_firstborn",
+      "chapter_id": "los_pazos_de_ulloa/chapter_011",
+      "category": "relationship",
+      "canon_quote": "don Manuel Pardo mejoraba en tercio y quinto a su primogénito Gabriel",
+      "canon_fact": "Gabriel era el primogénito de don Manuel Pardo.",
+      "scenes": [
+        {
+          "scene": "Gabriel era el primogénito de don Manuel Pardo.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El hijo primogénito del señor de la Lage se llamaba Gabriel.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Gabriel no era el primogénito de don Manuel Pardo.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Don Manuel Pardo tenía otro hijo varón mayor que Gabriel.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "wedding_month",
+      "chapter_id": "los_pazos_de_ulloa/chapter_011",
+      "category": "chronology",
+      "canon_quote": "Ésta se efectuó llegada la dispensa pontificia, hacia fines del mes de agosto",
+      "canon_fact": "La boda de don Pedro y Nucha se celebró a finales de agosto.",
+      "scenes": [
+        {
+          "scene": "Don Pedro y Nucha contrajeron matrimonio a finales de agosto.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La boda del marqués con Nucha tuvo lugar durante los últimos días de agosto.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La boda de don Pedro y Nucha se celebró en diciembre, no en agosto.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El matrimonio del marqués con Nucha tuvo lugar a principios de febrero.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "nucha_deceased",
+      "chapter_id": "los_pazos_de_ulloa/chapter_030",
+      "category": "life_state",
+      "canon_quote": "allí descansaba Nucha, la señorita Marcelina",
+      "canon_fact": "Nucha había fallecido antes del regreso de Julián a Ulloa.",
+      "scenes": [
+        {
+          "scene": "Nucha ya estaba muerta cuando Julián regresó a Ulloa.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Al volver a Ulloa, Julián visitó el lugar donde descansaban los restos de Nucha.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Nucha seguía viva cuando Julián regresó a Ulloa diez años después.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Nucha no había fallecido cuando Julián visitó el cementerio al regresar a Ulloa.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "daughter_age",
+      "chapter_id": "los_pazos_de_ulloa/chapter_030",
+      "category": "age",
+      "canon_quote": "En cuanto a la niña, espigadita para sus once años",
+      "canon_fact": "La hija de Nucha tenía once años cuando Julián la encontró en el cementerio.",
+      "scenes": [
+        {
+          "scene": "La hija de Nucha tenía once años cuando Julián la vio en el cementerio.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La niña que encontró Julián junto a Perucho contaba once años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La hija de Nucha tenía cinco años cuando Julián la encontró en el cementerio.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "En aquel encuentro final con Julián, la hija de Nucha tenía dieciocho años.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    }
+  ]
+}

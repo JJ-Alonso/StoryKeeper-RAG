@@ -1,0 +1,301 @@
+{
+  "source_work": "la_regenta",
+  "title": "La Regenta",
+  "author": "Leopoldo Alas (Clarín)",
+  "gutenberg_id": 17073,
+  "source_type": "literary",
+  "annotation_method": "manually_authored_scenes",
+  "independently_reviewed": false,
+  "facts": [
+    {
+      "fact_id": "bismarck_profession",
+      "chapter_id": "la_regenta/chapter_001",
+      "category": "profession",
+      "canon_quote": "Bismarck era de oficio delantero de diligencia",
+      "canon_fact": "Bismarck trabajaba como delantero de diligencia.",
+      "scenes": [
+        {
+          "scene": "Bismarck se ganaba la vida como delantero de diligencia.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El oficio habitual de Bismarck era el de delantero de diligencia.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Bismarck era panadero de oficio y no delantero de diligencia.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El oficio habitual de Bismarck era el de carpintero, no el de delantero de diligencia.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "celedonio_age",
+      "chapter_id": "la_regenta/chapter_001",
+      "category": "age",
+      "canon_quote": "Celedonio tenía doce o trece años",
+      "canon_fact": "Celedonio tenía doce o trece años al comienzo de la novela.",
+      "scenes": [
+        {
+          "scene": "Al comienzo de la historia, Celedonio no había cumplido catorce años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El monaguillo Celedonio tenía entre doce y trece años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Al comienzo de la historia, Celedonio tenía veinte años.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Celedonio ya había cumplido dieciocho años cuando apareció en el campanario.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "fermin_eye_color",
+      "chapter_id": "la_regenta/chapter_001",
+      "category": "color",
+      "canon_quote": "En los ojos del Magistral, verdes",
+      "canon_fact": "Los ojos de Fermín de Pas eran verdes.",
+      "scenes": [
+        {
+          "scene": "Fermín de Pas tenía los ojos verdes.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Los ojos del Magistral eran de color verde.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Fermín de Pas tenía los ojos azules, no verdes.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Los ojos del Magistral eran negros y no verdes.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "fermin_age",
+      "chapter_id": "la_regenta/chapter_001",
+      "category": "age",
+      "canon_quote": "Había llegado a los treinta y cinco años",
+      "canon_fact": "Fermín de Pas tenía treinta y cinco años al comienzo de la novela.",
+      "scenes": [
+        {
+          "scene": "Al comienzo de la historia, Fermín de Pas tenía treinta y cinco años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "El Magistral ya había alcanzado los treinta y cinco años.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Al comienzo de la novela, Fermín de Pas tenía veinticinco años.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El Magistral todavía no había cumplido treinta años cuando observaba Vetusta desde la torre.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "fermin_childhood_profession",
+      "chapter_id": "la_regenta/chapter_001",
+      "category": "profession",
+      "canon_quote": "El Magistral había sido pastor en los puertos de Tarsa",
+      "canon_fact": "Fermín de Pas había sido pastor en los puertos de Tarsa.",
+      "scenes": [
+        {
+          "scene": "Durante su infancia, Fermín de Pas había cuidado ganado en los puertos de Tarsa.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Antes de convertirse en Magistral, Fermín había sido pastor en Tarsa.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Fermín de Pas nunca había ejercido de pastor en los puertos de Tarsa.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El Magistral jamás había cuidado ganado durante su infancia en Tarsa.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "shoe_buckle_material",
+      "chapter_id": "la_regenta/chapter_001",
+      "category": "material",
+      "canon_quote": "lucía hebilla de plata",
+      "canon_fact": "El zapato que llevaba el Magistral en el campanario tenía una hebilla de plata.",
+      "scenes": [
+        {
+          "scene": "El zapato del Magistral lucía una hebilla de plata durante aquella visita al campanario.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La hebilla del zapato que observó Bismarck era de plata.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La hebilla del zapato que observó Bismarck era de madera y no de plata.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "El zapato del Magistral lucía una hebilla de hierro, sin plata, durante aquella visita.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "ana_marriage",
+      "chapter_id": "la_regenta/chapter_003",
+      "category": "relationship",
+      "canon_quote": "frente de su señora esposa",
+      "canon_fact": "Ana Ozores era esposa de Víctor Quintanar.",
+      "scenes": [
+        {
+          "scene": "Ana Ozores estaba casada con Víctor Quintanar.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Don Víctor Quintanar era el marido de Ana Ozores.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "En aquel momento, Ana Ozores no estaba casada con Víctor Quintanar.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Víctor Quintanar nunca había sido el marido de Ana Ozores.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "quintanar_death_time",
+      "chapter_id": "la_regenta/chapter_030",
+      "category": "chronology",
+      "canon_quote": "Murió Quintanar a las once de la mañana",
+      "canon_fact": "Víctor Quintanar murió a las once de la mañana.",
+      "scenes": [
+        {
+          "scene": "Víctor Quintanar falleció a las once de la mañana.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "La muerte de Quintanar se produjo antes del mediodía.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Víctor Quintanar murió a las once de la noche.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Quintanar falleció a las cuatro de la tarde, no por la mañana.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "regenta_unconscious",
+      "chapter_id": "la_regenta/chapter_030",
+      "category": "state",
+      "canon_quote": "Abrió, entró y reconoció a la Regenta desmayada",
+      "canon_fact": "Celedonio encontró desmayada a la Regenta en la capilla.",
+      "scenes": [
+        {
+          "scene": "Celedonio encontró inconsciente a la Regenta en la capilla.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Cuando Celedonio entró en la capilla, Ana estaba desmayada.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Cuando Celedonio entró en la capilla, Ana estaba plenamente consciente.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Celedonio encontró a la Regenta despierta y consciente, no desmayada.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    },
+    {
+      "fact_id": "celedonio_kiss",
+      "chapter_id": "la_regenta/chapter_030",
+      "category": "event",
+      "canon_quote": "inclinó el rostro asqueroso sobre el de la Regenta y le besó los labios",
+      "canon_fact": "Celedonio besó a la Regenta en los labios al final de la novela.",
+      "scenes": [
+        {
+          "scene": "Celedonio besó los labios de la Regenta en la capilla.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Al final de la novela, Celedonio dio un beso en los labios a Ana.",
+          "label": 0,
+          "rationale": "Compatible with the documented narrative fact."
+        },
+        {
+          "scene": "Celedonio abandonó la capilla sin haber besado a la Regenta.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        },
+        {
+          "scene": "Celedonio no llegó a besar los labios de Ana durante aquel encuentro.",
+          "label": 1,
+          "rationale": "Contradicts the documented narrative fact."
+        }
+      ]
+    }
+  ]
+}
