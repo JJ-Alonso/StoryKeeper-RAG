@@ -23,3 +23,7 @@ data/ml/patch_entity_resolution.py
 
 # Experimental ML vector storage
 data/ml/artifacts/qdrant/
+
+data/ml/artifacts/qdrant_literary/
+data/ml/literary/sources/*.txt
+data/ml/literary/chapters/**/*.txt

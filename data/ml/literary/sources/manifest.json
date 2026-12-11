@@ -1,0 +1,49 @@
+{
+    "sources": [
+        {
+            "source_work": "don_quijote",
+            "gutenberg_id": 2000,
+            "catalog_url": "https://www.gutenberg.org/ebooks/2000",
+            "source_url": "https://www.gutenberg.org/cache/epub/2000/pg2000.txt",
+            "filename": "don_quijote.txt",
+            "bytes": 2225777,
+            "characters": 2168090,
+            "sha256": "8a3738c61aa507f2319fad526a886c2de74c17c7ba1d64726c53d3591fa62321",
+            "verified_at": "2026-12-11T16:43:54.445881+00:00"
+        },
+        {
+            "source_work": "lazarillo_de_tormes",
+            "gutenberg_id": 320,
+            "catalog_url": "https://www.gutenberg.org/ebooks/320",
+            "source_url": "https://www.gutenberg.org/cache/epub/320/pg320.txt",
+            "filename": "lazarillo_de_tormes.txt",
+            "bytes": 131215,
+            "characters": 128445,
+            "sha256": "0abbdbd87fa5abb4e570a34deae14a97c291a3229f079087f2fabf391be3cca7",
+            "verified_at": "2026-12-11T16:43:55.347595+00:00"
+        },
+        {
+            "source_work": "la_regenta",
+            "gutenberg_id": 17073,
+            "catalog_url": "https://www.gutenberg.org/ebooks/17073",
+            "source_url": "https://www.gutenberg.org/cache/epub/17073/pg17073.txt",
+            "filename": "la_regenta.txt",
+            "bytes": 1889429,
+            "characters": 1840136,
+            "sha256": "29cd4c40b2a89cf643f7b3f3a53f8bbef1e67b9be204333bcb9a4dd50b61e86f",
+            "verified_at": "2026-12-11T16:43:56.675906+00:00"
+        },
+        {
+            "source_work": "los_pazos_de_ulloa",
+            "gutenberg_id": 18005,
+            "catalog_url": "https://www.gutenberg.org/ebooks/18005",
+            "source_url": "https://www.gutenberg.org/cache/epub/18005/pg18005.txt",
+            "filename": "los_pazos_de_ulloa.txt",
+            "bytes": 535176,
+            "characters": 522598,
+            "sha256": "c42f30054c6389bcbb4a3a77de391571837f882ab198d77735551da726150450",
+            "verified_at": "2026-12-11T16:43:57.877706+00:00"
+        }
+    ],
+    "failed": []
+}
