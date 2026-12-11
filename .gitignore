@@ -20,3 +20,6 @@ htmlcov/
 # Temporary backups and development patches
 *.bak
 data/ml/patch_entity_resolution.py
+
+# Experimental ML vector storage
+data/ml/artifacts/qdrant/
