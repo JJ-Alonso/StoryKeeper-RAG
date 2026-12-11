@@ -1,0 +1,141 @@
+﻿{
+    "source_work": "la_corona_de_ceniza",
+    "title": "La Corona de Ceniza",
+    "source_type": "synthetic",
+    "genre": "medieval_fantasy",
+    "split": "train",
+    "facts": [
+        {
+            "id": "llave_aldric",
+            "category": "material",
+            "canon": "Aldric conserva una llave de hierro que abre la cripta real.",
+            "scenes": [
+                ["Aldric guarda la llave met\u00e1lica de la cripta real.", 0],
+                ["La misma llave de la cripta real que conserva Aldric es de madera.", 1],
+                ["Aldric conserva una llave antigua de la cripta.", 0],
+                ["Aldric encontr\u00f3 otra llave de madera en las caballerizas.", 0]
+            ]
+        },
+        {
+            "id": "cuaderno_lyra",
+            "category": "color",
+            "canon": "Lyra tiene un cuaderno verde en el que registra las profec\u00edas.",
+            "scenes": [
+                ["Lyra conserva su cuaderno verde de profec\u00edas.", 0],
+                ["El mismo cuaderno de profec\u00edas de Lyra es rojo.", 1],
+                ["Lyra tiene un cuaderno lleno de profec\u00edas.", 0],
+                ["Lyra compr\u00f3 un segundo cuaderno de color negro.", 0]
+            ]
+        },
+        {
+            "id": "mochila_roland",
+            "category": "color",
+            "canon": "Roland llevaba una mochila negra durante la traves\u00eda del bosque.",
+            "scenes": [
+                ["Roland atraves\u00f3 el bosque con su mochila negra.", 0],
+                ["Roland llevaba una mochila blanca en esa misma traves\u00eda.", 1],
+                ["Roland llevaba una mochila durante la traves\u00eda.", 0],
+                ["Antes de partir, Roland sustituy\u00f3 su mochila roja por una negra.", 0]
+            ]
+        },
+        {
+            "id": "llegada_elara",
+            "category": "chronology",
+            "canon": "Elara lleg\u00f3 por primera vez a la fortaleza el viernes por la noche.",
+            "scenes": [
+                ["Elara apareci\u00f3 por primera vez en la fortaleza el viernes por la noche.", 0],
+                ["Elara lleg\u00f3 por primera vez a la fortaleza el jueves por la noche.", 1],
+                ["Elara lleg\u00f3 a la fortaleza durante aquella semana.", 0],
+                ["La primera llegada de Elara a la fortaleza ocurri\u00f3 el s\u00e1bado por la noche.", 1]
+            ]
+        },
+        {
+            "id": "llegada_gareth",
+            "category": "accompaniment",
+            "canon": "Gareth lleg\u00f3 solo al castillo el martes por la tarde.",
+            "scenes": [
+                ["Gareth lleg\u00f3 sin compa\u00f1\u00eda al castillo el martes por la tarde.", 0],
+                ["Gareth lleg\u00f3 con Aldric al castillo el martes por la tarde.", 1],
+                ["Gareth lleg\u00f3 solo al castillo y all\u00ed se reuni\u00f3 con Aldric.", 0],
+                ["Gareth no lleg\u00f3 solo al castillo aquella tarde del martes.", 1]
+            ]
+        },
+        {
+            "id": "regreso_maeve",
+            "category": "accompaniment",
+            "canon": "Maeve regres\u00f3 acompa\u00f1ada por Roland a la aldea el domingo por la ma\u00f1ana.",
+            "scenes": [
+                ["Maeve regres\u00f3 con Roland a la aldea el domingo por la ma\u00f1ana.", 0],
+                ["Maeve regres\u00f3 sola a la aldea el domingo por la ma\u00f1ana.", 1],
+                ["Maeve no regres\u00f3 sola a la aldea aquella ma\u00f1ana.", 0],
+                ["Maeve regres\u00f3 a la aldea sin Roland el domingo por la ma\u00f1ana.", 1]
+            ]
+        },
+        {
+            "id": "estado_oswin",
+            "category": "life_state",
+            "canon": "Oswin estaba vivo al llegar a la abad\u00eda.",
+            "scenes": [
+                ["Oswin segu\u00eda con vida cuando lleg\u00f3 a la abad\u00eda.", 0],
+                ["Oswin hab\u00eda muerto antes de llegar a la abad\u00eda.", 1],
+                ["Oswin muri\u00f3 despu\u00e9s de llegar a la abad\u00eda.", 0],
+                ["Oswin estaba muerto al llegar a la abad\u00eda.", 1]
+            ]
+        },
+        {
+            "id": "estado_elara",
+            "category": "life_state",
+            "canon": "Elara estaba viva el lunes por la ma\u00f1ana.",
+            "scenes": [
+                ["Elara segu\u00eda con vida el lunes por la ma\u00f1ana.", 0],
+                ["Elara estaba muerta el lunes por la ma\u00f1ana.", 1],
+                ["Elara perdi\u00f3 el conocimiento el lunes por la ma\u00f1ana.", 0],
+                ["Elara falleci\u00f3 el martes por la noche.", 0]
+            ]
+        },
+        {
+            "id": "brujula_roland",
+            "category": "negation",
+            "canon": "Roland no llevaba ninguna br\u00fajula durante la traves\u00eda del bosque.",
+            "scenes": [
+                ["Roland atraves\u00f3 el bosque sin br\u00fajula.", 0],
+                ["Roland llevaba una br\u00fajula durante esa misma traves\u00eda.", 1],
+                ["Roland consigui\u00f3 una br\u00fajula despu\u00e9s de atravesar el bosque.", 0],
+                ["Roland llevaba una br\u00fajula escondida durante la traves\u00eda del bosque.", 1]
+            ]
+        },
+        {
+            "id": "parentesco_lyra",
+            "category": "relationship",
+            "canon": "Lyra es hermana de Maeve.",
+            "scenes": [
+                ["Lyra se reuni\u00f3 con su hermana Maeve.", 0],
+                ["Lyra nunca ha sido hermana de Maeve.", 1],
+                ["Lyra y Maeve mantienen una estrecha amistad.", 0],
+                ["Maeve habl\u00f3 con su hermana Lyra.", 0]
+            ]
+        },
+        {
+            "id": "propiedad_gareth",
+            "category": "ownership",
+            "canon": "La llave de acero de la armer\u00eda pertenece exclusivamente a Gareth desde su fabricaci\u00f3n.",
+            "scenes": [
+                ["Gareth es el propietario de la llave de acero de la armer\u00eda.", 0],
+                ["La misma llave de acero nunca perteneci\u00f3 a Gareth.", 1],
+                ["Gareth prest\u00f3 la llave de acero a Aldric durante una noche.", 0],
+                ["La misma llave siempre perteneci\u00f3 exclusivamente a Roland y nunca a Gareth.", 1]
+            ]
+        },
+        {
+            "id": "tormenta_reino",
+            "category": "chronology",
+            "canon": "La tormenta comenz\u00f3 el mi\u00e9rcoles por la noche.",
+            "scenes": [
+                ["La tormenta empez\u00f3 el mi\u00e9rcoles por la noche.", 0],
+                ["La misma tormenta comenz\u00f3 el martes por la noche.", 1],
+                ["La tormenta continuaba el jueves por la ma\u00f1ana.", 0],
+                ["La tormenta hab\u00eda comenzado el lunes por la noche.", 1]
+            ]
+        }
+    ]
+}
