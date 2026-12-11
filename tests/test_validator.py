@@ -159,3 +159,179 @@ def test_shorten_quote_by_problem():
         "Llevaba una mochila azul, un cuaderno negro y una pequeña "
         "brújula que había pertenecido a su abuelo."
     )
+
+
+def test_shorten_quote_preserves_nonconsecutive_sentences():
+    from storykeeper.validator import shorten_quote
+
+    source = (
+        "Elena llevaba una mochila azul. "
+        "La estacion estaba vacia. "
+        "La mochila pertenecia a su hermana."
+    )
+
+    result = shorten_quote(
+        source,
+        source,
+        "mochila",
+    )
+
+    assert result == source
+    assert result in source
+
+
+def test_shorten_quote_accepts_consecutive_sentences():
+    from storykeeper.validator import shorten_quote
+
+    source = (
+        "La estacion estaba vacia. "
+        "Elena llevaba una mochila azul. "
+        "La mochila pertenecia a su hermana."
+    )
+
+    result = shorten_quote(
+        source,
+        source,
+        "mochila",
+    )
+
+    assert result == (
+        "Elena llevaba una mochila azul. "
+        "La mochila pertenecia a su hermana."
+    )
+
+    assert result in source
+
+
+def test_validate_evidence_preserves_literal_continuity():
+    source = (
+        "Elena llevaba una mochila azul. "
+        "La estacion estaba vacia. "
+        "La mochila pertenecia a su hermana."
+    )
+
+    retrieved = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "text": source,
+        }
+    ]
+
+    evidence = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "quote": source,
+            "description": "mochila",
+        }
+    ]
+
+    result = validate_evidence(evidence, retrieved)
+
+    assert result[0]["valid"] is True
+    assert result[0]["quote"] == source
+    assert result[0]["quote"] in source
+
+
+def test_validate_evidence_handles_invalid_description():
+    source = (
+        "Elena llevaba una mochila azul. "
+        "La estacion estaba vacia."
+    )
+
+    retrieved = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "text": source,
+        }
+    ]
+
+    evidence = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "quote": source,
+            "description": None,
+        }
+    ]
+
+    result = validate_evidence(evidence, retrieved)
+
+    assert result[0]["valid"] is True
+    assert result[0]["quote"] == source
+
+
+def test_validate_evidence_preserves_normalized_literal_quote():
+    from storykeeper.validator import normalize_text
+
+    source = (
+        "Elena llevaba una mochila azul.\n\n"
+        "La estacion estaba vacia.\t"
+        "La mochila pertenecia a su hermana."
+    )
+
+    retrieved = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "text": source,
+        }
+    ]
+
+    evidence = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "quote": normalize_text(source),
+            "description": "mochila",
+        }
+    ]
+
+    result = validate_evidence(evidence, retrieved)
+
+    assert result[0]["valid"] is True
+    assert result[0]["quote"] == normalize_text(source)
+    assert result[0]["quote"] in normalize_text(source)
+
+
+def test_validate_evidence_rejects_nonliteral_reduction(monkeypatch):
+    from storykeeper import validator
+
+    source = (
+        "Elena llevaba una mochila azul. "
+        "La estacion estaba vacia."
+    )
+
+    retrieved = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "text": source,
+        }
+    ]
+
+    evidence = [
+        {
+            "chapter": "01_llegada.md",
+            "chunk_index": 0,
+            "quote": source,
+            "description": "mochila",
+        }
+    ]
+
+    monkeypatch.setattr(
+        validator,
+        "shorten_quote",
+        lambda *args: "Elena llevaba una mochila roja.",
+    )
+
+    result = validator.validate_evidence(
+        evidence,
+        retrieved,
+    )
+
+    assert result[0]["valid"] is True
+    assert result[0]["quote"] == source
+    assert result[0]["quote"] in source

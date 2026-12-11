@@ -6,6 +6,10 @@ from .config import TOP_K
 from .indexer import StoryIndexer
 from .ollama_client import OllamaClient
 from .validator import validate_evidence
+from .diagnosis import assess_diagnosis_consistency
+from .feature_extractor import extract_features
+from .linguistic_rules import assess_linguistic_rules
+from .response_schema import REVIEW_RESPONSE_SCHEMA
 
 
 class ContinuityAgent:
@@ -21,11 +25,100 @@ class ContinuityAgent:
         self.client = client
         self.classifier = classifier
 
+    def _append_linguistic_assessment(
+        self,
+        report: list[str],
+        scene: str,
+        retrieved: list[dict],
+        diagnosis_result: str,
+    ) -> dict | None:
+        report.extend([
+            "",
+            "COMPROBACION LINGUISTICA:",
+        ])
+
+        try:
+            features = extract_features(
+                scene,
+                retrieved,
+            )
+
+            assessment = assess_linguistic_rules(features)
+
+            status = assessment["status"]
+
+            report.append(f"- Estado: {status}")
+
+            descriptions = {
+                "value_conflict":
+                    "Discrepancia en el valor de un atributo.",
+                "temporal_conflict":
+                    "Posible conflicto cronologico.",
+                "negation_conflict":
+                    "Posible conflicto de negacion.",
+            }
+
+            for conflict in assessment["conflicts"]:
+                report.append(
+                    f"- {descriptions[conflict]}"
+                )
+
+            if status == "evidencia_insuficiente":
+                report.append(
+                    "- No hay caracteristicas comparables."
+                )
+
+            elif status == "sin_discrepancias_detectadas":
+                report.append(
+                    "- Las reglas no detectan conflictos explicitos."
+                )
+
+            if (
+                (
+                    status == "posible_incoherencia"
+                    and diagnosis_result == "coherente"
+                )
+                or (
+                    status == "sin_discrepancias_detectadas"
+                    and diagnosis_result == "posible_incoherencia"
+                )
+            ):
+                report.append(
+                    "- ADVERTENCIA: las reglas linguisticas "
+                    "discrepan del diagnostico narrativo."
+                )
+
+            if (
+                status == "evidencia_insuficiente"
+                and diagnosis_result == "posible_incoherencia"
+            ):
+                report.append(
+                    "- ADVERTENCIA: las reglas no disponen de "
+                    "informacion comparable para evaluar "
+                    "la posible incoherencia narrativa."
+                )
+
+            report.append(
+                "- Las reglas son heuristicas y no demuestran "
+                "por si solas una contradiccion."
+            )
+
+            return assessment
+
+        except Exception as exc:
+            report.append("- Estado: no_disponible")
+            report.append(
+                f"- Error auxiliar: {type(exc).__name__}: {exc}"
+            )
+
+            return None
+
     def _append_ml_assessment(
         self,
         report: list[str],
         scene: str,
         retrieved: list[dict],
+        linguistic_assessment: dict | None = None,
     ) -> None:
         if self.classifier is None:
             return
@@ -83,6 +176,30 @@ class ContinuityAgent:
                 f"- Motivo tecnico: {assessment['reason']}"
             )
 
+            if linguistic_assessment is not None:
+                rules_status = linguistic_assessment["status"]
+
+                disagreement = (
+                    (
+                        rules_status == "posible_incoherencia"
+                        and status == "compatible"
+                    )
+                    or (
+                        rules_status == "sin_discrepancias_detectadas"
+                        and status == "posible_incoherencia"
+                    )
+                )
+
+                if disagreement:
+                    report.append(
+                        "- ADVERTENCIA: las reglas linguisticas "
+                        "y el clasificador ML discrepan."
+                    )
+                    report.append(
+                        "- Se recomienda revisar las evidencias "
+                        "antes de aceptar el diagnostico."
+                    )
+
             report.append(
                 "- Caracteristicas comparables:"
             )
@@ -127,11 +244,91 @@ class ContinuityAgent:
 
         if not retrieved:
             return (
-                "No se ha encontrado información suficiente en el canon "
-                "para analizar esta escena.",
+                "RESULTADO GENERAL: evidencia_insuficiente\n\n"
+                "No se ha encontrado informacion suficiente "
+                "en el canon para analizar esta escena.",
                 [],
             )
 
+        try:
+            narrative_report, _ = self._review_narrative(
+                scene,
+                retrieved,
+            )
+
+        except Exception as exc:
+            narrative_report = (
+                "No se ha podido completar el analisis narrativo.\n"
+                f"Error: {type(exc).__name__}: {exc}"
+            )
+
+        first_line = narrative_report.splitlines()[0] if (
+            narrative_report
+        ) else ""
+
+        prefix = "RESULTADO GENERAL: "
+
+        allowed_results = {
+            "coherente",
+            "posible_incoherencia",
+            "evidencia_insuficiente",
+        }
+
+        diagnosis_result = (
+            first_line.removeprefix(prefix)
+            if first_line.startswith(prefix)
+            else None
+        )
+
+        if diagnosis_result not in allowed_results:
+            diagnosis_result = "evidencia_insuficiente"
+
+            report = [
+                f"RESULTADO GENERAL: {diagnosis_result}",
+                "",
+                "ESTADO DEL ANALISIS NARRATIVO: no_disponible",
+                "- El diagnostico generativo no es valido.",
+                "- No se han aceptado sus evidencias.",
+                "",
+                narrative_report,
+            ]
+
+        else:
+            report = narrative_report.splitlines()
+
+        linguistic_assessment = (
+            self._append_linguistic_assessment(
+                report,
+                scene,
+                retrieved,
+                diagnosis_result,
+            )
+        )
+
+        self._append_ml_assessment(
+            report,
+            scene,
+            retrieved,
+            linguistic_assessment,
+        )
+
+        report.extend([
+            "",
+            "LIMITACIONES DEL ANALISIS:",
+            "- La verificacion de citas comprueba su presencia "
+            "literal en el canon recuperado.",
+            "- No constituye una validacion semantica completa.",
+            "- La ausencia de discrepancias detectadas no "
+            "garantiza la coherencia de toda la escena.",
+        ])
+
+        return "\n".join(report), retrieved
+
+    def _review_narrative(
+        self,
+        scene: str,
+        retrieved: list[dict],
+    ) -> tuple[str, list[dict]]:
         context = "\n\n".join(
             f"[Capítulo: {item['chapter']} | "
             f"Fragmento: {item['chunk_index']}]\n"
@@ -140,85 +337,77 @@ class ContinuityAgent:
         )
 
         prompt = f"""
-Eres StoryKeeper, un asistente especializado en revisar la continuidad
-de novelas y relatos extensos.
+Eres StoryKeeper, un asistente de continuidad narrativa.
 
-Analiza la escena y contrástala exclusivamente con el canon recuperado.
+Compara exclusivamente las afirmaciones de la escena con el canon
+recuperado. No busques contradicciones a la fuerza.
 
-REGLAS:
+CRITERIOS DE DECISION:
+
+1. coherente:
+   Existe informacion directamente comparable y compatible.
+   La lista problemas debe estar vacia.
+
+2. posible_incoherencia:
+   Existe una discrepancia concreta entre una afirmacion de la escena
+   y un hecho relevante del canon.
+   Describe la discrepancia y aporta citas literales.
+
+3. evidencia_insuficiente:
+   El canon recuperado no permite evaluar las afirmaciones de la escena.
+   No inventes problemas. La lista problemas debe estar vacia.
+
+REGLAS DE RAZONAMIENTO:
+
+- La coincidencia de dos afirmaciones no es una contradiccion.
+- Omitir un detalle del canon no significa negarlo.
+- Introducir una accion nueva no contradice automaticamente el canon.
+- Compartir un personaje no implica que dos hechos sean comparables.
+- No confundas hechos de objetos, personajes o momentos diferentes.
+- Considera que los atributos pueden cambiar durante una historia.
 - No inventes hechos, relaciones ni acontecimientos.
-- Distingue entre información contextual y discrepancias reales.
-- Una diferencia entre la escena y el canon puede ser una posible
-  incoherencia, aunque no demuestre un error definitivo.
-- No declares una contradicción si no tienes evidencia suficiente.
-- Si no encuentras información relevante, utiliza
-  "evidencia_insuficiente".
-- Si no detectas discrepancias, utiliza "coherente".
-- Si detectas alguna discrepancia respaldada por el canon,
-  utiliza "posible_incoherencia".
-- Cada evidencia debe proceder de un fragmento recuperado.
-- Copia literalmente la cita del fragmento, sin modificarla.
-- Utiliza la cita más breve posible que demuestre directamente
-  la información relevante para el análisis.
-- No copies el fragmento completo si basta con una oración
-  o una parte de ella.
-- La cita debe conservar el contexto suficiente para entender
-  el hecho que respalda.
-- Si varias frases son necesarias para justificar una discrepancia,
-  puedes incluirlas juntas.
-- No inventes números de fragmento ni nombres de capítulos.
-- El campo resultado debe contener EXACTAMENTE uno de estos valores:
-  "coherente", "posible_incoherencia" o "evidencia_insuficiente".
-- No combines varios resultados.
-- Cada evidencia debe incluir en "description" una descripción
-  breve del problema concreto que respalda.
 
-EJEMPLO DE EVIDENCIA:
-Si el canon dice:
-"Elena llegó al pueblo. Llevaba una mochila azul y un cuaderno negro."
+EJEMPLOS CONCEPTUALES:
 
-Y la discrepancia es que la escena menciona una mochila roja,
-la evidencia debe ser:
-"quote": "Llevaba una mochila azul."
+Canon: Laura llevaba un abrigo verde.
 
-No incluyas información que no sea necesaria para demostrar
-la discrepancia.
+Escena: Laura llevaba un abrigo verde.
+Resultado: coherente.
 
-DOCUMENTACIÓN RECUPERADA:
+Escena: Laura llevaba un abrigo amarillo.
+Resultado: posible_incoherencia, si se trata del mismo abrigo
+en un contexto temporal comparable.
+
+Escena: Laura observaba las estrellas.
+Resultado: evidencia_insuficiente.
+El color del abrigo no permite evaluar esa accion.
+
+EVIDENCIAS:
+
+- Copia citas literales y breves del canon recuperado.
+- Conserva el nombre del capitulo y el indice del fragmento.
+- Las citas deben ser directamente relevantes para la escena.
+- No inventes citas ni identificadores.
+- Si no hay evidencia relevante, devuelve una lista vacia.
+
+FORMATO:
+
+- resultado: uno de los tres resultados permitidos.
+- resumen: texto breve y consistente con el resultado.
+- informacion_canon: lista de cadenas de texto.
+- problemas: lista de objetos con descripcion y explicacion.
+- evidencias: lista de objetos con chapter, chunk_index,
+  quote y description.
+- informacion_adicional: lista de cadenas de texto.
+
+Devuelve exclusivamente el objeto JSON solicitado.
+No incluyas Markdown.
+
+CANON RECUPERADO:
 {context}
 
-ESCENA QUE SE QUIERE REVISAR:
+ESCENA:
 {scene}
-
-Devuelve exclusivamente un JSON con esta estructura:
-
-{{
-    "resultado": "coherente",
-    "resumen": "Resumen del análisis",
-    "informacion_canon": [
-        "Hechos relevantes encontrados en el canon"
-    ],
-    "problemas": [
-        {{
-            "descripcion": "Discrepancia detectada",
-            "explicacion": "Por qué entra en conflicto con el canon"
-        }}
-    ],
-    "evidencias": [
-        {{
-            "chapter": "nombre_del_capitulo.md",
-            "chunk_index": 0,
-            "quote": "Cita literal del fragmento",
-            "description": "Color de la mochila"
-        }}
-    ],
-    "informacion_adicional": [
-        "Información que sería útil consultar"
-    ]
-}}
-
-Si no hay evidencias, devuelve una lista vacía.
-No añadas Markdown ni explicaciones fuera del JSON.
 """
 
         raw_response = self.client.generate(
@@ -227,6 +416,7 @@ No añadas Markdown ni explicaciones fuera del JSON.
                 "temperature": 0,
                 "num_predict": 1000,
             },
+            response_schema=REVIEW_RESPONSE_SCHEMA,
         )
 
         # Elimina posibles bloques Markdown alrededor del JSON.
@@ -271,7 +461,10 @@ No añadas Markdown ni explicaciones fuera del JSON.
             "evidencia_insuficiente",
         }
 
-        if analysis["resultado"] not in allowed_results:
+        if (
+            not isinstance(analysis["resultado"], str)
+            or analysis["resultado"] not in allowed_results
+        ):
             return (
                 "El modelo ha devuelto un resultado no válido: "
                 f"{analysis['resultado']!r}. "
@@ -307,6 +500,47 @@ No añadas Markdown ni explicaciones fuera del JSON.
             )
 
         # Validación de las citas contra los fragmentos recuperados.
+        if not isinstance(analysis["resumen"], str):
+            return (
+                "El resumen del modelo tiene un formato incorrecto.",
+                retrieved,
+            )
+
+        if not all(
+            isinstance(item, dict)
+            and isinstance(item.get("descripcion"), str)
+            and bool(item["descripcion"].strip())
+            and isinstance(item.get("explicacion"), str)
+            and bool(item["explicacion"].strip())
+            for item in analysis["problemas"]
+        ):
+            return (
+                "El formato de los problemas detectados no es valido.",
+                retrieved,
+            )
+
+        if not all(
+            isinstance(item, str)
+            for field in (
+                "informacion_canon",
+                "informacion_adicional",
+            )
+            for item in analysis[field]
+        ):
+            return (
+                "La informacion narrativa tiene un formato incorrecto.",
+                retrieved,
+            )
+
+        if not all(
+            isinstance(item.get("description", ""), str)
+            for item in analysis["evidencias"]
+        ):
+            return (
+                "La descripcion de las evidencias no es valida.",
+                retrieved,
+            )
+
         validated_evidence = validate_evidence(
             analysis["evidencias"],
             retrieved,
@@ -314,13 +548,31 @@ No añadas Markdown ni explicaciones fuera del JSON.
 
         analysis["evidencias"] = validated_evidence
 
+        diagnosis = assess_diagnosis_consistency(
+            analysis,
+            validated_evidence,
+        )
+
         report = [
-            f"RESULTADO GENERAL: {analysis['resultado']}",
+            f"RESULTADO GENERAL: {diagnosis['result']}",
             "",
             f"RESUMEN: {analysis['resumen']}",
             "",
             "INFORMACIÓN DEL CANON:",
         ]
+
+        if diagnosis["adjusted"]:
+            report[1:1] = [
+                f"RESULTADO ORIGINAL DEL MODELO: "
+                f"{diagnosis['original_result']}",
+                "",
+                "ADVERTENCIAS DE CONSISTENCIA:",
+                *[
+                    f"- {warning}"
+                    for warning in diagnosis["warnings"]
+                ],
+                "- El diagnostico original requiere revision.",
+            ]
 
         for item in analysis["informacion_canon"]:
             report.append(f"- {item}")
@@ -354,11 +606,5 @@ No añadas Markdown ni explicaciones fuera del JSON.
 
         for item in analysis["informacion_adicional"]:
             report.append(f"- {item}")
-
-        self._append_ml_assessment(
-            report,
-            scene,
-            retrieved,
-        )
 
         return "\n".join(report), retrieved

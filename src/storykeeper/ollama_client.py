@@ -36,7 +36,12 @@ class OllamaClient:
         )
         return data["embedding"]
 
-    def generate(self, prompt: str, options: dict | None = None) -> str:
+    def generate(
+        self,
+        prompt: str,
+        options: dict | None = None,
+        response_schema: dict | None = None,
+    ) -> str:
         payload = {
             "model": self.generation_model,
             "prompt": prompt,
@@ -45,6 +50,9 @@ class OllamaClient:
 
         if options is not None:
             payload["options"] = options
+
+        if response_schema is not None:
+            payload["format"] = response_schema
 
         data = self._post("/api/generate", payload)
         return data["response"].strip()

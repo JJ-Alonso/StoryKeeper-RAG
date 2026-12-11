@@ -31,6 +31,9 @@ def shorten_quote(
     if len(sentences) <= 1:
         return normalized_quote
 
+    if not isinstance(problem, str):
+        return normalized_quote
+
     # Normaliza las palabras del problema.
     keywords = {
         word.lower()
@@ -56,7 +59,13 @@ def shorten_quote(
             relevant_sentences.append(sentence)
 
     if relevant_sentences:
-        return " ".join(relevant_sentences)
+        candidate = " ".join(relevant_sentences)
+
+        if (
+            candidate in normalized_quote
+            and candidate in normalized_source
+        ):
+            return candidate
 
     return normalized_quote
 
@@ -133,6 +142,13 @@ def validate_evidence(
             source_text,
             problem,
         )
+
+        if (
+            not shortened_quote
+            or shortened_quote not in normalized_quote
+            or shortened_quote not in source_text
+        ):
+            shortened_quote = normalized_quote
 
         validated.append({
             **item,
