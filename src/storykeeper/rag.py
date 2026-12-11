@@ -7,6 +7,9 @@ from .config import (
     GENERATION_MODEL,
     OLLAMA_BASE_URL,
     TOP_K,
+    ML_ENABLED,
+    ML_MODEL_PATH,
+    ML_METADATA_PATH,
 )
 from .indexer import StoryIndexer
 from .ollama_client import OllamaClient, OllamaError
@@ -77,7 +80,7 @@ def run_cli() -> None:
         EMBEDDING_MODEL,
     )
 
-    print("=== StoryKeeper v0.2 ===")
+    print("=== StoryKeeper v0.3 ===")
     print("Preparando la base de conocimiento...")
 
     indexer = None
@@ -94,7 +97,39 @@ def run_cli() -> None:
 
         return
 
-    agent = ContinuityAgent(indexer, client)
+    classifier = None
+
+    if ML_ENABLED:
+        try:
+            from .ml_classifier import ContinuityClassifier
+
+            classifier = ContinuityClassifier(
+                model_path=ML_MODEL_PATH,
+                metadata_path=ML_METADATA_PATH,
+            )
+
+            if classifier.available:
+                print("Clasificador ML auxiliar preparado.")
+            else:
+                print(
+                    "AVISO: Clasificador ML no disponible."
+                )
+                print(classifier.load_error)
+
+        except Exception as exc:
+            print(
+                "AVISO: No se pudo inicializar "
+                f"el clasificador ML: {exc}"
+            )
+
+    else:
+        print("Clasificador ML desactivado.")
+
+    agent = ContinuityAgent(
+        indexer,
+        client,
+        classifier=classifier,
+    )
 
     print(f"Índice preparado: {count} fragmentos.")
     print("\nModos disponibles:")

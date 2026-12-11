@@ -19,3 +19,19 @@ QDRANT_PATH = ROOT_DIR / os.getenv("QDRANT_PATH", "data/qdrant")
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "900"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 TOP_K = int(os.getenv("TOP_K", "4"))
+
+
+# Auxiliary machine learning classifier.
+ML_ENABLED = os.getenv(
+    "ML_ENABLED", "true"
+).strip().lower() in {"1", "true", "yes", "on"}
+
+ML_MODEL_PATH = ROOT_DIR / os.getenv(
+    "ML_MODEL_PATH",
+    "data/ml/artifacts/models/logistic_regression.joblib",
+)
+
+ML_METADATA_PATH = ROOT_DIR / os.getenv(
+    "ML_METADATA_PATH",
+    "data/ml/artifacts/reports/model_selection.json",
+)

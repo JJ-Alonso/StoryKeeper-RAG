@@ -11,9 +11,116 @@ from .validator import validate_evidence
 class ContinuityAgent:
     """Agente que analiza escenas contrastándolas con el canon recuperado."""
 
-    def __init__(self, indexer: StoryIndexer, client: OllamaClient):
+    def __init__(
+        self,
+        indexer: StoryIndexer,
+        client: OllamaClient,
+        classifier=None,
+    ):
         self.indexer = indexer
         self.client = client
+        self.classifier = classifier
+
+    def _append_ml_assessment(
+        self,
+        report: list[str],
+        scene: str,
+        retrieved: list[dict],
+    ) -> None:
+        if self.classifier is None:
+            return
+
+        report.extend([
+            "",
+            "EVALUACION AUXILIAR ML:",
+        ])
+
+        try:
+            assessment = self.classifier.assess(
+                scene,
+                retrieved,
+            )
+
+            status = assessment["status"]
+
+            report.append(
+                f"- Modelo: {assessment['model']}"
+            )
+
+            report.append(
+                f"- Estado: {status}"
+            )
+
+            score = assessment.get("score")
+
+            if score is not None:
+                report.append(
+                    f"- Puntuacion de incoherencia: {score:.4f}"
+                )
+
+            if status == "compatible":
+                report.append(
+                    "- El clasificador no predice una contradiccion."
+                )
+
+            elif status == "posible_incoherencia":
+                report.append(
+                    "- El clasificador detecta una posible discrepancia."
+                )
+
+            elif status == "evidencia_insuficiente":
+                report.append(
+                    "- El clasificador se abstiene por falta de "
+                    "informacion comparable."
+                )
+
+            elif status == "no_disponible":
+                report.append(
+                    "- El clasificador no esta disponible."
+                )
+
+            report.append(
+                f"- Motivo tecnico: {assessment['reason']}"
+            )
+
+            report.append(
+                "- Caracteristicas comparables:"
+            )
+
+            features = assessment.get("features", {})
+
+            for name in (
+                "value_similarity",
+                "temporal_conflict",
+                "negation_conflict",
+            ):
+                value = features.get(name)
+
+                formatted = (
+                    "no comparable"
+                    if value is None
+                    else str(value)
+                )
+
+                report.append(
+                    f"  {name}: {formatted}"
+                )
+
+        except Exception as exc:
+            report.append(
+                "- Estado: no_disponible"
+            )
+
+            report.append(
+                f"- Error auxiliar: {type(exc).__name__}: {exc}"
+            )
+
+        report.extend([
+            "- Evaluacion experimental auxiliar.",
+            "- La puntuacion no es una probabilidad calibrada.",
+            "- No sustituye el diagnostico narrativo ni "
+            "la validacion de evidencias.",
+        ])
 
     def review_scene(self, scene: str) -> tuple[str, list[dict]]:
         retrieved = self.indexer.search(scene, TOP_K)
@@ -247,5 +354,11 @@ No añadas Markdown ni explicaciones fuera del JSON.
 
         for item in analysis["informacion_adicional"]:
             report.append(f"- {item}")
+
+        self._append_ml_assessment(
+            report,
+            scene,
+            retrieved,
+        )
 
         return "\n".join(report), retrieved
