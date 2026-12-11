@@ -1,0 +1,378 @@
+{
+    "source_work": "horizonte_perdido",
+    "title": "Horizonte Perdido",
+    "source_type": "synthetic",
+    "genre": "science_fiction",
+    "split": "train",
+    "generation_method": "shared_templates_v1",
+    "facts": [
+        {
+            "id": "equipment_color",
+            "category": "color",
+            "canon": "Alex llevaba una mochila azul durante la exploración orbital.",
+            "scenes": [
+                [
+                    "Durante la exploración orbital, Alex llevaba su mochila azul.",
+                    0
+                ],
+                [
+                    "La misma mochila de Alex era amarilla durante la exploración orbital.",
+                    1
+                ],
+                [
+                    "Alex llevaba una mochila durante la exploración orbital.",
+                    0
+                ],
+                [
+                    "Alex compró otra mochila blanca después de la exploración orbital.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "notebook_color",
+            "category": "color",
+            "canon": "Vera tiene un cuaderno amarillo reservado para sus anotaciones.",
+            "scenes": [
+                [
+                    "Vera conserva su cuaderno amarillo de anotaciones.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno de anotaciones de Vera es blanco.",
+                    1
+                ],
+                [
+                    "Vera tiene un cuaderno para escribir.",
+                    0
+                ],
+                [
+                    "Vera tiene también un segundo cuaderno azul.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "access_key",
+            "category": "material",
+            "canon": "Héctor conserva una llave de hierro que abre la entrada de el laboratorio.",
+            "scenes": [
+                [
+                    "Héctor conserva la llave metálica de esa entrada.",
+                    0
+                ],
+                [
+                    "La misma llave de Héctor está hecha de madera.",
+                    1
+                ],
+                [
+                    "Héctor guarda una llave antigua de esa entrada.",
+                    0
+                ],
+                [
+                    "Héctor encontró otra llave de madera en la nave.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "secondary_key",
+            "category": "material",
+            "canon": "Celia tiene una llave de acero para abrir un armario en el hangar.",
+            "scenes": [
+                [
+                    "Celia tiene la llave metálica del armario.",
+                    0
+                ],
+                [
+                    "Celia tiene una llave de madera, la misma que abre ese armario.",
+                    1
+                ],
+                [
+                    "Celia tiene la llave de acero del armario.",
+                    0
+                ],
+                [
+                    "La llave del armario que tiene Celia no contiene ningún metal.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "first_arrival",
+            "category": "chronology",
+            "canon": "Luna llegó por primera vez a la colonia el miércoles por la tarde.",
+            "scenes": [
+                [
+                    "Luna apareció por primera vez en la colonia el miércoles por la tarde.",
+                    0
+                ],
+                [
+                    "Luna llegó por primera vez a la colonia el jueves por la tarde.",
+                    1
+                ],
+                [
+                    "Luna llegó a la colonia durante aquella semana.",
+                    0
+                ],
+                [
+                    "La primera llegada de Luna a la colonia ocurrió el jueves por la noche.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "storm",
+            "category": "chronology",
+            "canon": "La tormenta comenzó el miércoles por la noche en la colonia.",
+            "scenes": [
+                [
+                    "La tormenta empezó el miércoles por la noche en la colonia.",
+                    0
+                ],
+                [
+                    "La misma tormenta comenzó el jueves por la noche.",
+                    1
+                ],
+                [
+                    "La tormenta continuaba el jueves por la mañana.",
+                    0
+                ],
+                [
+                    "La tormenta había comenzado el jueves por la tarde.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "arrival_alone",
+            "category": "accompaniment",
+            "canon": "Darío llegó solo a el hangar el miércoles por la mañana.",
+            "scenes": [
+                [
+                    "Darío llegó sin compañía a el hangar aquella mañana.",
+                    0
+                ],
+                [
+                    "Darío llegó con Marco a el hangar el miércoles por la mañana.",
+                    1
+                ],
+                [
+                    "Darío llegó solo a el hangar y después se reunió con Marco.",
+                    0
+                ],
+                [
+                    "Darío no llegó solo a el hangar aquella mañana.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "arrival_together",
+            "category": "accompaniment",
+            "canon": "Ada llegó acompañada por Alex a la nave el jueves por la tarde.",
+            "scenes": [
+                [
+                    "Ada llegó con Alex a la nave aquella tarde.",
+                    0
+                ],
+                [
+                    "Ada llegó sola a la nave el jueves por la tarde.",
+                    1
+                ],
+                [
+                    "Ada no llegó sola a la nave aquella tarde.",
+                    0
+                ],
+                [
+                    "Ada llegó a la nave sin Alex el jueves por la tarde.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "return",
+            "category": "accompaniment",
+            "canon": "Héctor regresó solo a la colonia el jueves por la noche.",
+            "scenes": [
+                [
+                    "Héctor regresó sin compañía a la colonia aquella noche.",
+                    0
+                ],
+                [
+                    "Héctor regresó acompañado por Vera a la colonia aquella noche.",
+                    1
+                ],
+                [
+                    "Héctor se reunió con Vera y después regresó solo a la colonia.",
+                    0
+                ],
+                [
+                    "Héctor no regresó solo a la colonia el jueves por la noche.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "compass_absent",
+            "category": "negation",
+            "canon": "Vera no llevaba una brújula durante la exploración orbital.",
+            "scenes": [
+                [
+                    "Vera llegó sin brújula durante la exploración orbital.",
+                    0
+                ],
+                [
+                    "Vera llevaba una brújula durante ese mismo acontecimiento.",
+                    1
+                ],
+                [
+                    "Vera consiguió una brújula varios días después.",
+                    0
+                ],
+                [
+                    "Vera llevaba una brújula escondida durante la exploración orbital.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "compass_present",
+            "category": "negation",
+            "canon": "Marco llevaba una brújula durante la visita a la nave.",
+            "scenes": [
+                [
+                    "Marco llevaba consigo una brújula durante aquella visita.",
+                    0
+                ],
+                [
+                    "Marco no llevaba ninguna brújula durante la misma visita.",
+                    1
+                ],
+                [
+                    "Marco perdió su brújula después de la visita.",
+                    0
+                ],
+                [
+                    "Marco llevaba una mochila y una brújula durante la visita.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "friendship",
+            "category": "relationship",
+            "canon": "Alex es amigo de Darío.",
+            "scenes": [
+                [
+                    "Alex se reunió con su amigo Darío.",
+                    0
+                ],
+                [
+                    "Alex nunca ha sido amigo de Darío.",
+                    1
+                ],
+                [
+                    "El amigo de Darío apareció en la colonia.",
+                    0
+                ],
+                [
+                    "Alex y Darío son hermanos además de amigos.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "family",
+            "category": "relationship",
+            "canon": "Luna es hermana de Ada.",
+            "scenes": [
+                [
+                    "Luna habló con su hermana Ada.",
+                    0
+                ],
+                [
+                    "Luna nunca ha sido hermana de Ada.",
+                    1
+                ],
+                [
+                    "Luna y Ada mantienen una estrecha amistad.",
+                    0
+                ],
+                [
+                    "Ada se reunió con su hermana Luna.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "ownership",
+            "category": "ownership",
+            "canon": "Ada tiene un cuaderno negro que le pertenece desde su fabricación.",
+            "scenes": [
+                [
+                    "El cuaderno negro pertenece a Ada.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno negro nunca perteneció a Ada.",
+                    1
+                ],
+                [
+                    "Ada prestó temporalmente su cuaderno negro a Luna.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno siempre perteneció exclusivamente a Marco y nunca a Ada.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "life_arrival",
+            "category": "life_state",
+            "canon": "Darío estaba vivo al llegar a el laboratorio.",
+            "scenes": [
+                [
+                    "Darío seguía con vida cuando llegó a el laboratorio.",
+                    0
+                ],
+                [
+                    "Darío había muerto antes de llegar a el laboratorio.",
+                    1
+                ],
+                [
+                    "Darío murió después de llegar a el laboratorio.",
+                    0
+                ],
+                [
+                    "Darío estaba muerto al llegar a el laboratorio.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "life_date",
+            "category": "life_state",
+            "canon": "Celia estaba viva el miércoles por la mañana.",
+            "scenes": [
+                [
+                    "Celia seguía con vida el miércoles por la mañana.",
+                    0
+                ],
+                [
+                    "Celia estaba muerta el miércoles por la mañana.",
+                    1
+                ],
+                [
+                    "Celia falleció el jueves por la noche.",
+                    0
+                ],
+                [
+                    "Celia estaba inconsciente el miércoles por la mañana.",
+                    0
+                ]
+            ]
+        }
+    ]
+}

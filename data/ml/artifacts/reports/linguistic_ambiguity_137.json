@@ -1,0 +1,35 @@
+﻿{
+    "dataset_samples": 137,
+    "linguistic_features": 5,
+    "ambiguous_groups": 4,
+    "affected_samples": 49,
+    "affected_percentage": 35.77,
+    "minimum_errors": 13,
+    "empirical_accuracy_ceiling": 0.9051,
+    "groups": [
+        {
+            "group": 1,
+            "samples": 7,
+            "minimum_errors": 3,
+            "limitation": "Object identity and legitimate replacement"
+        },
+        {
+            "group": 2,
+            "samples": 6,
+            "minimum_errors": 2,
+            "limitation": "Contextual life state comparison"
+        },
+        {
+            "group": 3,
+            "samples": 15,
+            "minimum_errors": 1,
+            "limitation": "Temporal scope of negation"
+        },
+        {
+            "group": 4,
+            "samples": 21,
+            "minimum_errors": 7,
+            "limitation": "Insufficient comparable linguistic information"
+        }
+    ]
+}

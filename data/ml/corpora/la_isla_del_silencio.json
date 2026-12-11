@@ -1,0 +1,378 @@
+{
+    "source_work": "la_isla_del_silencio",
+    "title": "La Isla del Silencio",
+    "source_type": "synthetic",
+    "genre": "adventure",
+    "split": "test",
+    "generation_method": "shared_templates_v1",
+    "facts": [
+        {
+            "id": "equipment_color",
+            "category": "color",
+            "canon": "Leo llevaba una mochila blanca durante la expedición.",
+            "scenes": [
+                [
+                    "Durante la expedición, Leo llevaba su mochila blanca.",
+                    0
+                ],
+                [
+                    "La misma mochila de Leo era roja durante la expedición.",
+                    1
+                ],
+                [
+                    "Leo llevaba una mochila durante la expedición.",
+                    0
+                ],
+                [
+                    "Leo compró otra mochila verde después de la expedición.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "notebook_color",
+            "category": "color",
+            "canon": "Marina tiene un cuaderno rojo reservado para sus anotaciones.",
+            "scenes": [
+                [
+                    "Marina conserva su cuaderno rojo de anotaciones.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno de anotaciones de Marina es verde.",
+                    1
+                ],
+                [
+                    "Marina tiene un cuaderno para escribir.",
+                    0
+                ],
+                [
+                    "Marina tiene también un segundo cuaderno blanco.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "access_key",
+            "category": "material",
+            "canon": "Tomás conserva una llave de hierro que abre la entrada de el faro.",
+            "scenes": [
+                [
+                    "Tomás conserva la llave metálica de esa entrada.",
+                    0
+                ],
+                [
+                    "La misma llave de Tomás está hecha de madera.",
+                    1
+                ],
+                [
+                    "Tomás guarda una llave antigua de esa entrada.",
+                    0
+                ],
+                [
+                    "Tomás encontró otra llave de madera en la cueva.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "secondary_key",
+            "category": "material",
+            "canon": "Diana tiene una llave de acero para abrir un armario en el campamento.",
+            "scenes": [
+                [
+                    "Diana tiene la llave metálica del armario.",
+                    0
+                ],
+                [
+                    "Diana tiene una llave de madera, la misma que abre ese armario.",
+                    1
+                ],
+                [
+                    "Diana tiene la llave de acero del armario.",
+                    0
+                ],
+                [
+                    "La llave del armario que tiene Diana no contiene ningún metal.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "first_arrival",
+            "category": "chronology",
+            "canon": "Alicia llegó por primera vez a la isla el jueves por la tarde.",
+            "scenes": [
+                [
+                    "Alicia apareció por primera vez en la isla el jueves por la tarde.",
+                    0
+                ],
+                [
+                    "Alicia llegó por primera vez a la isla el viernes por la tarde.",
+                    1
+                ],
+                [
+                    "Alicia llegó a la isla durante aquella semana.",
+                    0
+                ],
+                [
+                    "La primera llegada de Alicia a la isla ocurrió el viernes por la noche.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "storm",
+            "category": "chronology",
+            "canon": "La tormenta comenzó el jueves por la noche en la isla.",
+            "scenes": [
+                [
+                    "La tormenta empezó el jueves por la noche en la isla.",
+                    0
+                ],
+                [
+                    "La misma tormenta comenzó el viernes por la noche.",
+                    1
+                ],
+                [
+                    "La tormenta continuaba el viernes por la mañana.",
+                    0
+                ],
+                [
+                    "La tormenta había comenzado el viernes por la tarde.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "arrival_alone",
+            "category": "accompaniment",
+            "canon": "Erik llegó solo a el campamento el jueves por la mañana.",
+            "scenes": [
+                [
+                    "Erik llegó sin compañía a el campamento aquella mañana.",
+                    0
+                ],
+                [
+                    "Erik llegó con Hugo a el campamento el jueves por la mañana.",
+                    1
+                ],
+                [
+                    "Erik llegó solo a el campamento y después se reunió con Hugo.",
+                    0
+                ],
+                [
+                    "Erik no llegó solo a el campamento aquella mañana.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "arrival_together",
+            "category": "accompaniment",
+            "canon": "Elisa llegó acompañada por Leo a la cueva el viernes por la tarde.",
+            "scenes": [
+                [
+                    "Elisa llegó con Leo a la cueva aquella tarde.",
+                    0
+                ],
+                [
+                    "Elisa llegó sola a la cueva el viernes por la tarde.",
+                    1
+                ],
+                [
+                    "Elisa no llegó sola a la cueva aquella tarde.",
+                    0
+                ],
+                [
+                    "Elisa llegó a la cueva sin Leo el viernes por la tarde.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "return",
+            "category": "accompaniment",
+            "canon": "Tomás regresó solo a la isla el viernes por la noche.",
+            "scenes": [
+                [
+                    "Tomás regresó sin compañía a la isla aquella noche.",
+                    0
+                ],
+                [
+                    "Tomás regresó acompañado por Marina a la isla aquella noche.",
+                    1
+                ],
+                [
+                    "Tomás se reunió con Marina y después regresó solo a la isla.",
+                    0
+                ],
+                [
+                    "Tomás no regresó solo a la isla el viernes por la noche.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "compass_absent",
+            "category": "negation",
+            "canon": "Marina no llevaba una brújula durante la expedición.",
+            "scenes": [
+                [
+                    "Marina llegó sin brújula durante la expedición.",
+                    0
+                ],
+                [
+                    "Marina llevaba una brújula durante ese mismo acontecimiento.",
+                    1
+                ],
+                [
+                    "Marina consiguió una brújula varios días después.",
+                    0
+                ],
+                [
+                    "Marina llevaba una brújula escondida durante la expedición.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "compass_present",
+            "category": "negation",
+            "canon": "Hugo llevaba una brújula durante la visita a la cueva.",
+            "scenes": [
+                [
+                    "Hugo llevaba consigo una brújula durante aquella visita.",
+                    0
+                ],
+                [
+                    "Hugo no llevaba ninguna brújula durante la misma visita.",
+                    1
+                ],
+                [
+                    "Hugo perdió su brújula después de la visita.",
+                    0
+                ],
+                [
+                    "Hugo llevaba una mochila y una brújula durante la visita.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "friendship",
+            "category": "relationship",
+            "canon": "Leo es amigo de Erik.",
+            "scenes": [
+                [
+                    "Leo se reunió con su amigo Erik.",
+                    0
+                ],
+                [
+                    "Leo nunca ha sido amigo de Erik.",
+                    1
+                ],
+                [
+                    "El amigo de Erik apareció en la isla.",
+                    0
+                ],
+                [
+                    "Leo y Erik son hermanos además de amigos.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "family",
+            "category": "relationship",
+            "canon": "Alicia es hermana de Elisa.",
+            "scenes": [
+                [
+                    "Alicia habló con su hermana Elisa.",
+                    0
+                ],
+                [
+                    "Alicia nunca ha sido hermana de Elisa.",
+                    1
+                ],
+                [
+                    "Alicia y Elisa mantienen una estrecha amistad.",
+                    0
+                ],
+                [
+                    "Elisa se reunió con su hermana Alicia.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "ownership",
+            "category": "ownership",
+            "canon": "Elisa tiene un cuaderno negro que le pertenece desde su fabricación.",
+            "scenes": [
+                [
+                    "El cuaderno negro pertenece a Elisa.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno negro nunca perteneció a Elisa.",
+                    1
+                ],
+                [
+                    "Elisa prestó temporalmente su cuaderno negro a Alicia.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno siempre perteneció exclusivamente a Hugo y nunca a Elisa.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "life_arrival",
+            "category": "life_state",
+            "canon": "Erik estaba vivo al llegar a el faro.",
+            "scenes": [
+                [
+                    "Erik seguía con vida cuando llegó a el faro.",
+                    0
+                ],
+                [
+                    "Erik había muerto antes de llegar a el faro.",
+                    1
+                ],
+                [
+                    "Erik murió después de llegar a el faro.",
+                    0
+                ],
+                [
+                    "Erik estaba muerto al llegar a el faro.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "life_date",
+            "category": "life_state",
+            "canon": "Diana estaba viva el jueves por la mañana.",
+            "scenes": [
+                [
+                    "Diana seguía con vida el jueves por la mañana.",
+                    0
+                ],
+                [
+                    "Diana estaba muerta el jueves por la mañana.",
+                    1
+                ],
+                [
+                    "Diana falleció el viernes por la noche.",
+                    0
+                ],
+                [
+                    "Diana estaba inconsciente el jueves por la mañana.",
+                    0
+                ]
+            ]
+        }
+    ]
+}

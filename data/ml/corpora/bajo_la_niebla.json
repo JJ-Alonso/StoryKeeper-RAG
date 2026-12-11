@@ -1,0 +1,378 @@
+{
+    "source_work": "bajo_la_niebla",
+    "title": "Bajo la Niebla",
+    "source_type": "synthetic",
+    "genre": "crime",
+    "split": "test",
+    "generation_method": "shared_templates_v1",
+    "facts": [
+        {
+            "id": "equipment_color",
+            "category": "color",
+            "canon": "Iván llevaba una mochila negra durante la investigación.",
+            "scenes": [
+                [
+                    "Durante la investigación, Iván llevaba su mochila negra.",
+                    0
+                ],
+                [
+                    "La misma mochila de Iván era azul durante la investigación.",
+                    1
+                ],
+                [
+                    "Iván llevaba una mochila durante la investigación.",
+                    0
+                ],
+                [
+                    "Iván compró otra mochila amarilla después de la investigación.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "notebook_color",
+            "category": "color",
+            "canon": "Marta tiene un cuaderno azul reservado para sus anotaciones.",
+            "scenes": [
+                [
+                    "Marta conserva su cuaderno azul de anotaciones.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno de anotaciones de Marta es amarillo.",
+                    1
+                ],
+                [
+                    "Marta tiene un cuaderno para escribir.",
+                    0
+                ],
+                [
+                    "Marta tiene también un segundo cuaderno negro.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "access_key",
+            "category": "material",
+            "canon": "Óscar conserva una llave de hierro que abre la entrada de el despacho.",
+            "scenes": [
+                [
+                    "Óscar conserva la llave metálica de esa entrada.",
+                    0
+                ],
+                [
+                    "La misma llave de Óscar está hecha de madera.",
+                    1
+                ],
+                [
+                    "Óscar guarda una llave antigua de esa entrada.",
+                    0
+                ],
+                [
+                    "Óscar encontró otra llave de madera en la fábrica.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "secondary_key",
+            "category": "material",
+            "canon": "Sofía tiene una llave de acero para abrir un armario en el puerto.",
+            "scenes": [
+                [
+                    "Sofía tiene la llave metálica del armario.",
+                    0
+                ],
+                [
+                    "Sofía tiene una llave de madera, la misma que abre ese armario.",
+                    1
+                ],
+                [
+                    "Sofía tiene la llave de acero del armario.",
+                    0
+                ],
+                [
+                    "La llave del armario que tiene Sofía no contiene ningún metal.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "first_arrival",
+            "category": "chronology",
+            "canon": "Laura llegó por primera vez a la comisaría el martes por la tarde.",
+            "scenes": [
+                [
+                    "Laura apareció por primera vez en la comisaría el martes por la tarde.",
+                    0
+                ],
+                [
+                    "Laura llegó por primera vez a la comisaría el miércoles por la tarde.",
+                    1
+                ],
+                [
+                    "Laura llegó a la comisaría durante aquella semana.",
+                    0
+                ],
+                [
+                    "La primera llegada de Laura a la comisaría ocurrió el miércoles por la noche.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "storm",
+            "category": "chronology",
+            "canon": "La tormenta comenzó el martes por la noche en la comisaría.",
+            "scenes": [
+                [
+                    "La tormenta empezó el martes por la noche en la comisaría.",
+                    0
+                ],
+                [
+                    "La misma tormenta comenzó el miércoles por la noche.",
+                    1
+                ],
+                [
+                    "La tormenta continuaba el miércoles por la mañana.",
+                    0
+                ],
+                [
+                    "La tormenta había comenzado el miércoles por la tarde.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "arrival_alone",
+            "category": "accompaniment",
+            "canon": "Rubén llegó solo a el puerto el martes por la mañana.",
+            "scenes": [
+                [
+                    "Rubén llegó sin compañía a el puerto aquella mañana.",
+                    0
+                ],
+                [
+                    "Rubén llegó con Jorge a el puerto el martes por la mañana.",
+                    1
+                ],
+                [
+                    "Rubén llegó solo a el puerto y después se reunió con Jorge.",
+                    0
+                ],
+                [
+                    "Rubén no llegó solo a el puerto aquella mañana.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "arrival_together",
+            "category": "accompaniment",
+            "canon": "Paula llegó acompañada por Iván a la fábrica el miércoles por la tarde.",
+            "scenes": [
+                [
+                    "Paula llegó con Iván a la fábrica aquella tarde.",
+                    0
+                ],
+                [
+                    "Paula llegó sola a la fábrica el miércoles por la tarde.",
+                    1
+                ],
+                [
+                    "Paula no llegó sola a la fábrica aquella tarde.",
+                    0
+                ],
+                [
+                    "Paula llegó a la fábrica sin Iván el miércoles por la tarde.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "return",
+            "category": "accompaniment",
+            "canon": "Óscar regresó solo a la comisaría el miércoles por la noche.",
+            "scenes": [
+                [
+                    "Óscar regresó sin compañía a la comisaría aquella noche.",
+                    0
+                ],
+                [
+                    "Óscar regresó acompañado por Marta a la comisaría aquella noche.",
+                    1
+                ],
+                [
+                    "Óscar se reunió con Marta y después regresó solo a la comisaría.",
+                    0
+                ],
+                [
+                    "Óscar no regresó solo a la comisaría el miércoles por la noche.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "compass_absent",
+            "category": "negation",
+            "canon": "Marta no llevaba una brújula durante la investigación.",
+            "scenes": [
+                [
+                    "Marta llegó sin brújula durante la investigación.",
+                    0
+                ],
+                [
+                    "Marta llevaba una brújula durante ese mismo acontecimiento.",
+                    1
+                ],
+                [
+                    "Marta consiguió una brújula varios días después.",
+                    0
+                ],
+                [
+                    "Marta llevaba una brújula escondida durante la investigación.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "compass_present",
+            "category": "negation",
+            "canon": "Jorge llevaba una brújula durante la visita a la fábrica.",
+            "scenes": [
+                [
+                    "Jorge llevaba consigo una brújula durante aquella visita.",
+                    0
+                ],
+                [
+                    "Jorge no llevaba ninguna brújula durante la misma visita.",
+                    1
+                ],
+                [
+                    "Jorge perdió su brújula después de la visita.",
+                    0
+                ],
+                [
+                    "Jorge llevaba una mochila y una brújula durante la visita.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "friendship",
+            "category": "relationship",
+            "canon": "Iván es amigo de Rubén.",
+            "scenes": [
+                [
+                    "Iván se reunió con su amigo Rubén.",
+                    0
+                ],
+                [
+                    "Iván nunca ha sido amigo de Rubén.",
+                    1
+                ],
+                [
+                    "El amigo de Rubén apareció en la comisaría.",
+                    0
+                ],
+                [
+                    "Iván y Rubén son hermanos además de amigos.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "family",
+            "category": "relationship",
+            "canon": "Laura es hermana de Paula.",
+            "scenes": [
+                [
+                    "Laura habló con su hermana Paula.",
+                    0
+                ],
+                [
+                    "Laura nunca ha sido hermana de Paula.",
+                    1
+                ],
+                [
+                    "Laura y Paula mantienen una estrecha amistad.",
+                    0
+                ],
+                [
+                    "Paula se reunió con su hermana Laura.",
+                    0
+                ]
+            ]
+        },
+        {
+            "id": "ownership",
+            "category": "ownership",
+            "canon": "Paula tiene un cuaderno negro que le pertenece desde su fabricación.",
+            "scenes": [
+                [
+                    "El cuaderno negro pertenece a Paula.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno negro nunca perteneció a Paula.",
+                    1
+                ],
+                [
+                    "Paula prestó temporalmente su cuaderno negro a Laura.",
+                    0
+                ],
+                [
+                    "El mismo cuaderno siempre perteneció exclusivamente a Jorge y nunca a Paula.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "life_arrival",
+            "category": "life_state",
+            "canon": "Rubén estaba vivo al llegar a el despacho.",
+            "scenes": [
+                [
+                    "Rubén seguía con vida cuando llegó a el despacho.",
+                    0
+                ],
+                [
+                    "Rubén había muerto antes de llegar a el despacho.",
+                    1
+                ],
+                [
+                    "Rubén murió después de llegar a el despacho.",
+                    0
+                ],
+                [
+                    "Rubén estaba muerto al llegar a el despacho.",
+                    1
+                ]
+            ]
+        },
+        {
+            "id": "life_date",
+            "category": "life_state",
+            "canon": "Sofía estaba viva el martes por la mañana.",
+            "scenes": [
+                [
+                    "Sofía seguía con vida el martes por la mañana.",
+                    0
+                ],
+                [
+                    "Sofía estaba muerta el martes por la mañana.",
+                    1
+                ],
+                [
+                    "Sofía falleció el miércoles por la noche.",
+                    0
+                ],
+                [
+                    "Sofía estaba inconsciente el martes por la mañana.",
+                    0
+                ]
+            ]
+        }
+    ]
+}

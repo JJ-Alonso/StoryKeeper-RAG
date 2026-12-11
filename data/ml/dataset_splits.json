@@ -1,0 +1,18 @@
+﻿{
+    "development": [
+        "storykeeper_seed"
+    ],
+    "train": [
+        "refugio_del_norte",
+        "la_corona_de_ceniza",
+        "el_ultimo_anden",
+        "horizonte_perdido"
+    ],
+    "validation": [
+        "los_secretos_de_valcarcel"
+    ],
+    "test": [
+        "bajo_la_niebla",
+        "la_isla_del_silencio"
+    ]
+}
