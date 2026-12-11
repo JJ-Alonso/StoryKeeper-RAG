@@ -391,3 +391,156 @@ def test_temporal_difference_is_not_always_a_conflict():
     )
 
     assert result["temporal_conflict"] is None
+
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "obj,canon_value,scene_value,expected",
+    [
+        ("mochila", "azul", "azul", 1.0),
+        ("mochila", "azul", "celeste", 0.85),
+        ("mochila", "celeste", "azul", 0.85),
+        ("mochila", "azul", "rojo", 0.0),
+        ("mochila", "rojo", "roja", 1.0),
+        ("llave", "hierro", "met\u00e1lica", 0.90),
+        ("llave", "hierro", "madera", 0.0),
+        ("llave", "hierro", "acero", 0.0),
+        ("llave", "acero", "met\u00e1lica", 0.90),
+        ("llave", "met\u00e1lico", "met\u00e1lica", 1.0),
+    ],
+)
+def test_semantic_value_similarity(
+    obj,
+    canon_value,
+    scene_value,
+    expected,
+):
+    canon = f"Elena llevaba una {obj} de {canon_value}."
+    scene = f"Elena llevaba una {obj} de {scene_value}."
+
+    result = extract_features(
+        scene,
+        [{"text": canon, "distance": 0.2}],
+    )
+
+    assert result["value_similarity"] == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "canon,scene,expected",
+    [
+        (
+            "La tormenta comenz\u00f3 el lunes por la noche.",
+            "La tormenta hab\u00eda comenzado el domingo por la noche.",
+            1,
+        ),
+        (
+            "La tormenta comenz\u00f3 el lunes por la noche.",
+            "La tormenta hab\u00eda empezado el lunes por la noche.",
+            0,
+        ),
+        (
+            "Elena lleg\u00f3 el lunes por la tarde.",
+            "Elena hab\u00eda llegado el martes por la tarde.",
+            1,
+        ),
+        (
+            "Elena lleg\u00f3 el lunes por la tarde.",
+            "Elena hab\u00eda llegado por la tarde.",
+            None,
+        ),
+    ],
+)
+def test_compound_predicate_temporal_conflict(
+    canon,
+    scene,
+    expected,
+):
+    result = extract_features(
+        scene,
+        [{"text": canon, "distance": 0.2}],
+    )
+
+    assert result["temporal_conflict"] == expected
+
+
+@pytest.mark.parametrize(
+    "canon,scene,expected_value,expected_time",
+    [
+        (
+            "Mart\u00edn estaba vivo.",
+            "Mart\u00edn segu\u00eda con vida.",
+            1.0, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo.",
+            "Mart\u00edn estaba muerto.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo el lunes por la tarde.",
+            "Mart\u00edn muri\u00f3 el martes por la tarde.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo el lunes por la tarde.",
+            "Mart\u00edn estaba muerto el lunes por la tarde.",
+            0.0, 0,
+        ),
+        (
+            "Mart\u00edn estaba vivo al llegar a Valdemora.",
+            "Mart\u00edn ya hab\u00eda muerto antes de llegar a Valdemora.",
+            0.0, 1,
+        ),
+        (
+            "Mart\u00edn estaba vivo al llegar a Valdemora.",
+            "Mart\u00edn segu\u00eda con vida cuando lleg\u00f3 a Valdemora.",
+            1.0, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo.",
+            "Elena estaba muerta.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo.",
+            "Mart\u00edn estaba inconsciente.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo al llegar a Valdemora.",
+            "Mart\u00edn muri\u00f3 despu\u00e9s de llegar a Valdemora.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo al llegar a Valdemora.",
+            "Mart\u00edn muri\u00f3 antes de llegar a Madrid.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn estaba vivo antes de llegar a Valdemora.",
+            "Mart\u00edn muri\u00f3 antes de llegar a Valdemora.",
+            None, None,
+        ),
+        (
+            "Mart\u00edn muri\u00f3 antes de llegar a Valdemora.",
+            "Mart\u00edn estaba vivo al llegar a Valdemora.",
+            0.0, 1,
+        ),
+    ],
+)
+def test_contextual_life_state_comparison(
+    canon,
+    scene,
+    expected_value,
+    expected_time,
+):
+    result = extract_features(
+        scene,
+        [{"text": canon, "distance": 0.2}],
+    )
+
+    assert result["value_similarity"] == expected_value
+    assert result["temporal_conflict"] == expected_time

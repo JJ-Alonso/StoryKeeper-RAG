@@ -322,3 +322,91 @@ def test_extract_facts_detects_temporal_relation_before_event():
     assert death["temporal_expression"] == (
         "antes de llegar a valdemora"
     )
+
+
+import pytest
+
+from storykeeper.fact_extractor import extract_predicate
+
+
+@pytest.mark.parametrize(
+    "sentence,expected",
+    [
+        ("La tormenta comenz\u00f3 el lunes.", "comenzar"),
+        ("La tormenta hab\u00eda comenzado el domingo.", "comenzar"),
+        ("La tormenta hab\u00eda empezado el domingo.", "comenzar"),
+        ("La tormenta ha comenzado el lunes.", "comenzar"),
+        ("Elena lleg\u00f3 el lunes.", "llegar"),
+        ("Elena hab\u00eda llegado el martes.", "llegar"),
+        ("Elena ha llegado el lunes.", "llegar"),
+        (
+            "Mart\u00edn hab\u00eda fallecido antes de llegar a Valdemora.",
+            "morir",
+        ),
+        ("Mart\u00edn ha muerto.", "morir"),
+        ("Elena hab\u00eda guardado una llave.", "conservar"),
+        ("Elena ha llevado una mochila.", "llevar"),
+        ("Elena hab\u00eda tenido un cuaderno.", "poseer"),
+        ("Elena y Laura hab\u00edan llegado.", "llegar"),
+        ("Una mochila azul.", None),
+    ],
+)
+def test_extract_compound_predicates(sentence, expected):
+    assert extract_predicate(sentence) == expected
+
+
+@pytest.mark.parametrize(
+    "sentence,expected",
+    [
+        ("Mart\u00edn estaba vivo al llegar a Valdemora.", "vivo"),
+        (
+            "Mart\u00edn segu\u00eda con vida cuando lleg\u00f3 a Valdemora.",
+            "vivo",
+        ),
+        (
+            "Mart\u00edn ya hab\u00eda muerto antes de llegar a Valdemora.",
+            "muerto",
+        ),
+        ("Mart\u00edn estaba muerto.", "muerto"),
+        ("Mart\u00edn segu\u00eda vivo.", "vivo"),
+        ("Mart\u00edn no estaba muerto.", "vivo"),
+        ("Elena estaba viva.", "vivo"),
+        ("Elena hab\u00eda fallecido.", "muerto"),
+        ("Elena estaba herida.", None),
+        ("Elena estaba inconsciente.", None),
+        ("Elena no hab\u00eda fallecido.", None),
+        ("Elena no estaba viva.", None),
+        ("Elena lleg\u00f3 con Laura.", None),
+    ],
+)
+def test_extract_life_state(sentence, expected):
+    facts = extract_facts(sentence)
+
+    states = [
+        fact["value"]
+        for fact in facts
+        if fact["attribute"] == "estado_vital"
+    ]
+
+    assert states == ([] if expected is None else [expected])
+
+
+def test_life_expression_is_not_accompaniment():
+    facts = extract_facts(
+        "Mart\u00edn segu\u00eda con vida cuando lleg\u00f3 a Valdemora."
+    )
+
+    assert not any(
+        fact["predicate"] == "acompa\u00f1ar"
+        for fact in facts
+    )
+
+
+def test_life_state_preserves_real_accompaniment():
+    facts = extract_facts("Elena lleg\u00f3 con Laura.")
+
+    assert any(
+        fact["predicate"] == "acompa\u00f1ar"
+        and fact["object"] == "Laura"
+        for fact in facts
+    )

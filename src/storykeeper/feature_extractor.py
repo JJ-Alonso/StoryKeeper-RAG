@@ -184,6 +184,9 @@ def _get_temporal_pairs(
     pairs = []
 
     for scene_fact in scene_facts:
+        if scene_fact.get("attribute") == "estado_vital":
+            continue
+
         scene_subject = _normalize(scene_fact.get("subject"))
         scene_predicate = _normalize(scene_fact.get("predicate"))
         scene_time = _normalize(
@@ -200,7 +203,8 @@ def _get_temporal_pairs(
         candidates = [
             canon_fact
             for canon_fact in canon_facts
-            if _normalize(canon_fact.get("subject")) == scene_subject
+            if canon_fact.get("attribute") != "estado_vital"
+            and _normalize(canon_fact.get("subject")) == scene_subject
             and _normalize(canon_fact.get("predicate")) == scene_predicate
             and _normalize(canon_fact.get("temporal_expression")) is not None
         ]
@@ -356,6 +360,158 @@ def _get_explicit_weekday(text: str | None) -> str | None:
     return None
 
 
+
+def _get_value_similarity(
+    attribute: str,
+    first_value: str,
+    second_value: str,
+) -> float:
+    """Calcula similitud entre valores mediante reglas semanticas."""
+
+    first = _normalize(first_value)
+    second = _normalize(second_value)
+
+    equivalents = {
+        "color": {
+            "roja": "rojo",
+            "negra": "negro",
+            "blanca": "blanco",
+            "amarilla": "amarillo",
+        },
+        "material": {
+            "met\u00e1lica": "met\u00e1lico",
+        },
+    }
+
+    aliases = equivalents.get(attribute, {})
+
+    first = aliases.get(first, first)
+    second = aliases.get(second, second)
+
+    if first == second:
+        return 1.0
+
+    related_values = {
+        "color": {
+            frozenset(("azul", "celeste")): 0.85,
+        },
+        "material": {
+            frozenset(("hierro", "met\u00e1lico")): 0.90,
+            frozenset(("acero", "met\u00e1lico")): 0.90,
+        },
+    }
+
+    pair = frozenset((first, second))
+
+    return related_values.get(attribute, {}).get(pair, 0.0)
+
+
+
+def _get_arrival_reference(
+    fact: dict[str, Any],
+) -> tuple[str, str] | None:
+    """Reconoce referencias explicitas a una llegada."""
+
+    text = str(fact.get("source_text") or "").lower()
+
+    match = re.search(
+        r"\b(antes de llegar|despu\u00e9s de llegar|"
+        r"al llegar|cuando lleg\u00f3)\s+a\s+"
+        r"([\w]+(?:\s+[\w]+)*)(?=[.,;!?]|$)",
+        text,
+    )
+
+    if match is None:
+        return None
+
+    expression = match.group(1)
+    destination = match.group(2).strip()
+
+    if expression == "antes de llegar":
+        position = "before"
+    elif expression == "despu\u00e9s de llegar":
+        position = "after"
+    else:
+        position = "at"
+
+    return position, destination
+
+
+def _get_life_state_comparison(
+    scene_fact: dict[str, Any],
+    canon_fact: dict[str, Any],
+) -> tuple[float | None, int | None]:
+    """Compara estados vitales con restricciones temporales."""
+
+    scene_value = scene_fact.get("value")
+    canon_value = canon_fact.get("value")
+
+    if (
+        scene_value not in {"vivo", "muerto"}
+        or canon_value not in {"vivo", "muerto"}
+    ):
+        return None, None
+
+    if scene_value == canon_value:
+        return 1.0, None
+
+    scene_reference = _get_arrival_reference(scene_fact)
+    canon_reference = _get_arrival_reference(canon_fact)
+
+    if scene_reference and canon_reference:
+        scene_position, scene_destination = scene_reference
+        canon_position, canon_destination = canon_reference
+
+        if scene_destination != canon_destination:
+            return None, None
+
+        positions = {
+            "before": 0,
+            "at": 1,
+            "after": 2,
+        }
+
+        scene_order = positions[scene_position]
+        canon_order = positions[canon_position]
+
+        dead_order = (
+            scene_order
+            if scene_value == "muerto"
+            else canon_order
+        )
+
+        alive_order = (
+            scene_order
+            if scene_value == "vivo"
+            else canon_order
+        )
+
+        if dead_order < alive_order:
+            return 0.0, 1
+
+        if dead_order == alive_order == 1:
+            return 0.0, 0
+
+        return None, None
+
+    scene_time = _normalize(
+        scene_fact.get("temporal_expression")
+    )
+
+    canon_time = _normalize(
+        canon_fact.get("temporal_expression")
+    )
+
+    if (
+        scene_time is not None
+        and scene_time == canon_time
+        and _get_explicit_weekday(scene_time) is not None
+    ):
+        return 0.0, 0
+
+    return None, None
+
+
 def extract_features(
     scene: str,
     retrieved: list[dict[str, Any]],
@@ -438,18 +594,36 @@ def extract_features(
         and canon_fact.get("value") is not None
     ]
 
-    if value_comparisons:
-        matching_values = sum(
-            _normalize(scene_fact["value"])
-            == _normalize(canon_fact["value"])
-            for scene_fact, canon_fact in value_comparisons
-        )
+    similarities = []
+    life_temporal_results = []
 
-        value_similarity = (
-            matching_values / len(value_comparisons)
-        )
-    else:
-        value_similarity = None
+    for scene_fact, canon_fact in value_comparisons:
+        if scene_fact["attribute"] == "estado_vital":
+            similarity, life_conflict = _get_life_state_comparison(
+                scene_fact,
+                canon_fact,
+            )
+
+            if similarity is not None:
+                similarities.append(similarity)
+
+            if life_conflict is not None:
+                life_temporal_results.append(life_conflict)
+
+        else:
+            similarities.append(
+                _get_value_similarity(
+                    scene_fact["attribute"],
+                    scene_fact["value"],
+                    canon_fact["value"],
+                )
+            )
+
+    value_similarity = (
+        sum(similarities) / len(similarities)
+        if similarities
+        else None
+    )
 
 
     # Conflicto temporal: se emparejan hechos por sujeto
@@ -525,6 +699,14 @@ def extract_features(
                 negation_conflict,
                 accompaniment_conflict,
             )
+
+    if life_temporal_results:
+        results = life_temporal_results.copy()
+
+        if temporal_conflict is not None:
+            results.append(temporal_conflict)
+
+        temporal_conflict = max(results)
 
     return {
         "entity_match": entity_match,

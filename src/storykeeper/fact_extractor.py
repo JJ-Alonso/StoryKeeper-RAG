@@ -294,6 +294,109 @@ def split_coordinated_actions(text: str) -> list[str]:
     ]
 
 
+
+def extract_predicate(text: str) -> str | None:
+    """Reconoce predicados simples y tiempos verbales compuestos."""
+
+    known_predicates = {
+        "llegar",
+        "llevar",
+        "conservar",
+        "comenzar",
+        "morir",
+        "poseer",
+    }
+
+    participles = {
+        "comenzado": "comenzar",
+        "empezado": "comenzar",
+        "llegado": "llegar",
+        "aparecido": "llegar",
+        "fallecido": "morir",
+        "muerto": "morir",
+        "conservado": "conservar",
+        "guardado": "conservar",
+        "llevado": "llevar",
+        "tenido": "poseer",
+    }
+
+    auxiliaries = {
+        "he", "has", "ha", "hemos", "hab\u00e9is", "han",
+        "hab\u00eda", "hab\u00edas", "hab\u00edamos",
+        "hab\u00edais", "hab\u00edan",
+        "hube", "hubiste", "hubo", "hubimos",
+        "hubisteis", "hubieron",
+        "habr\u00e9", "habr\u00e1s", "habr\u00e1",
+        "habremos", "habr\u00e9is", "habr\u00e1n",
+        "habr\u00eda", "habr\u00edas", "habr\u00edamos",
+        "habr\u00edais", "habr\u00edan",
+        "haya", "hayas", "hayamos", "hay\u00e1is", "hayan",
+        "hubiera", "hubieras", "hubi\u00e9ramos",
+        "hubierais", "hubieran",
+    }
+
+    words = re.findall(r"\b\w+\b", text.lower())
+
+    for index, word in enumerate(words):
+        if word in auxiliaries and index + 1 < len(words):
+            participle = words[index + 1]
+
+            if participle in participles:
+                return participles[participle]
+
+        normalized = normalize_word(word)
+
+        if normalized in known_predicates:
+            return normalized
+
+    return None
+
+
+
+def extract_life_state(text: str) -> str | None:
+    """Reconoce estados vitales expresados explicitamente."""
+
+    normalized = text.lower()
+
+    patterns = [
+        (
+            r"\bno\s+(?:estaba|estaban|est\u00e1|est\u00e1n|"
+            r"segu\u00eda|segu\u00edan)\s+muert[oa]s?\b",
+            "vivo",
+        ),
+        (
+            r"\b(?:estaba|estaban|est\u00e1|est\u00e1n|"
+            r"segu\u00eda|segu\u00edan|continuaba|continuaban)\s+"
+            r"(?:viv[oa]s?|con\s+vida)\b",
+            "vivo",
+        ),
+        (
+            r"\b(?:estaba|estaban|est\u00e1|est\u00e1n|"
+            r"segu\u00eda|segu\u00edan)\s+muert[oa]s?\b",
+            "muerto",
+        ),
+    ]
+
+    for pattern, state in patterns:
+        match = re.search(pattern, normalized)
+
+        if match:
+            prefix = normalized[:match.start()]
+
+            if re.search(r"\b(?:no|nunca)\s*$", prefix):
+                return None
+
+            return state
+
+    if (
+        extract_predicate(text) == "morir"
+        and not detect_negation(text)
+    ):
+        return "muerto"
+
+    return None
+
+
 def extract_facts(text: str) -> list[dict[str, Any]]:
     """
     Extrae hechos básicos de un texto.
@@ -320,26 +423,7 @@ def extract_facts(text: str) -> list[dict[str, Any]]:
         relation = extract_relation(sentence)
         temporal_expression = extract_temporal_expression(sentence)
 
-        normalized_words = [
-            normalize_word(word)
-            for word in re.findall(r"\b\w+\b", sentence.lower())
-        ]
-
-        predicate = next(
-            (
-                word
-                for word in normalized_words
-                if word in {
-                    "llegar",
-                    "llevar",
-                    "conservar",
-                    "comenzar",
-                    "morir",
-                    "poseer",
-                }
-            ),
-            None,
-        )
+        predicate = extract_predicate(sentence)
 
         # Detecta acciones de transporte integradas
         # en construcciones de llegada.
@@ -372,10 +456,17 @@ def extract_facts(text: str) -> list[dict[str, Any]]:
                 predicate = "poseer"
 
         # Extrae los acompañantes de la persona que llega.
+        companion_text = re.sub(
+            r"\bcon\s+vida\b",
+            "",
+            sentence,
+            flags=re.IGNORECASE,
+        )
+
         companions = (
             []
             if is_meeting_expression(sentence)
-            else extract_companions(sentence)
+            else extract_companions(companion_text)
         )
 
         # Reconocer construcciones donde el acompañante
@@ -535,6 +626,21 @@ def extract_facts(text: str) -> list[dict[str, Any]]:
                 "value": None,
                 "temporal_expression": None,
                 "negated": arrives_alone,
+                "source_text": sentence,
+            })
+
+        life_state = extract_life_state(sentence)
+
+        if subject is not None and life_state is not None:
+            facts.append({
+                "subject": subject,
+                "predicate": "estado",
+                "object": None,
+                "relation": None,
+                "attribute": "estado_vital",
+                "value": life_state,
+                "temporal_expression": temporal_expression,
+                "negated": False,
                 "source_text": sentence,
             })
 
