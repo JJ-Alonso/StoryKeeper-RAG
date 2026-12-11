@@ -1,7 +1,22 @@
-venv/
-.venv/
+
 __pycache__/
 *.py[cod]
-.chroma/
+*.egg-info/
+.venv/
 .env
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+
+data/chroma/
+data/qdrant/
+
+.coverage
+htmlcov/
+
+
+# Temporary backups and development patches
+*.bak
+data/ml/patch_entity_resolution.py

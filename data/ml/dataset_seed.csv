@@ -1,0 +1,31 @@
+canon,scene,entity_match,attribute_match,value_similarity,temporal_conflict,negation_conflict,evidence_count,retrieval_score,label,source_group
+"Elena llegó con una mochila azul","Elena apareció llevando su mochila azul",1,1,1.0,0,0,2,0.94,0,mochila_color
+"Elena llegó con una mochila azul","Elena apareció llevando una mochila roja",1,1,0.0,0,0,2,0.93,1,mochila_color
+"Elena llegó con una mochila azul","Elena llevaba una mochila de color celeste",1,1,0.85,0,0,2,0.89,0,mochila_color
+"Elena llegó con una mochila azul","Elena llevaba una mochila verde",1,1,0.0,0,0,1,0.87,1,mochila_color
+"Martín conserva una llave de hierro","Martín guardó la vieja llave metálica",1,1,0.9,0,0,2,0.91,0,llave_material
+"Martín conserva una llave de hierro","Martín guardó una llave de madera",1,1,0.0,0,0,2,0.92,1,llave_material
+"Martín conserva una llave de hierro","El amigo de Elena conservaba la llave de hierro",0.9,1,1.0,0,0,2,0.86,0,llave_material
+"Martín conserva una llave de hierro","Martín conservaba una llave antigua",1,0,0.5,0,0,1,0.72,0,llave_material
+"Elena tiene un cuaderno negro","Elena llevaba consigo un cuaderno negro",1,1,1.0,0,0,2,0.95,0,cuaderno_color
+"Elena tiene un cuaderno negro","Elena llevaba consigo un cuaderno blanco",1,1,0.0,0,0,2,0.94,1,cuaderno_color
+"Martín es amigo de Elena","Elena se reunió con su amigo Martín",1,1,1.0,0,0,2,0.93,0,relacion_personajes
+"Martín es amigo de Elena","Elena se reunió con su hermano Martín",1,1,0.0,0,0,2,0.91,1,relacion_personajes
+"Martín es amigo de Elena","El amigo de Elena apareció en la estación",0.9,1,1.0,0,0,2,0.84,0,relacion_personajes
+"Martín es amigo de Elena","Martín apareció en la estación",1,0,0.5,0,0,1,0.76,0,relacion_personajes
+"Martín conserva una llave de hierro","Martín llevaba la llave de hierro en el bolsillo",1,1,1.0,0,0,2,0.92,0,posesion_llave
+"Martín conserva una llave de hierro","Elena llevaba la llave de hierro en el bolsillo",0.5,1,0.0,0,0,2,0.90,1,posesion_llave
+"Elena tiene un cuaderno negro","El cuaderno negro pertenecía a Elena",1,1,1.0,0,0,2,0.89,0,posesion_cuaderno
+"Elena tiene un cuaderno negro","El cuaderno negro pertenecía a Martín",0.5,1,0.0,0,0,2,0.88,1,posesion_cuaderno
+"Elena llegó sola a Valdemora","Elena llegó a Valdemora sin compañía",1,1,1.0,0,0,2,0.94,0,llegada_sola
+"Elena llegó sola a Valdemora","Elena llegó a Valdemora acompañada por Martín",1,1,0.0,0,0,2,0.93,1,llegada_sola
+"Elena llegó el lunes por la tarde","Elena apareció en Valdemora el lunes al anochecer",1,1,0.9,0,0,2,0.91,0,cronologia_llegada
+"Elena llegó el lunes por la tarde","Elena apareció en Valdemora el martes por la tarde",1,1,0.0,1,0,2,0.92,1,cronologia_llegada
+"La tormenta comenzó el lunes por la noche","La tormenta empezó aquella misma noche",1,1,0.95,0,0,2,0.87,0,cronologia_tormenta
+"La tormenta comenzó el lunes por la noche","La tormenta había comenzado el domingo por la noche",1,1,0.0,1,0,2,0.90,1,cronologia_tormenta
+"Elena no llevaba una brújula","Elena llegó sin llevar ninguna brújula",1,1,1.0,0,0,2,0.93,0,negacion_brujula
+"Elena no llevaba una brújula","Elena llegó llevando una brújula",1,1,0.0,0,1,2,0.94,1,negacion_brujula
+"Martín estaba vivo al llegar a Valdemora","Martín seguía con vida cuando llegó a Valdemora",1,1,1.0,0,0,2,0.91,0,estado_martin
+"Martín estaba vivo al llegar a Valdemora","Martín ya había muerto antes de llegar a Valdemora",1,1,0.0,1,1,2,0.92,1,estado_martin
+"Elena llegó el lunes por la tarde","Elena llegó a Valdemora durante la tarde",1,1,0.95,0,0,1,0.65,0,informacion_parcial
+"Elena llegó el lunes por la tarde","Elena llegó a Valdemora en algún momento de aquella semana",1,1,0.65,0,0,1,0.62,0,informacion_parcial

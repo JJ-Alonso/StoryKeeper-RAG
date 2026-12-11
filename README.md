@@ -1,110 +1,136 @@
-# StoryKeeper — RAG para continuidad narrativa
+# StoryKeeper
 
-Prototipo académico que utiliza embeddings, una base vectorial y un modelo generativo local para recuperar información de una novela y analizar posibles errores de continuidad.
+StoryKeeper is a local AI assistant designed to help writers query and maintain the continuity of fictional universes.
 
-## Tecnologías
+## v0.1 — Semantic Q&A
 
-- Python 3.13
-- Ollama
-- `gemma3:4b` para generar respuestas
-- `nomic-embed-text` para crear embeddings
-- ChromaDB para almacenar y recuperar fragmentos
+The first version intentionally has a small scope:
 
-## 1. Requisitos
+1. Load `.txt` and `.md` chapters.
+2. Split chapters into overlapping chunks.
+3. Generate embeddings with Ollama (`nomic-embed-text`).
+4. Store embeddings in ChromaDB.
+5. Retrieve the most relevant passages for a question.
+6. Ask Ollama (`gemma3:4b`) to answer using only the retrieved context.
 
-Instala Ollama y descarga los dos modelos:
+This is the foundation for later versions:
+- v0.2 — narrative memory
+- v0.3 — agent + tools
+- v0.4 — continuity checker
+- v0.5 — user interface
+- v0.6 — evaluation
+- v1.0 — portfolio release
 
-```powershell
+## Requirements
+
+- Python 3.13 recommended
+- Ollama installed and running
+- `gemma3:4b`
+- `nomic-embed-text`
+
+Pull the models:
+
+```bash
 ollama pull gemma3:4b
 ollama pull nomic-embed-text
 ```
 
-Comprueba que Ollama está funcionando:
+## Setup on Windows
 
 ```powershell
-ollama list
-```
-
-## 2. Preparar el entorno
-
-Desde la carpeta del proyecto:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Si PowerShell bloquea la activación del entorno, puedes ejecutar:
+If PowerShell blocks activation, you can run the project without activating the environment:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m storykeeper
 ```
 
-## 3. Indexar la documentación
+## Run
+
+From the repository root:
 
 ```powershell
-python main.py index
+python -m storykeeper
 ```
 
-El programa lee `data/novel_notes.md`, divide el contenido en fragmentos, genera sus embeddings y los almacena en ChromaDB dentro de `.chroma/`.
+The first run indexes the demo chapters in `data/demo/chapters/`.
 
-Cada vez que modifiques las notas de la novela, vuelve a ejecutar el comando `index`.
+Then ask questions such as:
 
-## 4. Consultar la continuidad
+- ¿Dónde se encuentra Elena al comienzo de la historia?
+- ¿Qué objeto lleva Martín?
+- ¿Qué ocurrió durante la tormenta?
+- ¿Quién conoce el secreto de Clara?
 
-```powershell
-python main.py ask
-```
+Type `salir` to quit.
 
-La aplicación solicitará una escena. También puedes pasarla directamente:
+## Reset the index
 
-```powershell
-python main.py ask --scene "Larrubia dejó el bastón y salió corriendo detrás de Chupete."
-```
-
-El agente:
-1. Genera un embedding de la consulta.
-2. Recupera los fragmentos semánticamente más relacionados.
-3. Construye un prompt con la escena y los fragmentos recuperados.
-4. Pide a Gemma que analice la continuidad sin inventar información.
-5. Muestra los fragmentos utilizados como fuentes.
-
-## 5. Estructura
+Delete:
 
 ```text
-storykeeper-rag/
-├── data/
-│   └── novel_notes.md
-├── storykeeper/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── knowledge_base.py
-│   └── agent.py
-├── .gitignore
-├── main.py
+data/chroma/
+```
+
+and run StoryKeeper again.
+
+## Architecture
+
+```text
+Markdown/TXT chapters
+        |
+        v
+    Chunker
+        |
+        v
+Ollama embeddings
+        |
+        v
+     ChromaDB
+        |
+        v
+ Semantic retrieval
+        |
+        v
+ Ollama gemma3:4b
+        |
+        v
+     Answer
+```
+
+## Project structure
+
+```text
+StoryKeeper/
+├── README.md
 ├── requirements.txt
-└── README.md
+├── .env.example
+├── .gitignore
+├── data/
+│   ├── chroma/
+│   └── demo/
+│       └── chapters/
+├── src/
+│   └── storykeeper/
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── config.py
+│       ├── embeddings.py
+│       ├── indexer.py
+│       ├── ollama_client.py
+│       ├── rag.py
+│       └── chunking.py
+└── tests/
 ```
 
-## Alcance y limitaciones
+## Important design decision
 
-Este prototipo demuestra el flujo RAG, pero no garantiza que el modelo detecte todas las contradicciones. La recuperación semántica puede no encontrar un dato relevante o puede recuperar fragmentos que no sean suficientes. El modelo también puede interpretar mal la escena.
+v0.1 deliberately does **not** try to model characters, relationships or chronology as structured data. Those capabilities belong to the next layers of StoryKeeper.
 
-Para evaluar el sistema, conviene preparar escenas con contradicciones conocidas y comprobar si recupera la información correcta y si su análisis coincide con una revisión humana. La decisión narrativa final corresponde al escritor.
-
-## Subirlo a GitHub
-
-Crea un repositorio vacío en GitHub y, desde esta carpeta, ejecuta:
-
-```powershell
-git init
-git add .
-git commit -m "Primera versión de StoryKeeper con RAG y embeddings"
-git branch -M main
-git remote add origin https://github.com/USUARIO/storykeeper-rag.git
-git push -u origin main
-```
-
-Sustituye la URL por la de tu repositorio.
+The goal of v0.1 is to establish a reliable semantic retrieval foundation before adding agentic behavior.
