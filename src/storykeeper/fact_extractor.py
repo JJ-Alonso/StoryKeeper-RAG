@@ -179,12 +179,47 @@ def extract_relation(text: str) -> str | None:
     return None
 
 
+
+IGNORED_SUBJECT_WORDS = {
+    "el", "la", "los", "las", "un", "una",
+    "durante", "aquel", "aquella", "aquellos",
+    "aquellas", "en", "antes", "despu\u00e9s",
+    "cuando", "mientras", "dentro", "fuera",
+    "desde", "hasta", "por", "para", "con",
+    "sin", "sobre", "tras", "entre",
+    "cap\u00edtulo", "parte", "tratado",
+    "no", "nunca", "entonces", "luego",
+    "\u00e9l", "ella", "ellos", "ellas",
+    "ambos", "ambas", "a", "al",
+    "hab\u00eda", "habia", "estaba",
+    "estaban", "era", "eran",
+}
+
+
+def _is_subject_candidate(word: str) -> bool:
+    """Reject known grammatical words and recognized verbs."""
+
+    normalized = word.lower()
+
+    if normalized in IGNORED_SUBJECT_WORDS:
+        return False
+
+    if normalized in SYNONYMS:
+        return False
+
+    if extract_predicate(word) is not None:
+        return False
+
+    return True
+
+
 def extract_subject(text: str) -> str | None:
-    """Extrae una entidad con nombre propio mediante una heurística."""
+    """Extract a candidate subject using conservative heuristics."""
 
     indirect_reference = re.search(
         r"\b(?:el|la) (amigo|amiga|hermano|hermana) de "
-        r"([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)",
+        r"([A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
+        r"[a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]+)",
         text,
         flags=re.IGNORECASE,
     )
@@ -195,25 +230,93 @@ def extract_subject(text: str) -> str | None:
             f"de {indirect_reference.group(2)}"
         )
 
-    matches = re.findall(
-        r"\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b",
+    matches = re.finditer(
+        r"\b[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
+        r"[a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]+\b",
         text,
     )
 
-    ignored = {
-        "El", "La", "Los", "Las", "Un", "Una",
-        "Durante", "Aquel", "Aquella",
-    }
-
     for match in matches:
-        if match not in ignored:
-            return match
+        candidate = match.group(0)
 
-    # Permite reconocer sujetos no humanos conocidos.
+        if not _is_subject_candidate(candidate):
+            continue
+
+        prefix = text[:match.start()].strip()
+
+        # Reject names introduced as complements.
+        if re.search(
+            r"\b(?:de|a|con|por|para|hasta|desde)\s*$",
+            prefix,
+            flags=re.IGNORECASE,
+        ):
+            continue
+
+        # A name after a recognized predicate is not
+        # automatically the grammatical subject.
+        if extract_predicate(prefix) is not None:
+            continue
+
+        return candidate
+
     if re.search(r"\bla tormenta\b", text.lower()):
         return "tormenta"
 
     return None
+
+
+def _remove_flattened_heading(text: str) -> str:
+    """Remove a Markdown chapter heading when a subject is identifiable."""
+
+    if not text.lstrip().startswith("#"):
+        return text
+
+    match = re.search(
+        r"\b([A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
+        r"[a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]+)"
+        r"\s+(\w+)\b",
+        text,
+    )
+
+    for candidate in re.finditer(
+        r"\b([A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
+        r"[a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]+)"
+        r"\s+(\w+)\b",
+        text,
+    ):
+        if (
+            _is_subject_candidate(candidate.group(1))
+            and extract_predicate(candidate.group(2)) is not None
+        ):
+            return text[candidate.start():]
+
+    return text
+
+
+def _has_multiple_subject_candidates(text: str) -> bool:
+    """Detect explicit coordination of named subjects."""
+
+    name = (
+        r"[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
+        r"[a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]+"
+    )
+
+    return re.search(
+        rf"\b{name}\s+(?:y|e|o)\s+{name}\b",
+        text,
+    ) is not None
+
+
+def _can_inherit_subject(text: str) -> bool:
+    """Allow inheritance only for supported singular verb forms."""
+
+    return re.match(
+        r"^\s*(?:no\s+)?"
+        r"(?:llevaba|conservaba|guardaba|"
+        r"ten\u00eda|tiene|conserva|guard\u00f3)\b",
+        text,
+        flags=re.IGNORECASE,
+    ) is not None
 
 
 def extract_temporal_expression(text: str) -> str | None:
@@ -287,11 +390,24 @@ def split_coordinated_actions(text: str) -> list[str]:
         r"murió|murieron|muere|mueren)\b)",
     )
 
-    return [
+    parts = [
         part.strip()
         for part in pattern.split(text)
         if part.strip()
     ]
+
+    if not parts:
+        return []
+
+    actions = [parts[0]]
+
+    for part in parts[1:]:
+        if extract_predicate(actions[-1]) is None:
+            actions[-1] += " y " + part
+        else:
+            actions.append(part)
+
+    return actions
 
 
 
@@ -406,8 +522,12 @@ def extract_facts(text: str) -> list[dict[str, Any]]:
     """
 
     facts = []
+    previous_subject = None
+    subject_age = 0
 
     sentences = []
+
+    text = _remove_flattened_heading(text)
 
     for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
         sentences.extend(split_coordinated_actions(sentence))
@@ -417,6 +537,30 @@ def extract_facts(text: str) -> list[dict[str, Any]]:
             continue
 
         subject = extract_subject(sentence)
+
+        if _has_multiple_subject_candidates(sentence):
+            previous_subject = None
+            subject_age = 0
+
+        elif subject is not None and subject != "tormenta":
+            previous_subject = subject
+            subject_age = 0
+
+        elif (
+            subject is None
+            and previous_subject is not None
+            and subject_age <= 1
+            and _can_inherit_subject(sentence)
+        ):
+            subject = previous_subject
+            subject_age += 1
+
+        else:
+            subject_age += 1
+
+            if subject_age > 1:
+                previous_subject = None
+
         object_attributes = extract_object_attributes(sentence)
         obj = extract_object(sentence)
         attribute, value = extract_attribute(sentence)

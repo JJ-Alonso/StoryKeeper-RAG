@@ -410,3 +410,132 @@ def test_life_state_preserves_real_accompaniment():
         and fact["object"] == "Laura"
         for fact in facts
     )
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Llevaba una mochila azul.",
+        "En la plaza habia una mochila azul.",
+        "La llave tenia grabado un simbolo.",
+    ],
+)
+def test_extract_subject_rejects_non_person_entities(sentence):
+    from storykeeper.fact_extractor import extract_subject
+
+    assert extract_subject(sentence) is None
+
+
+def test_extract_facts_resolves_simple_omitted_subject():
+    facts = extract_facts(
+        "Elena lleg\u00f3 a Valdemora. "
+        "Llevaba una mochila azul."
+    )
+
+    backpack = next(
+        fact for fact in facts
+        if fact["object"] == "mochila"
+    )
+
+    assert backpack["subject"] == "Elena"
+    assert backpack["value"] == "azul"
+
+
+def test_extract_facts_resolves_multiple_objects_with_omitted_subject():
+    facts = extract_facts(
+        "Elena lleg\u00f3 a Valdemora. "
+        "Llevaba una mochila azul y un cuaderno negro."
+    )
+
+    objects = {
+        (fact["subject"], fact["object"], fact["value"])
+        for fact in facts
+        if fact["object"] is not None
+    }
+
+    assert objects == {
+        ("Elena", "mochila", "azul"),
+        ("Elena", "cuaderno", "negro"),
+    }
+
+
+def test_extract_facts_does_not_infer_ambiguous_subject():
+    facts = extract_facts(
+        "Elena y Mart\u00edn llegaron al pueblo. "
+        "Llevaba una mochila azul."
+    )
+
+    backpack = next(
+        fact for fact in facts
+        if fact["object"] == "mochila"
+    )
+
+    assert backpack["subject"] is None
+
+
+def test_extract_facts_ignores_flattened_markdown_heading():
+    facts = extract_facts(
+        "# Cap\u00edtulo 1 \u2014 La llegada "
+        "Elena lleg\u00f3 a Valdemora."
+    )
+
+    arrival = next(
+        fact for fact in facts
+        if fact["predicate"] == "llegar"
+    )
+
+    assert arrival["subject"] == "Elena"
+
+
+def test_extract_facts_does_not_assign_possession_from_complement():
+    facts = extract_facts(
+        "La llave ten\u00eda grabado el mismo "
+        "s\u00edmbolo que aparec\u00eda en el "
+        "cuaderno negro de Elena."
+    )
+
+    assert not any(
+        fact["subject"] == "Elena"
+        and fact["predicate"] == "poseer"
+        and fact["object"] == "llave"
+        for fact in facts
+    )
+
+
+def test_split_coordinated_actions_preserves_shared_subject():
+    from storykeeper.fact_extractor import split_coordinated_actions
+
+    sentence = "Elena y Mart\u00edn llegaron al pueblo."
+
+    assert split_coordinated_actions(sentence) == [
+        sentence
+    ]
+
+
+def test_split_coordinated_actions_preserves_independent_actions():
+    from storykeeper.fact_extractor import split_coordinated_actions
+
+    sentence = (
+        "Elena llevaba una mochila azul y "
+        "Mart\u00edn conservaba una llave de hierro."
+    )
+
+    assert split_coordinated_actions(sentence) == [
+        "Elena llevaba una mochila azul",
+        "Mart\u00edn conservaba una llave de hierro.",
+    ]
+
+
+def test_extract_facts_recovers_context_after_ambiguous_subject():
+    facts = extract_facts(
+        "Elena y Mart\u00edn llegaron al pueblo. "
+        "Laura lleg\u00f3 a la estaci\u00f3n. "
+        "Llevaba una mochila azul."
+    )
+
+    backpack = next(
+        fact for fact in facts
+        if fact["object"] == "mochila"
+    )
+
+    assert backpack["subject"] == "Laura"

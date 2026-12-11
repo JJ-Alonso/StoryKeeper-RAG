@@ -544,3 +544,80 @@ def test_contextual_life_state_comparison(
 
     assert result["value_similarity"] == expected_value
     assert result["temporal_conflict"] == expected_time
+
+
+def test_features_detect_backpack_conflict_with_omitted_subject():
+    result = extract_features(
+        scene="Elena llevaba una mochila roja.",
+        retrieved=[
+            {
+                "text": (
+                    "Elena lleg\u00f3 a Valdemora. "
+                    "Llevaba una mochila azul."
+                ),
+                "distance": 0.2,
+            }
+        ],
+    )
+
+    assert result["entity_match"] == 1.0
+    assert result["attribute_match"] == 1
+    assert result["value_similarity"] == 0.0
+
+
+def test_features_detect_compatible_backpack_with_omitted_subject():
+    result = extract_features(
+        scene="Elena llevaba una mochila azul.",
+        retrieved=[
+            {
+                "text": (
+                    "Elena lleg\u00f3 a Valdemora. "
+                    "Llevaba una mochila azul."
+                ),
+                "distance": 0.2,
+            }
+        ],
+    )
+
+    assert result["value_similarity"] == 1.0
+
+
+def test_features_abstain_when_omitted_subject_is_ambiguous():
+    result = extract_features(
+        scene="Elena llevaba una mochila roja.",
+        retrieved=[
+            {
+                "text": (
+                    "Elena y Mart\u00edn llegaron al pueblo. "
+                    "Llevaba una mochila azul."
+                ),
+                "distance": 0.2,
+            }
+        ],
+    )
+
+    assert result["value_similarity"] is None
+
+
+def test_features_detect_conflict_in_flattened_narrative_chunk():
+    result = extract_features(
+        scene="Elena llevaba una mochila roja.",
+        retrieved=[
+            {
+                "text": (
+                    "# Cap\u00edtulo 1 \u2014 La llegada "
+                    "Elena lleg\u00f3 a Valdemora al caer la tarde. "
+                    "La estaci\u00f3n estaba casi vac\u00eda y una "
+                    "tormenta se acercaba desde las monta\u00f1as. "
+                    "Llevaba una mochila azul, un cuaderno negro "
+                    "y una peque\u00f1a br\u00fajula que hab\u00eda "
+                    "pertenecido a su abuelo."
+                ),
+                "distance": 0.2,
+            }
+        ],
+    )
+
+    assert result["entity_match"] == 1.0
+    assert result["attribute_match"] == 1
+    assert result["value_similarity"] == 0.0
