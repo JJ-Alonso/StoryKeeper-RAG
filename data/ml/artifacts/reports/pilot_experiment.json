@@ -1,0 +1,40 @@
+{
+    "experiment": "storykeeper_pilot",
+    "date": "2026-12-11",
+    "python": "3.13.15",
+    "ollama": "0.34.0",
+    "generation_model": "gemma3:4b",
+    "embedding_model": "nomic-embed-text",
+    "embedding_dimension": 768,
+    "embedding_parameters": 137000000,
+    "embedding_quantization": "F16",
+    "qdrant_client": "1.20.0",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "chunk_size": 900,
+    "chunk_overlap": 150,
+    "top_k": 4,
+    "dataset": {
+        "source_type": "synthetic",
+        "accepted_samples": 25,
+        "pending_samples": 5,
+        "class_0": 16,
+        "class_1": 9,
+        "source_groups": 8,
+        "canonical_fragments": 9
+    },
+    "retrieval": {
+        "hit_rate_at_1": 0.88,
+        "hit_rate_at_2": 1.0,
+        "hit_rate_at_4": 1.0,
+        "mrr_at_4": 0.94
+    },
+    "limitations": [
+        "Small synthetic development dataset",
+        "Canonical sentences indexed directly",
+        "No independent literary evaluation",
+        "Some features have constant values",
+        "Annotations are not independently reviewed"
+    ]
+}

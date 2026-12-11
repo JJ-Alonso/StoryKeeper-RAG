@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import math
 import uuid
 
@@ -398,23 +398,23 @@ def print_summary(rows):
     print("\nArchivo generado:", OUTPUT_PATH)
 
 
-def main():
-    if TOP_K < 1:
-        raise ValueError("TOP_K debe ser positivo.")
+def get_work_collection_name(source_work):
+    """Build a deterministic collection name for each work."""
 
-    experimental_path = STORAGE_PATH.resolve()
-    production_path = QDRANT_PATH.resolve()
+    identifier = uuid.uuid5(
+        uuid.NAMESPACE_URL,
+        f"storykeeper-ml-work:{source_work}",
+    ).hex
 
-    if (
-        experimental_path == production_path
-        or experimental_path.is_relative_to(production_path)
-        or production_path.is_relative_to(experimental_path)
-    ):
-        raise RuntimeError(
-            "El almacenamiento experimental no esta aislado."
-        )
+    return f"{COLLECTION_NAME}_{identifier}"
 
-    annotations = load_annotations()
+
+def generate_work_dataset(
+    source_work,
+    annotations,
+    service,
+):
+    """Generate features using only the canon of one work."""
 
     accepted = [
         row
@@ -423,24 +423,26 @@ def main():
     ]
 
     if not accepted:
-        raise ValueError("No hay anotaciones aceptadas.")
+        print(
+            f"Skipping {source_work}: "
+            "no accepted annotations."
+        )
+        return []
 
-    print("Anotaciones totales:", len(annotations))
-    print("Anotaciones aceptadas:", len(accepted))
-    print("Modelo de embeddings:", EMBEDDING_MODEL)
-    print("TOP_K:", TOP_K)
-
-    client = OllamaClient(
-        base_url=OLLAMA_BASE_URL,
-        generation_model=GENERATION_MODEL,
-        embedding_model=EMBEDDING_MODEL,
+    collection_name = get_work_collection_name(
+        source_work
     )
 
-    service = EmbeddingService(client)
+    print("\n" + "=" * 60)
+    print("SOURCE WORK:", source_work)
+    print("Collection:", collection_name)
+    print("Annotations:", len(annotations))
+    print("Accepted:", len(accepted))
+    print("=" * 60)
 
     store = QdrantStore(
         storage_path=STORAGE_PATH,
-        collection_name=COLLECTION_NAME,
+        collection_name=collection_name,
     )
 
     generated_rows = []
@@ -457,6 +459,11 @@ def main():
         print("Fragmentos indexados:", count)
         print("Dimension vectorial:", vector_size)
 
+        allowed_canon = {
+            row["canon"]
+            for row in annotations
+        }
+
         print("\nGENERANDO CARACTERISTICAS:")
 
         for index, annotation in enumerate(
@@ -468,6 +475,14 @@ def main():
                 service,
                 annotation["scene"],
             )
+
+            if any(
+                fragment["text"] not in allowed_canon
+                for fragment in retrieved
+            ):
+                raise RuntimeError(
+                    "Cross-work retrieval detected."
+                )
 
             features = extract_features(
                 annotation["scene"],
@@ -505,6 +520,104 @@ def main():
 
     finally:
         store.close()
+
+    print("\nWORK SUMMARY:")
+
+    hits = sum(
+        row["canon_retrieved"]
+        for row in generated_rows
+    )
+
+    print("Samples:", len(generated_rows))
+    print(
+        f"Hit Rate@{TOP_K}: "
+        f"{hits / len(generated_rows):.4f}"
+    )
+
+    return generated_rows
+
+
+def main():
+    if TOP_K < 1:
+        raise ValueError("TOP_K must be positive.")
+
+    experimental_path = STORAGE_PATH.resolve()
+    production_path = QDRANT_PATH.resolve()
+
+    if (
+        experimental_path == production_path
+        or experimental_path.is_relative_to(production_path)
+        or production_path.is_relative_to(experimental_path)
+    ):
+        raise RuntimeError(
+            "Experimental storage is not isolated."
+        )
+
+    annotations = load_annotations()
+
+    accepted = [
+        row
+        for row in annotations
+        if row["annotation_status"] == "accepted"
+    ]
+
+    if not accepted:
+        raise ValueError(
+            "No accepted annotations."
+        )
+
+    works = {}
+
+    for annotation in annotations:
+        source_work = annotation["source_work"]
+
+        works.setdefault(
+            source_work,
+            [],
+        ).append(annotation)
+
+    print("Anotaciones totales:", len(annotations))
+    print("Anotaciones aceptadas:", len(accepted))
+    print("Universos narrativos:", len(works))
+    print("Modelo de embeddings:", EMBEDDING_MODEL)
+    print("TOP_K:", TOP_K)
+
+    client = OllamaClient(
+        base_url=OLLAMA_BASE_URL,
+        generation_model=GENERATION_MODEL,
+        embedding_model=EMBEDDING_MODEL,
+    )
+
+    service = EmbeddingService(client)
+
+    generated_rows = []
+
+    for source_work in sorted(works):
+        work_rows = generate_work_dataset(
+            source_work,
+            works[source_work],
+            service,
+        )
+
+        generated_rows.extend(work_rows)
+
+    expected_ids = {
+        row["sample_id"]
+        for row in accepted
+    }
+
+    actual_ids = {
+        row["sample_id"]
+        for row in generated_rows
+    }
+
+    if (
+        len(generated_rows) != len(accepted)
+        or actual_ids != expected_ids
+    ):
+        raise RuntimeError(
+            "Generated samples do not match annotations."
+        )
 
     save_dataset(generated_rows)
     print_summary(generated_rows)

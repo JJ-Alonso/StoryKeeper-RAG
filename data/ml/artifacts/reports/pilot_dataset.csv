@@ -1,0 +1,26 @@
+sample_id,canon,scene,label,category,source_group,source_type,source_work,entity_match,attribute_match,value_similarity,temporal_conflict,negation_conflict,evidence_count,retrieval_score,canon_retrieved,canon_rank,canon_score
+seed_0001,Elena llegó con una mochila azul,Elena apareció llevando su mochila azul,0,mochila_color,seed_mochila_elena,synthetic,storykeeper_seed,1.0,1,1.0,,0,4,0.9648112632668262,1,1,0.9296225265336525
+seed_0002,Elena llegó con una mochila azul,Elena apareció llevando una mochila roja,1,mochila_color,seed_mochila_elena,synthetic,storykeeper_seed,1.0,1,0.0,,0,4,0.9327984584664563,1,1,0.8655969169329125
+seed_0003,Elena llegó con una mochila azul,Elena llevaba una mochila de color celeste,0,mochila_color,seed_mochila_elena,synthetic,storykeeper_seed,1.0,1,0.85,,,4,0.9235391712694145,1,1,0.8470783425388291
+seed_0004,Elena llegó con una mochila azul,Elena llevaba una mochila verde,1,mochila_color,seed_mochila_elena,synthetic,storykeeper_seed,1.0,1,0.0,,,4,0.944909100597221,1,1,0.889818201194442
+seed_0005,Martín conserva una llave de hierro,Martín guardó la vieja llave metálica,0,llave_material,seed_llave_martin,synthetic,storykeeper_seed,1.0,1,0.9,,0,4,0.8545798331614394,1,1,0.7091596663228787
+seed_0006,Martín conserva una llave de hierro,Martín guardó una llave de madera,1,llave_material,seed_llave_martin,synthetic,storykeeper_seed,1.0,1,0.0,,0,4,0.8808066306545237,1,1,0.7616132613090474
+seed_0008,Martín conserva una llave de hierro,Martín conservaba una llave antigua,0,llave_material,seed_llave_martin,synthetic,storykeeper_seed,1.0,,,,0,4,0.9429046927681749,1,1,0.8858093855363498
+seed_0009,Elena tiene un cuaderno negro,Elena llevaba consigo un cuaderno negro,0,cuaderno_color,seed_cuaderno_elena,synthetic,storykeeper_seed,1.0,1,1.0,,,4,0.9636567758719434,1,1,0.9273135517438869
+seed_0010,Elena tiene un cuaderno negro,Elena llevaba consigo un cuaderno blanco,1,cuaderno_color,seed_cuaderno_elena,synthetic,storykeeper_seed,1.0,1,0.0,,,4,0.903704417646939,1,1,0.807408835293878
+seed_0011,Martín es amigo de Elena,Elena se reunió con su amigo Martín,0,relacion_personajes,seed_relacion_elena_martin,synthetic,storykeeper_seed,1.0,,,,,4,0.9428979862288671,1,1,0.8857959724577342
+seed_0013,Martín es amigo de Elena,El amigo de Elena apareció en la estación,0,relacion_personajes,seed_relacion_elena_martin,synthetic,storykeeper_seed,1.0,,,,,4,0.9075072433011881,1,1,0.8150144866023763
+seed_0014,Martín es amigo de Elena,Martín apareció en la estación,0,relacion_personajes,seed_relacion_elena_martin,synthetic,storykeeper_seed,1.0,,,,0,4,0.8492728144979264,1,1,0.6985456289958527
+seed_0015,Martín conserva una llave de hierro,Martín llevaba la llave de hierro en el bolsillo,0,posesion_llave,seed_llave_martin,synthetic,storykeeper_seed,1.0,1,1.0,,,4,0.88257957005562,1,1,0.7651591401112402
+seed_0017,Elena tiene un cuaderno negro,El cuaderno negro pertenecía a Elena,0,posesion_cuaderno,seed_cuaderno_elena,synthetic,storykeeper_seed,1.0,1,1.0,,0,4,0.9630978134619241,1,1,0.9261956269238482
+seed_0019,Elena llegó sola a Valdemora,Elena llegó a Valdemora sin compañía,0,llegada_sola,seed_llegada_elena,synthetic,storykeeper_seed,1.0,,,,0,4,0.9457335101984845,1,1,0.891467020396969
+seed_0020,Elena llegó sola a Valdemora,Elena llegó a Valdemora acompañada por Martín,1,llegada_sola,seed_llegada_elena,synthetic,storykeeper_seed,1.0,,,,1,4,0.937090261579624,1,1,0.8741805231592481
+seed_0022,Elena llegó el lunes por la tarde,Elena apareció en Valdemora el martes por la tarde,1,cronologia_llegada,seed_llegada_elena,synthetic,storykeeper_seed,1.0,,,1,,4,0.9052192611856533,1,2,0.7103198411780691
+seed_0023,La tormenta comenzó el lunes por la noche,La tormenta empezó aquella misma noche,0,cronologia_tormenta,seed_tormenta,synthetic,storykeeper_seed,1.0,,,,0,4,0.8794198039965287,1,1,0.7588396079930575
+seed_0024,La tormenta comenzó el lunes por la noche,La tormenta había comenzado el domingo por la noche,1,cronologia_tormenta,seed_tormenta,synthetic,storykeeper_seed,1.0,,,1,0,4,0.8978757302691632,1,1,0.7957514605383265
+seed_0025,Elena no llevaba una brújula,Elena llegó sin llevar ninguna brújula,0,negacion_brujula,seed_brujula_elena,synthetic,storykeeper_seed,1.0,,,,0,4,0.9449700985417209,1,1,0.8899401970834419
+seed_0026,Elena no llevaba una brújula,Elena llegó llevando una brújula,1,negacion_brujula,seed_brujula_elena,synthetic,storykeeper_seed,1.0,,,,1,4,0.9532240481046078,1,1,0.9064480962092156
+seed_0027,Martín estaba vivo al llegar a Valdemora,Martín seguía con vida cuando llegó a Valdemora,0,estado_martin,seed_estado_martin,synthetic,storykeeper_seed,1.0,1,1.0,,0,4,0.9131391095990296,1,1,0.826278219198059
+seed_0028,Martín estaba vivo al llegar a Valdemora,Martín ya había muerto antes de llegar a Valdemora,1,estado_martin,seed_estado_martin,synthetic,storykeeper_seed,1.0,1,0.0,1,0,4,0.9059661848667848,1,1,0.8119323697335695
+seed_0029,Elena llegó el lunes por la tarde,Elena llegó a Valdemora durante la tarde,0,informacion_parcial,seed_llegada_elena,synthetic,storykeeper_seed,1.0,,,,,4,0.9661134863827715,1,2,0.8378273264349934
+seed_0030,Elena llegó el lunes por la tarde,Elena llegó a Valdemora en algún momento de aquella semana,0,informacion_parcial,seed_llegada_elena,synthetic,storykeeper_seed,1.0,,,,,4,0.9466203670349539,1,2,0.7708582284694065
