@@ -1,0 +1,185 @@
+﻿{
+    "source_work": "refugio_del_norte",
+    "title": "Refugio del Norte",
+    "source_type": "synthetic",
+    "genre": "postapocalyptic",
+    "split": "train",
+    "facts": [
+        {
+            "id": "mochila_adrian",
+            "category": "color",
+            "canon": "Adri\u00e1n llevaba una mochila verde durante la expedici\u00f3n del lunes.",
+            "scenes": [
+                ["Adri\u00e1n llevaba una mochila verde durante aquella expedici\u00f3n.", 0],
+                ["Adri\u00e1n llevaba una mochila roja durante la misma expedici\u00f3n del lunes.", 1],
+                ["Adri\u00e1n llevaba una mochila durante la expedici\u00f3n del lunes.", 0],
+                ["La mochila que Adri\u00e1n llevaba durante aquella expedici\u00f3n era negra.", 1]
+            ]
+        },
+        {
+            "id": "llave_daniel",
+            "category": "material",
+            "canon": "Daniel conserva una llave de acero que abre el almac\u00e9n del refugio.",
+            "scenes": [
+                ["Daniel conserva la llave met\u00e1lica del almac\u00e9n.", 0],
+                ["Daniel conserva la llave de madera que abre el almac\u00e9n.", 1],
+                ["Daniel conserva la llave del almac\u00e9n.", 0],
+                ["La misma llave del almac\u00e9n que conserva Daniel est\u00e1 hecha de madera.", 1]
+            ]
+        },
+        {
+            "id": "cuaderno_clara",
+            "category": "color",
+            "canon": "Clara tiene un cuaderno amarillo destinado exclusivamente al inventario.",
+            "scenes": [
+                ["Clara tiene un cuaderno amarillo para el inventario.", 0],
+                ["Clara tiene un cuaderno azul para ese mismo inventario.", 1],
+                ["Clara tiene un cuaderno para registrar los suministros.", 0],
+                ["El mismo cuaderno del inventario de Clara es blanco.", 1]
+            ]
+        },
+        {
+            "id": "brujula_irene",
+            "category": "negation",
+            "canon": "Irene no llevaba una br\u00fajula durante la expedici\u00f3n del martes.",
+            "scenes": [
+                ["Irene lleg\u00f3 sin br\u00fajula durante aquella expedici\u00f3n.", 0],
+                ["Irene llevaba una br\u00fajula durante la misma expedici\u00f3n del martes.", 1],
+                ["Irene llevaba una br\u00fajula durante una expedici\u00f3n posterior.", 0],
+                ["Irene lleg\u00f3 llevando una br\u00fajula durante aquella expedici\u00f3n del martes.", 1]
+            ]
+        },
+        {
+            "id": "llegada_pablo",
+            "category": "chronology",
+            "canon": "Pablo lleg\u00f3 al refugio el mi\u00e9rcoles por la tarde.",
+            "scenes": [
+                ["Pablo apareci\u00f3 en el refugio el mi\u00e9rcoles por la tarde.", 0],
+                ["La primera llegada de Pablo al refugio ocurri\u00f3 el jueves por la tarde.", 1],
+                ["Pablo lleg\u00f3 al refugio durante aquella semana.", 0],
+                ["Pablo lleg\u00f3 por primera vez al refugio el martes por la tarde.", 1]
+            ]
+        },
+        {
+            "id": "llegada_sara",
+            "category": "accompaniment",
+            "canon": "Sara lleg\u00f3 sola al refugio el lunes por la noche.",
+            "scenes": [
+                ["Sara lleg\u00f3 sin compa\u00f1\u00eda al refugio el lunes por la noche.", 0],
+                ["Sara lleg\u00f3 acompa\u00f1ada por Pablo al refugio el lunes por la noche.", 1],
+                ["Sara lleg\u00f3 sola al refugio y despu\u00e9s se reuni\u00f3 con Pablo.", 0],
+                ["Sara no lleg\u00f3 sola al refugio aquella noche del lunes.", 1]
+            ]
+        },
+        {
+            "id": "llegada_lucia",
+            "category": "accompaniment",
+            "canon": "Luc\u00eda lleg\u00f3 acompa\u00f1ada por Marcos al puesto de vigilancia el martes por la ma\u00f1ana.",
+            "scenes": [
+                ["Luc\u00eda lleg\u00f3 con Marcos al puesto de vigilancia el martes por la ma\u00f1ana.", 0],
+                ["Luc\u00eda lleg\u00f3 sola al puesto de vigilancia el martes por la ma\u00f1ana.", 1],
+                ["Luc\u00eda no lleg\u00f3 sola al puesto de vigilancia aquella ma\u00f1ana.", 0],
+                ["Luc\u00eda lleg\u00f3 al puesto de vigilancia sin Marcos el martes por la ma\u00f1ana.", 1]
+            ]
+        },
+        {
+            "id": "estado_marcos",
+            "category": "life_state",
+            "canon": "Marcos estaba vivo al llegar a la estaci\u00f3n abandonada.",
+            "scenes": [
+                ["Marcos segu\u00eda con vida cuando lleg\u00f3 a la estaci\u00f3n abandonada.", 0],
+                ["Marcos ya hab\u00eda muerto antes de llegar a la estaci\u00f3n abandonada.", 1],
+                ["Marcos muri\u00f3 despu\u00e9s de llegar a la estaci\u00f3n abandonada.", 0],
+                ["Marcos estaba muerto al llegar a la estaci\u00f3n abandonada.", 1]
+            ]
+        },
+        {
+            "id": "tormenta_refugio",
+            "category": "chronology",
+            "canon": "La tormenta comenz\u00f3 el jueves por la noche.",
+            "scenes": [
+                ["La tormenta empez\u00f3 el jueves por la noche.", 0],
+                ["La misma tormenta comenz\u00f3 el viernes por la noche.", 1],
+                ["La tormenta comenz\u00f3 durante aquella semana.", 0],
+                ["La tormenta hab\u00eda comenzado el mi\u00e9rcoles por la noche.", 1]
+            ]
+        },
+        {
+            "id": "amistad_adrian",
+            "category": "relationship",
+            "canon": "Adri\u00e1n es amigo de Daniel.",
+            "scenes": [
+                ["Adri\u00e1n se reuni\u00f3 con su amigo Daniel.", 0],
+                ["Adri\u00e1n nunca ha sido amigo de Daniel.", 1],
+                ["El amigo de Daniel apareci\u00f3 en el refugio.", 0],
+                ["Adri\u00e1n y Daniel son hermanos adem\u00e1s de amigos.", 0]
+            ]
+        },
+        {
+            "id": "propiedad_sara",
+            "category": "ownership",
+            "canon": "Sara tiene un cuaderno negro que le pertenece exclusivamente desde antes del desastre.",
+            "scenes": [
+                ["El cuaderno negro pertenec\u00eda a Sara antes del desastre.", 0],
+                ["El mismo cuaderno negro nunca perteneci\u00f3 a Sara.", 1],
+                ["Sara prest\u00f3 temporalmente su cuaderno negro a Irene.", 0],
+                ["El mismo cuaderno negro siempre perteneci\u00f3 exclusivamente a Pablo y nunca a Sara.", 1]
+            ]
+        },
+        {
+            "id": "mochila_pablo",
+            "category": "color",
+            "canon": "Pablo llevaba una mochila azul cuando lleg\u00f3 por primera vez al refugio.",
+            "scenes": [
+                ["Pablo llevaba una mochila de color celeste cuando lleg\u00f3 por primera vez al refugio.", 0],
+                ["Pablo llevaba una mochila amarilla cuando lleg\u00f3 por primera vez al refugio.", 1],
+                ["Pablo llevaba una mochila azul en su primera llegada.", 0],
+                ["Pablo consigui\u00f3 una mochila roja varios d\u00edas despu\u00e9s de llegar.", 0]
+            ]
+        },
+        {
+            "id": "llave_lucia",
+            "category": "material",
+            "canon": "Luc\u00eda conserva una llave de hierro que abre la sala de comunicaciones.",
+            "scenes": [
+                ["Luc\u00eda conserva la llave de hierro de la sala de comunicaciones.", 0],
+                ["Luc\u00eda conserva la llave de madera de esa misma sala de comunicaciones.", 1],
+                ["Luc\u00eda conserva una llave met\u00e1lica de la sala de comunicaciones.", 0],
+                ["Luc\u00eda conserva la llave antigua de la sala de comunicaciones.", 0]
+            ]
+        },
+        {
+            "id": "brujula_clara",
+            "category": "negation",
+            "canon": "Clara llevaba una br\u00fajula durante la salida del viernes.",
+            "scenes": [
+                ["Clara llevaba una br\u00fajula durante aquella salida del viernes.", 0],
+                ["Clara no llevaba ninguna br\u00fajula durante la misma salida del viernes.", 1],
+                ["Clara perdi\u00f3 la br\u00fajula el s\u00e1bado.", 0],
+                ["Clara llevaba una br\u00fajula y una mochila durante aquella salida.", 0]
+            ]
+        },
+        {
+            "id": "regreso_daniel",
+            "category": "accompaniment",
+            "canon": "Daniel regres\u00f3 solo al refugio el s\u00e1bado por la tarde.",
+            "scenes": [
+                ["Daniel regres\u00f3 sin compa\u00f1\u00eda al refugio el s\u00e1bado por la tarde.", 0],
+                ["Daniel regres\u00f3 acompa\u00f1ado por Irene al refugio el s\u00e1bado por la tarde.", 1],
+                ["Daniel se reuni\u00f3 con Irene y despu\u00e9s regres\u00f3 solo al refugio.", 0],
+                ["Daniel no regres\u00f3 solo al refugio aquella tarde del s\u00e1bado.", 1]
+            ]
+        },
+        {
+            "id": "estado_irene",
+            "category": "life_state",
+            "canon": "Irene estaba viva el domingo por la ma\u00f1ana.",
+            "scenes": [
+                ["Irene segu\u00eda con vida el domingo por la ma\u00f1ana.", 0],
+                ["Irene hab\u00eda muerto el s\u00e1bado y segu\u00eda muerta el domingo por la ma\u00f1ana.", 1],
+                ["Irene muri\u00f3 el domingo por la noche.", 0],
+                ["Irene estaba inconsciente el domingo por la ma\u00f1ana.", 0]
+            ]
+        }
+    ]
+}
