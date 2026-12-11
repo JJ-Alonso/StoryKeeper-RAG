@@ -1,0 +1,4 @@
+model,accuracy,balanced_accuracy,precision,recall,f1
+logistic_regression,0.4875,0.4875,0.42857142857142855,0.075,0.1276595744680851
+linguistic_rules,0.50625,0.50625,1.0,0.0125,0.024691358024691357
+dummy,0.5,0.5,0.0,0.0,0.0

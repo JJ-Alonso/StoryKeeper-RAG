@@ -1,0 +1,110 @@
+{
+  "experiment_version": "1.0",
+  "source_type": "literary",
+  "manifest_sha256": "0ea8916e526f19a7c4e5f614605732fa4790d29810d39b0e67c3270636bd7d24",
+  "embedding_model": "nomic-embed-text",
+  "chunk_size": 900,
+  "chunk_overlap": 150,
+  "top_k": 4,
+  "indexed_chunks": 555,
+  "feature_columns": [
+    "entity_match",
+    "attribute_match",
+    "value_similarity",
+    "temporal_conflict",
+    "negation_conflict",
+    "evidence_count",
+    "retrieval_score"
+  ],
+  "overall": {
+    "samples": 160,
+    "hits": 89,
+    "misses": 71,
+    "hit_at_1": 0.33125,
+    "hit_at_k": 0.55625,
+    "mrr_at_k": 0.4177083333333333,
+    "missing_features": {
+      "entity_match": 13,
+      "attribute_match": 160,
+      "value_similarity": 160,
+      "temporal_conflict": 160,
+      "negation_conflict": 157,
+      "evidence_count": 0,
+      "retrieval_score": 0
+    }
+  },
+  "by_work": {
+    "don_quijote": {
+      "samples": 40,
+      "hits": 26,
+      "misses": 14,
+      "hit_at_1": 0.375,
+      "hit_at_k": 0.65,
+      "mrr_at_k": 0.48125,
+      "missing_features": {
+        "entity_match": 4,
+        "attribute_match": 40,
+        "value_similarity": 40,
+        "temporal_conflict": 40,
+        "negation_conflict": 40,
+        "evidence_count": 0,
+        "retrieval_score": 0
+      }
+    },
+    "la_regenta": {
+      "samples": 40,
+      "hits": 12,
+      "misses": 28,
+      "hit_at_1": 0.175,
+      "hit_at_k": 0.3,
+      "mrr_at_k": 0.21458333333333335,
+      "missing_features": {
+        "entity_match": 0,
+        "attribute_match": 40,
+        "value_similarity": 40,
+        "temporal_conflict": 40,
+        "negation_conflict": 37,
+        "evidence_count": 0,
+        "retrieval_score": 0
+      }
+    },
+    "lazarillo_de_tormes": {
+      "samples": 40,
+      "hits": 23,
+      "misses": 17,
+      "hit_at_1": 0.375,
+      "hit_at_k": 0.575,
+      "mrr_at_k": 0.4541666666666667,
+      "missing_features": {
+        "entity_match": 6,
+        "attribute_match": 40,
+        "value_similarity": 40,
+        "temporal_conflict": 40,
+        "negation_conflict": 40,
+        "evidence_count": 0,
+        "retrieval_score": 0
+      }
+    },
+    "los_pazos_de_ulloa": {
+      "samples": 40,
+      "hits": 28,
+      "misses": 12,
+      "hit_at_1": 0.4,
+      "hit_at_k": 0.7,
+      "mrr_at_k": 0.5208333333333333,
+      "missing_features": {
+        "entity_match": 3,
+        "attribute_match": 40,
+        "value_similarity": 40,
+        "temporal_conflict": 40,
+        "negation_conflict": 40,
+        "evidence_count": 0,
+        "retrieval_score": 0
+      }
+    }
+  },
+  "classifier_evaluated": false,
+  "model_retrained": false,
+  "dataset_sha256": "1b6111c1753ca787d897c24c466f4df589516505c97ee19387c76762aa21689a",
+  "retrieval_sha256": "5bbb2b220cc6de4671bbe7734d9472e93e574a3582019d4c5f6164903de0a31f"
+}

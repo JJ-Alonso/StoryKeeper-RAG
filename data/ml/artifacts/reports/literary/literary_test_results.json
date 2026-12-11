@@ -1,0 +1,425 @@
+{
+  "experiment_version": "1.0",
+  "source_type": "literary",
+  "samples": 160,
+  "selected_model": "logistic_regression",
+  "model_sha256": "15d5b35ce6320a1b19b9bb0a635ad36ace031b0259584acd28b1e1d2ea5be639",
+  "dataset_sha256": "1b6111c1753ca787d897c24c466f4df589516505c97ee19387c76762aa21689a",
+  "manifest_sha256": "0ea8916e526f19a7c4e5f614605732fa4790d29810d39b0e67c3270636bd7d24",
+  "feature_columns": [
+    "entity_match",
+    "attribute_match",
+    "value_similarity",
+    "temporal_conflict",
+    "negation_conflict",
+    "evidence_count",
+    "retrieval_score"
+  ],
+  "retrieval": {
+    "samples": 160,
+    "hits": 89,
+    "misses": 71,
+    "hit_at_1": 0.33125,
+    "hit_at_k": 0.55625,
+    "mrr_at_k": 0.4177083333333333,
+    "missing_features": {
+      "entity_match": 13,
+      "attribute_match": 160,
+      "value_similarity": 160,
+      "temporal_conflict": 160,
+      "negation_conflict": 157,
+      "evidence_count": 0,
+      "retrieval_score": 0
+    }
+  },
+  "results": {
+    "dummy": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          0
+        ]
+      ]
+    },
+    "linguistic_rules": {
+      "accuracy": 0.50625,
+      "balanced_accuracy": 0.50625,
+      "precision": 1.0,
+      "recall": 0.0125,
+      "f1": 0.024691358024691357,
+      "confusion_matrix": [
+        [
+          80,
+          0
+        ],
+        [
+          79,
+          1
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "accuracy": 0.4875,
+      "balanced_accuracy": 0.4875,
+      "precision": 0.42857142857142855,
+      "recall": 0.075,
+      "f1": 0.1276595744680851,
+      "confusion_matrix": [
+        [
+          72,
+          8
+        ],
+        [
+          74,
+          6
+        ]
+      ]
+    }
+  },
+  "by_work": {
+    "don_quijote": {
+      "dummy": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "linguistic_rules": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.4,
+        "balanced_accuracy": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            16,
+            4
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      }
+    },
+    "la_regenta": {
+      "dummy": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "linguistic_rules": {
+        "accuracy": 0.525,
+        "balanced_accuracy": 0.525,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.09523809523809523,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            19,
+            1
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.525,
+        "balanced_accuracy": 0.525,
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1": 0.09523809523809523,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            19,
+            1
+          ]
+        ]
+      }
+    },
+    "lazarillo_de_tormes": {
+      "dummy": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "linguistic_rules": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.55,
+        "balanced_accuracy": 0.55,
+        "precision": 0.6666666666666666,
+        "recall": 0.2,
+        "f1": 0.3076923076923077,
+        "confusion_matrix": [
+          [
+            18,
+            2
+          ],
+          [
+            16,
+            4
+          ]
+        ]
+      }
+    },
+    "los_pazos_de_ulloa": {
+      "dummy": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "linguistic_rules": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "logistic_regression": {
+        "accuracy": 0.475,
+        "balanced_accuracy": 0.47500000000000003,
+        "precision": 0.3333333333333333,
+        "recall": 0.05,
+        "f1": 0.08695652173913043,
+        "confusion_matrix": [
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "by_retrieval": {
+    "miss": {
+      "samples": 71,
+      "metrics": {
+        "dummy": {
+          "accuracy": 0.49295774647887325,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              35,
+              0
+            ],
+            [
+              36,
+              0
+            ]
+          ]
+        },
+        "linguistic_rules": {
+          "accuracy": 0.5070422535211268,
+          "balanced_accuracy": 0.5138888888888888,
+          "precision": 1.0,
+          "recall": 0.027777777777777776,
+          "f1": 0.05405405405405406,
+          "confusion_matrix": [
+            [
+              35,
+              0
+            ],
+            [
+              35,
+              1
+            ]
+          ]
+        },
+        "logistic_regression": {
+          "accuracy": 0.5070422535211268,
+          "balanced_accuracy": 0.513095238095238,
+          "precision": 0.6,
+          "recall": 0.08333333333333333,
+          "f1": 0.14634146341463414,
+          "confusion_matrix": [
+            [
+              33,
+              2
+            ],
+            [
+              33,
+              3
+            ]
+          ]
+        }
+      }
+    },
+    "hit": {
+      "samples": 89,
+      "metrics": {
+        "dummy": {
+          "accuracy": 0.5056179775280899,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              45,
+              0
+            ],
+            [
+              44,
+              0
+            ]
+          ]
+        },
+        "linguistic_rules": {
+          "accuracy": 0.5056179775280899,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              45,
+              0
+            ],
+            [
+              44,
+              0
+            ]
+          ]
+        },
+        "logistic_regression": {
+          "accuracy": 0.47191011235955055,
+          "balanced_accuracy": 0.4674242424242424,
+          "precision": 0.3333333333333333,
+          "recall": 0.06818181818181818,
+          "f1": 0.11320754716981132,
+          "confusion_matrix": [
+            [
+              39,
+              6
+            ],
+            [
+              41,
+              3
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "paired_comparison": {
+    "both_correct": 73,
+    "only_model_correct": 5,
+    "only_rules_correct": 8,
+    "both_incorrect": 74
+  },
+  "model_retrained": false,
+  "model_selection_changed": false,
+  "independently_reviewed": false
+}
