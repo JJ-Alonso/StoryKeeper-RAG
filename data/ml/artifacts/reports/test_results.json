@@ -1,0 +1,143 @@
+{
+    "selected_model": "logistic_regression",
+    "selection_metric": "validation_f1",
+    "test_samples": 128,
+    "test_works": [
+        "bajo_la_niebla",
+        "la_isla_del_silencio"
+    ],
+    "model_sha256": "15d5b35ce6320a1b19b9bb0a635ad36ace031b0259584acd28b1e1d2ea5be639",
+    "dataset_sha256": "396318c94490f63355bb265ea180e927b30fc2926550cf2c8dbbed4a04c80016",
+    "splits_sha256": "091c7d72d9f56c2f0cd2cae56a113748f4c85b6f679b8f1f2eb6c31ec154479b",
+    "results": {
+        "dummy": {
+            "accuracy": 0.609375,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion_matrix": [
+                [
+                    78,
+                    0
+                ],
+                [
+                    50,
+                    0
+                ]
+            ]
+        },
+        "linguistic_rules": {
+            "accuracy": 0.859375,
+            "balanced_accuracy": 0.8415384615384616,
+            "precision": 0.8636363636363636,
+            "recall": 0.76,
+            "f1": 0.8085106382978723,
+            "confusion_matrix": [
+                [
+                    72,
+                    6
+                ],
+                [
+                    12,
+                    38
+                ]
+            ]
+        },
+        "logistic_regression": {
+            "accuracy": 0.8828125,
+            "balanced_accuracy": 0.867948717948718,
+            "precision": 0.8888888888888888,
+            "recall": 0.8,
+            "f1": 0.8421052631578947,
+            "confusion_matrix": [
+                [
+                    73,
+                    5
+                ],
+                [
+                    10,
+                    40
+                ]
+            ]
+        },
+        "decision_tree": {
+            "accuracy": 0.8671875,
+            "balanced_accuracy": 0.8443589743589743,
+            "precision": 0.9024390243902439,
+            "recall": 0.74,
+            "f1": 0.8131868131868132,
+            "confusion_matrix": [
+                [
+                    74,
+                    4
+                ],
+                [
+                    13,
+                    37
+                ]
+            ]
+        },
+        "mlp": {
+            "accuracy": 0.8828125,
+            "balanced_accuracy": 0.8607692307692307,
+            "precision": 0.926829268292683,
+            "recall": 0.76,
+            "f1": 0.8351648351648352,
+            "confusion_matrix": [
+                [
+                    75,
+                    3
+                ],
+                [
+                    12,
+                    38
+                ]
+            ]
+        }
+    },
+    "selected_model_by_work": {
+        "bajo_la_niebla": {
+            "accuracy": 0.875,
+            "balanced_accuracy": 0.8615384615384616,
+            "precision": 0.8695652173913043,
+            "recall": 0.8,
+            "f1": 0.8333333333333334,
+            "confusion_matrix": [
+                [
+                    36,
+                    3
+                ],
+                [
+                    5,
+                    20
+                ]
+            ]
+        },
+        "la_isla_del_silencio": {
+            "accuracy": 0.890625,
+            "balanced_accuracy": 0.8743589743589744,
+            "precision": 0.9090909090909091,
+            "recall": 0.8,
+            "f1": 0.851063829787234,
+            "confusion_matrix": [
+                [
+                    37,
+                    2
+                ],
+                [
+                    5,
+                    20
+                ]
+            ]
+        }
+    },
+    "paired_comparison": {
+        "both_correct": 110,
+        "only_model_correct": 3,
+        "only_rules_correct": 0,
+        "both_incorrect": 15
+    },
+    "retrained": false,
+    "model_selection_changed": false
+}

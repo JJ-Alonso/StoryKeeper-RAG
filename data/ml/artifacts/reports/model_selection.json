@@ -1,0 +1,24 @@
+{
+    "selected_model": "logistic_regression",
+    "selection_metric": "validation_f1",
+    "validation_f1": 0.851063829787234,
+    "validation_accuracy": 0.890625,
+    "validation_precision": 0.9090909090909091,
+    "validation_recall": 0.8,
+    "classification_threshold": 0.5,
+    "random_state": 42,
+    "train_samples": 240,
+    "validation_samples": 64,
+    "test_samples": 128,
+    "retrained_before_test": false,
+    "model_sha256": "15d5b35ce6320a1b19b9bb0a635ad36ace031b0259584acd28b1e1d2ea5be639",
+    "dataset_sha256": "396318c94490f63355bb265ea180e927b30fc2926550cf2c8dbbed4a04c80016",
+    "splits_sha256": "091c7d72d9f56c2f0cd2cae56a113748f4c85b6f679b8f1f2eb6c31ec154479b",
+    "selection_reason": "Highest positive-class F1 on validation, interpretability and small train-validation gap.",
+    "limitations": [
+        "Synthetic annotations without independent review.",
+        "Shared generation templates across partitions.",
+        "Small validation sample.",
+        "Model scores are not calibrated probabilities."
+    ]
+}
