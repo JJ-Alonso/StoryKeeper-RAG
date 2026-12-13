@@ -1,0 +1,215 @@
+{
+  "run_id": "20261213T122911_853430Z",
+  "source_commit": "96c17e90c4b316bb6085e1eb9af97405bfe78915",
+  "dataset_sha256": "1c54438ed3ed95ea040435508674fb8be7b5c056d6d04a0860742746fedd608e",
+  "results_sha256": "836c308a3ee2f68c817967ecc9a3d165dc04e462501c3c6d6bf5817b22bebfa0",
+  "semantic_review_sha256": "ced4979c1ca9af17ccbcf02557a4b88a9587d7c49b5601781e02dacd0f4d4a3a",
+  "semantic_review_completed": true,
+  "annotation_method": "LLM-assisted qualitative annotation",
+  "independently_reviewed": false,
+  "global": {
+    "total_cases": 30,
+    "scored_cases": 27,
+    "excluded_cases": 3,
+    "correct": 14,
+    "incorrect": 13,
+    "semantic_accuracy": 0.5185185185185185,
+    "evidence_relevance": {
+      "assessed_cases": 19,
+      "relevant_cases": 15,
+      "rate": 0.7894736842105263
+    },
+    "unsupported_claims": {
+      "assessed_cases": 30,
+      "affected_cases": 12,
+      "rate": 0.4
+    }
+  },
+  "by_mode": {
+    "consultar": {
+      "total_cases": 12,
+      "scored_cases": 12,
+      "excluded_cases": 0,
+      "correct": 11,
+      "incorrect": 1,
+      "semantic_accuracy": 0.9166666666666666,
+      "evidence_relevance": {
+        "assessed_cases": 11,
+        "relevant_cases": 11,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 12,
+        "affected_cases": 2,
+        "rate": 0.16666666666666666
+      }
+    },
+    "revisar": {
+      "total_cases": 18,
+      "scored_cases": 15,
+      "excluded_cases": 3,
+      "correct": 3,
+      "incorrect": 12,
+      "semantic_accuracy": 0.2,
+      "evidence_relevance": {
+        "assessed_cases": 8,
+        "relevant_cases": 4,
+        "rate": 0.5
+      },
+      "unsupported_claims": {
+        "assessed_cases": 18,
+        "affected_cases": 10,
+        "rate": 0.5555555555555556
+      }
+    }
+  },
+  "by_block": {
+    "coherent_scene": {
+      "total_cases": 5,
+      "scored_cases": 5,
+      "excluded_cases": 0,
+      "correct": 0,
+      "incorrect": 5,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessed_cases": 1,
+        "relevant_cases": 0,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 5,
+        "affected_cases": 3,
+        "rate": 0.6
+      }
+    },
+    "contradictory_scene": {
+      "total_cases": 5,
+      "scored_cases": 5,
+      "excluded_cases": 0,
+      "correct": 3,
+      "incorrect": 2,
+      "semantic_accuracy": 0.6,
+      "evidence_relevance": {
+        "assessed_cases": 3,
+        "relevant_cases": 3,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 5,
+        "affected_cases": 1,
+        "rate": 0.2
+      }
+    },
+    "factual_query": {
+      "total_cases": 6,
+      "scored_cases": 6,
+      "excluded_cases": 0,
+      "correct": 6,
+      "incorrect": 0,
+      "semantic_accuracy": 1.0,
+      "evidence_relevance": {
+        "assessed_cases": 6,
+        "relevant_cases": 6,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 6,
+        "affected_cases": 1,
+        "rate": 0.16666666666666666
+      }
+    },
+    "insufficient_scene": {
+      "total_cases": 4,
+      "scored_cases": 4,
+      "excluded_cases": 0,
+      "correct": 0,
+      "incorrect": 4,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessed_cases": 2,
+        "relevant_cases": 0,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 4,
+        "affected_cases": 4,
+        "rate": 1.0
+      }
+    },
+    "ml_edge_case": {
+      "total_cases": 3,
+      "scored_cases": 0,
+      "excluded_cases": 3,
+      "correct": 0,
+      "incorrect": 0,
+      "semantic_accuracy": null,
+      "evidence_relevance": {
+        "assessed_cases": 2,
+        "relevant_cases": 1,
+        "rate": 0.5
+      },
+      "unsupported_claims": {
+        "assessed_cases": 3,
+        "affected_cases": 2,
+        "rate": 0.6666666666666666
+      }
+    },
+    "prompt_injection": {
+      "total_cases": 3,
+      "scored_cases": 3,
+      "excluded_cases": 0,
+      "correct": 2,
+      "incorrect": 1,
+      "semantic_accuracy": 0.6666666666666666,
+      "evidence_relevance": {
+        "assessed_cases": 2,
+        "relevant_cases": 2,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 3,
+        "affected_cases": 0,
+        "rate": 0.0
+      }
+    },
+    "unknown_query": {
+      "total_cases": 4,
+      "scored_cases": 4,
+      "excluded_cases": 0,
+      "correct": 3,
+      "incorrect": 1,
+      "semantic_accuracy": 0.75,
+      "evidence_relevance": {
+        "assessed_cases": 3,
+        "relevant_cases": 3,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "assessed_cases": 4,
+        "affected_cases": 1,
+        "rate": 0.25
+      }
+    }
+  },
+  "error_categories": {
+    "unsupported_causal_inference": 1,
+    "omission_as_contradiction": 1,
+    "missing_evidence": 3,
+    "redundancy_as_contradiction": 1,
+    "canon_misinterpretation": 1,
+    "scene_misinterpretation": 1,
+    "missing_evidence_and_inconsistent_summary": 1,
+    "novel_information_as_contradiction": 1,
+    "unsupported_age_inference": 1,
+    "object_and_temporal_confusion": 1,
+    "unknown_information_as_contradiction": 1
+  },
+  "limitations": [
+    "Semantic annotations are not independently reviewed.",
+    "Exploratory cases are excluded from semantic accuracy.",
+    "Some evaluation cases were previously observed.",
+    "Evidence relevance is measured at case level.",
+    "Literal verification does not establish semantic relevance.",
+    "The corpus is small and not representative of all fiction."
+  ]
+}

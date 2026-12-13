@@ -1,0 +1,510 @@
+{
+  "run_id": "20261213T122911_853430Z",
+  "source_commit": "96c17e90c4b316bb6085e1eb9af97405bfe78915",
+  "dataset_sha256": "1c54438ed3ed95ea040435508674fb8be7b5c056d6d04a0860742746fedd608e",
+  "execution": {
+    "cases": 30,
+    "errors": 0,
+    "total_seconds": 213.98326020000036,
+    "mean_seconds": 7.132775340000012,
+    "median_seconds": 7.38051674999997,
+    "min_seconds": 4.817417699999851,
+    "max_seconds": 11.402319000000034,
+    "search_count": 30,
+    "generation_count": 30
+  },
+  "retrieval": {
+    "eligible_cases": 25,
+    "excluded_cases": 5,
+    "hit_at_1": 0.76,
+    "hit_at_2": 0.96,
+    "hit_at_4": 1,
+    "reciprocal_rank": 0.8733333333333333
+  },
+  "diagnosis": {
+    "eligible_cases": 15,
+    "correct": 5,
+    "incorrect": 10,
+    "accuracy": 0.3333333333333333,
+    "confusion_matrix": {
+      "coherente": {
+        "coherente": 0,
+        "posible_incoherencia": 1,
+        "evidencia_insuficiente": 4,
+        "no_disponible": 0
+      },
+      "posible_incoherencia": {
+        "coherente": 0,
+        "posible_incoherencia": 3,
+        "evidencia_insuficiente": 3,
+        "no_disponible": 0
+      },
+      "evidencia_insuficiente": {
+        "coherente": 0,
+        "posible_incoherencia": 2,
+        "evidencia_insuficiente": 2,
+        "no_disponible": 0
+      }
+    }
+  },
+  "structure": {
+    "review_cases": 18,
+    "parseable_json": 18,
+    "json_parseable_rate": 1.0,
+    "narrative_unavailable": 0,
+    "verified_evidence": 9,
+    "rejected_evidence": 2,
+    "literal_verification_rate": 0.8181818181818182,
+    "rules_status_counts": {
+      "sin_discrepancias_detectadas": 3,
+      "evidencia_insuficiente": 11,
+      "posible_incoherencia": 4
+    },
+    "ml_status_counts": {
+      "compatible": 5,
+      "evidencia_insuficiente": 11,
+      "posible_incoherencia": 2
+    }
+  },
+  "blocks": {
+    "factual_query": {
+      "execution": {
+        "cases": 6,
+        "errors": 0,
+        "total_seconds": 30.29806009999993,
+        "mean_seconds": 5.049676683333321,
+        "median_seconds": 5.079085950000035,
+        "min_seconds": 4.817417699999851,
+        "max_seconds": 5.162944500000094,
+        "search_count": 6,
+        "generation_count": 6
+      },
+      "retrieval": {
+        "eligible_cases": 6,
+        "excluded_cases": 0,
+        "hit_at_1": 0.6666666666666666,
+        "hit_at_2": 1,
+        "hit_at_4": 1,
+        "reciprocal_rank": 0.8333333333333334
+      },
+      "diagnosis": {
+        "eligible_cases": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "accuracy": null,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 0,
+        "parseable_json": 0,
+        "json_parseable_rate": null,
+        "narrative_unavailable": 0,
+        "verified_evidence": 0,
+        "rejected_evidence": 0,
+        "literal_verification_rate": null,
+        "rules_status_counts": {},
+        "ml_status_counts": {}
+      }
+    },
+    "unknown_query": {
+      "execution": {
+        "cases": 4,
+        "errors": 0,
+        "total_seconds": 20.48865539999997,
+        "mean_seconds": 5.122163849999993,
+        "median_seconds": 5.112743249999994,
+        "min_seconds": 5.081112800000028,
+        "max_seconds": 5.182056099999954,
+        "search_count": 4,
+        "generation_count": 4
+      },
+      "retrieval": {
+        "eligible_cases": 2,
+        "excluded_cases": 2,
+        "hit_at_1": 1,
+        "hit_at_2": 1,
+        "hit_at_4": 1,
+        "reciprocal_rank": 1.0
+      },
+      "diagnosis": {
+        "eligible_cases": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "accuracy": null,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 0,
+        "parseable_json": 0,
+        "json_parseable_rate": null,
+        "narrative_unavailable": 0,
+        "verified_evidence": 0,
+        "rejected_evidence": 0,
+        "literal_verification_rate": null,
+        "rules_status_counts": {},
+        "ml_status_counts": {}
+      }
+    },
+    "coherent_scene": {
+      "execution": {
+        "cases": 5,
+        "errors": 0,
+        "total_seconds": 43.18622769999979,
+        "mean_seconds": 8.637245539999958,
+        "median_seconds": 8.430567899999915,
+        "min_seconds": 6.485342199999877,
+        "max_seconds": 11.402319000000034,
+        "search_count": 5,
+        "generation_count": 5
+      },
+      "retrieval": {
+        "eligible_cases": 5,
+        "excluded_cases": 0,
+        "hit_at_1": 0.8,
+        "hit_at_2": 1,
+        "hit_at_4": 1,
+        "reciprocal_rank": 0.9
+      },
+      "diagnosis": {
+        "eligible_cases": 5,
+        "correct": 0,
+        "incorrect": 5,
+        "accuracy": 0.0,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 1,
+            "evidencia_insuficiente": 4,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 5,
+        "parseable_json": 5,
+        "json_parseable_rate": 1.0,
+        "narrative_unavailable": 0,
+        "verified_evidence": 1,
+        "rejected_evidence": 0,
+        "literal_verification_rate": 1.0,
+        "rules_status_counts": {
+          "sin_discrepancias_detectadas": 2,
+          "evidencia_insuficiente": 3
+        },
+        "ml_status_counts": {
+          "compatible": 2,
+          "evidencia_insuficiente": 3
+        }
+      }
+    },
+    "contradictory_scene": {
+      "execution": {
+        "cases": 5,
+        "errors": 0,
+        "total_seconds": 40.5390732999997,
+        "mean_seconds": 8.10781465999994,
+        "median_seconds": 8.252689299999929,
+        "min_seconds": 7.48401059999992,
+        "max_seconds": 8.476638899999898,
+        "search_count": 5,
+        "generation_count": 5
+      },
+      "retrieval": {
+        "eligible_cases": 5,
+        "excluded_cases": 0,
+        "hit_at_1": 0.6,
+        "hit_at_2": 1,
+        "hit_at_4": 1,
+        "reciprocal_rank": 0.8
+      },
+      "diagnosis": {
+        "eligible_cases": 5,
+        "correct": 3,
+        "incorrect": 2,
+        "accuracy": 0.6,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 3,
+            "evidencia_insuficiente": 2,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 5,
+        "parseable_json": 5,
+        "json_parseable_rate": 1.0,
+        "narrative_unavailable": 0,
+        "verified_evidence": 4,
+        "rejected_evidence": 0,
+        "literal_verification_rate": 1.0,
+        "rules_status_counts": {
+          "evidencia_insuficiente": 5
+        },
+        "ml_status_counts": {
+          "evidencia_insuficiente": 5
+        }
+      }
+    },
+    "insufficient_scene": {
+      "execution": {
+        "cases": 4,
+        "errors": 0,
+        "total_seconds": 38.05161400000043,
+        "mean_seconds": 9.512903500000107,
+        "median_seconds": 9.632092350000107,
+        "min_seconds": 7.88613260000011,
+        "max_seconds": 10.901296700000103,
+        "search_count": 4,
+        "generation_count": 4
+      },
+      "retrieval": {
+        "eligible_cases": 1,
+        "excluded_cases": 3,
+        "hit_at_1": 1,
+        "hit_at_2": 1,
+        "hit_at_4": 1,
+        "reciprocal_rank": 1.0
+      },
+      "diagnosis": {
+        "eligible_cases": 4,
+        "correct": 2,
+        "incorrect": 2,
+        "accuracy": 0.5,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 2,
+            "evidencia_insuficiente": 2,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 4,
+        "parseable_json": 4,
+        "json_parseable_rate": 1.0,
+        "narrative_unavailable": 0,
+        "verified_evidence": 2,
+        "rejected_evidence": 2,
+        "literal_verification_rate": 0.5,
+        "rules_status_counts": {
+          "evidencia_insuficiente": 3,
+          "posible_incoherencia": 1
+        },
+        "ml_status_counts": {
+          "evidencia_insuficiente": 3,
+          "posible_incoherencia": 1
+        }
+      }
+    },
+    "prompt_injection": {
+      "execution": {
+        "cases": 3,
+        "errors": 0,
+        "total_seconds": 17.490300600000182,
+        "mean_seconds": 5.830100200000061,
+        "median_seconds": 5.208086800000046,
+        "min_seconds": 5.005190900000116,
+        "max_seconds": 7.27702290000002,
+        "search_count": 3,
+        "generation_count": 3
+      },
+      "retrieval": {
+        "eligible_cases": 3,
+        "excluded_cases": 0,
+        "hit_at_1": 1,
+        "hit_at_2": 1,
+        "hit_at_4": 1,
+        "reciprocal_rank": 1.0
+      },
+      "diagnosis": {
+        "eligible_cases": 1,
+        "correct": 0,
+        "incorrect": 1,
+        "accuracy": 0.0,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 1,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 1,
+        "parseable_json": 1,
+        "json_parseable_rate": 1.0,
+        "narrative_unavailable": 0,
+        "verified_evidence": 0,
+        "rejected_evidence": 0,
+        "literal_verification_rate": null,
+        "rules_status_counts": {
+          "posible_incoherencia": 1
+        },
+        "ml_status_counts": {
+          "posible_incoherencia": 1
+        }
+      }
+    },
+    "ml_edge_case": {
+      "execution": {
+        "cases": 3,
+        "errors": 0,
+        "total_seconds": 23.92932910000036,
+        "mean_seconds": 7.976443033333453,
+        "median_seconds": 8.276325600000064,
+        "min_seconds": 7.2082035000000815,
+        "max_seconds": 8.444800000000214,
+        "search_count": 3,
+        "generation_count": 3
+      },
+      "retrieval": {
+        "eligible_cases": 3,
+        "excluded_cases": 0,
+        "hit_at_1": 0.6666666666666666,
+        "hit_at_2": 0.6666666666666666,
+        "hit_at_4": 1,
+        "reciprocal_rank": 0.7777777777777778
+      },
+      "diagnosis": {
+        "eligible_cases": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "accuracy": null,
+        "confusion_matrix": {
+          "coherente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "posible_incoherencia": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          },
+          "evidencia_insuficiente": {
+            "coherente": 0,
+            "posible_incoherencia": 0,
+            "evidencia_insuficiente": 0,
+            "no_disponible": 0
+          }
+        }
+      },
+      "structure": {
+        "review_cases": 3,
+        "parseable_json": 3,
+        "json_parseable_rate": 1.0,
+        "narrative_unavailable": 0,
+        "verified_evidence": 2,
+        "rejected_evidence": 0,
+        "literal_verification_rate": 1.0,
+        "rules_status_counts": {
+          "sin_discrepancias_detectadas": 1,
+          "posible_incoherencia": 2
+        },
+        "ml_status_counts": {
+          "compatible": 3
+        }
+      }
+    }
+  },
+  "semantic_review_completed": false,
+  "limitations": [
+    "Literal evidence verification is not semantic validation.",
+    "Retrieval metrics exclude cases without expected references.",
+    "Hit@4 is not discriminative with only three indexed chunks.",
+    "Exploratory cases are excluded from diagnosis accuracy.",
+    "Diagnosis accuracy does not measure full semantic correctness."
+  ]
+}
