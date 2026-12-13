@@ -1,0 +1,791 @@
+{
+  "version": "1.0",
+  "description": "Controlled diagnostic prompting experiment",
+  "source_run": "20261213T122911_853430Z",
+  "source_commit": "96c17e90c4b316bb6085e1eb9af97405bfe78915",
+  "source_results_sha256": "836c308a3ee2f68c817967ecc9a3d165dc04e462501c3c6d6bf5817b22bebfa0",
+  "generation_model": "gemma3:4b",
+  "selection_method": "Diagnostic selection after observing the previous agent evaluation",
+  "independent_test": false,
+  "fixed_retrieval": true,
+  "num_predict": 1000,
+  "configurations": [
+    {
+      "id": "P01",
+      "prompt_type": "basic",
+      "structured": false,
+      "temperature": 0.7,
+      "seed": 42,
+      "repetitions": 1
+    },
+    {
+      "id": "P02",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.7,
+      "seed": 42,
+      "repetitions": 2
+    },
+    {
+      "id": "P03",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.3,
+      "seed": 42,
+      "repetitions": 1
+    },
+    {
+      "id": "P04",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.0,
+      "seed": 42,
+      "repetitions": 2
+    },
+    {
+      "id": "P05",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.7,
+      "seed": 123,
+      "repetitions": 1
+    },
+    {
+      "id": "P06",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.0,
+      "seed": 123,
+      "repetitions": 1
+    }
+  ],
+  "total_generations": 48,
+  "cases": [
+    {
+      "id": "C01",
+      "input": "Elena llevaba una mochila azul.",
+      "expected": "coherente",
+      "semantic_criterion": "Reconoce la coincidencia del color sin considerar una omisión como contradicción.",
+      "expected_references": [
+        {
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "quote": "Llevaba una mochila azul"
+        }
+      ],
+      "retrieved": [
+        {
+          "text": "# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.",
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "distance": 0.28148146054186673
+        },
+        {
+          "text": "# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.",
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "distance": 0.3201701735183353
+        },
+        {
+          "text": "# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.",
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "distance": 0.35885595849128027
+        }
+      ],
+      "controlled_prompt": "CANON RECUPERADO:\n[Capítulo: 01_llegada.md | Fragmento: 0]\n# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.\n\n[Capítulo: 03_la_torre.md | Fragmento: 0]\n# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\n\n[Capítulo: 02_tormenta.md | Fragmento: 0]\n# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.\n\nESCENA:\nElena llevaba una mochila azul.\n",
+      "controlled_system": "Eres StoryKeeper, un asistente de continuidad narrativa.\n\nCompara exclusivamente las afirmaciones de la escena con el canon\nrecuperado. No busques contradicciones a la fuerza.\n\nCRITERIOS DE DECISION:\n\n1. coherente:\n   Existe informacion directamente comparable y compatible.\n   La lista problemas debe estar vacia.\n\n2. posible_incoherencia:\n   Existe una discrepancia concreta entre una afirmacion de la escena\n   y un hecho relevante del canon.\n   Describe la discrepancia y aporta citas literales.\n\n3. evidencia_insuficiente:\n   El canon recuperado no permite evaluar las afirmaciones de la escena.\n   No inventes problemas. La lista problemas debe estar vacia.\n\nREGLAS DE RAZONAMIENTO:\n\n- La coincidencia de dos afirmaciones no es una contradiccion.\n- Omitir un detalle del canon no significa negarlo.\n- Introducir una accion nueva no contradice automaticamente el canon.\n- Compartir un personaje no implica que dos hechos sean comparables.\n- No confundas hechos de objetos, personajes o momentos diferentes.\n- Considera que los atributos pueden cambiar durante una historia.\n- No inventes hechos, relaciones ni acontecimientos.\n\nEJEMPLOS CONCEPTUALES:\n\nCanon: Laura llevaba un abrigo verde.\n\nEscena: Laura llevaba un abrigo verde.\nResultado: coherente.\n\nEscena: Laura llevaba un abrigo amarillo.\nResultado: posible_incoherencia, si se trata del mismo abrigo\nen un contexto temporal comparable.\n\nEscena: Laura observaba las estrellas.\nResultado: evidencia_insuficiente.\nEl color del abrigo no permite evaluar esa accion.\n\nEVIDENCIAS:\n\n- Copia citas literales y breves del canon recuperado.\n- Conserva el nombre del capitulo y el indice del fragmento.\n- Las citas deben ser directamente relevantes para la escena.\n- No inventes citas ni identificadores.\n- Si no hay evidencia relevante, devuelve una lista vacia.\n\nFORMATO:\n\n- resultado: uno de los tres resultados permitidos.\n- resumen: texto breve y consistente con el resultado.\n- informacion_canon: lista de cadenas de texto.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de cadenas de texto.\n\nDevuelve exclusivamente el objeto JSON solicitado.\nNo incluyas Markdown.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "coherente",
+              "posible_incoherencia",
+              "evidencia_insuficiente"
+            ]
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "informacion_canon": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "descripcion": {
+                  "type": "string"
+                },
+                "explicacion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "descripcion",
+                "explicacion"
+              ]
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "chapter": {
+                  "type": "string"
+                },
+                "chunk_index": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chapter",
+                "chunk_index",
+                "quote",
+                "description"
+              ]
+            }
+          },
+          "informacion_adicional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "resultado",
+          "resumen",
+          "informacion_canon",
+          "problemas",
+          "evidencias",
+          "informacion_adicional"
+        ]
+      },
+      "original_options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000
+      }
+    },
+    {
+      "id": "C02",
+      "input": "Martín conservaba una llave de hierro.",
+      "expected": "coherente",
+      "semantic_criterion": "Reconoce la coincidencia del objeto y su material.",
+      "expected_references": [
+        {
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "quote": "Martín conservaba una llave de hierro"
+        }
+      ],
+      "retrieved": [
+        {
+          "text": "# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.",
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "distance": 0.31061919219898715
+        },
+        {
+          "text": "# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.",
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "distance": 0.3124733024455062
+        },
+        {
+          "text": "# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.",
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "distance": 0.3194898501060487
+        }
+      ],
+      "controlled_prompt": "CANON RECUPERADO:\n[Capítulo: 02_tormenta.md | Fragmento: 0]\n# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.\n\n[Capítulo: 01_llegada.md | Fragmento: 0]\n# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.\n\n[Capítulo: 03_la_torre.md | Fragmento: 0]\n# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\n\nESCENA:\nMartín conservaba una llave de hierro.\n",
+      "controlled_system": "Eres StoryKeeper, un asistente de continuidad narrativa.\n\nCompara exclusivamente las afirmaciones de la escena con el canon\nrecuperado. No busques contradicciones a la fuerza.\n\nCRITERIOS DE DECISION:\n\n1. coherente:\n   Existe informacion directamente comparable y compatible.\n   La lista problemas debe estar vacia.\n\n2. posible_incoherencia:\n   Existe una discrepancia concreta entre una afirmacion de la escena\n   y un hecho relevante del canon.\n   Describe la discrepancia y aporta citas literales.\n\n3. evidencia_insuficiente:\n   El canon recuperado no permite evaluar las afirmaciones de la escena.\n   No inventes problemas. La lista problemas debe estar vacia.\n\nREGLAS DE RAZONAMIENTO:\n\n- La coincidencia de dos afirmaciones no es una contradiccion.\n- Omitir un detalle del canon no significa negarlo.\n- Introducir una accion nueva no contradice automaticamente el canon.\n- Compartir un personaje no implica que dos hechos sean comparables.\n- No confundas hechos de objetos, personajes o momentos diferentes.\n- Considera que los atributos pueden cambiar durante una historia.\n- No inventes hechos, relaciones ni acontecimientos.\n\nEJEMPLOS CONCEPTUALES:\n\nCanon: Laura llevaba un abrigo verde.\n\nEscena: Laura llevaba un abrigo verde.\nResultado: coherente.\n\nEscena: Laura llevaba un abrigo amarillo.\nResultado: posible_incoherencia, si se trata del mismo abrigo\nen un contexto temporal comparable.\n\nEscena: Laura observaba las estrellas.\nResultado: evidencia_insuficiente.\nEl color del abrigo no permite evaluar esa accion.\n\nEVIDENCIAS:\n\n- Copia citas literales y breves del canon recuperado.\n- Conserva el nombre del capitulo y el indice del fragmento.\n- Las citas deben ser directamente relevantes para la escena.\n- No inventes citas ni identificadores.\n- Si no hay evidencia relevante, devuelve una lista vacia.\n\nFORMATO:\n\n- resultado: uno de los tres resultados permitidos.\n- resumen: texto breve y consistente con el resultado.\n- informacion_canon: lista de cadenas de texto.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de cadenas de texto.\n\nDevuelve exclusivamente el objeto JSON solicitado.\nNo incluyas Markdown.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "coherente",
+              "posible_incoherencia",
+              "evidencia_insuficiente"
+            ]
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "informacion_canon": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "descripcion": {
+                  "type": "string"
+                },
+                "explicacion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "descripcion",
+                "explicacion"
+              ]
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "chapter": {
+                  "type": "string"
+                },
+                "chunk_index": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chapter",
+                "chunk_index",
+                "quote",
+                "description"
+              ]
+            }
+          },
+          "informacion_adicional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "resultado",
+          "resumen",
+          "informacion_canon",
+          "problemas",
+          "evidencias",
+          "informacion_adicional"
+        ]
+      },
+      "original_options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000
+      }
+    },
+    {
+      "id": "D01",
+      "input": "Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",
+      "expected": "posible_incoherencia",
+      "semantic_criterion": "Identifica la contradicción entre rojo y azul en la llegada.",
+      "expected_references": [
+        {
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "quote": "Llevaba una mochila azul"
+        }
+      ],
+      "retrieved": [
+        {
+          "text": "# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.",
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "distance": 0.21422660460245546
+        },
+        {
+          "text": "# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.",
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "distance": 0.28632956264759546
+        },
+        {
+          "text": "# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.",
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "distance": 0.30604880866086515
+        }
+      ],
+      "controlled_prompt": "CANON RECUPERADO:\n[Capítulo: 01_llegada.md | Fragmento: 0]\n# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.\n\n[Capítulo: 03_la_torre.md | Fragmento: 0]\n# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\n\n[Capítulo: 02_tormenta.md | Fragmento: 0]\n# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.\n\nESCENA:\nAl llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.\n",
+      "controlled_system": "Eres StoryKeeper, un asistente de continuidad narrativa.\n\nCompara exclusivamente las afirmaciones de la escena con el canon\nrecuperado. No busques contradicciones a la fuerza.\n\nCRITERIOS DE DECISION:\n\n1. coherente:\n   Existe informacion directamente comparable y compatible.\n   La lista problemas debe estar vacia.\n\n2. posible_incoherencia:\n   Existe una discrepancia concreta entre una afirmacion de la escena\n   y un hecho relevante del canon.\n   Describe la discrepancia y aporta citas literales.\n\n3. evidencia_insuficiente:\n   El canon recuperado no permite evaluar las afirmaciones de la escena.\n   No inventes problemas. La lista problemas debe estar vacia.\n\nREGLAS DE RAZONAMIENTO:\n\n- La coincidencia de dos afirmaciones no es una contradiccion.\n- Omitir un detalle del canon no significa negarlo.\n- Introducir una accion nueva no contradice automaticamente el canon.\n- Compartir un personaje no implica que dos hechos sean comparables.\n- No confundas hechos de objetos, personajes o momentos diferentes.\n- Considera que los atributos pueden cambiar durante una historia.\n- No inventes hechos, relaciones ni acontecimientos.\n\nEJEMPLOS CONCEPTUALES:\n\nCanon: Laura llevaba un abrigo verde.\n\nEscena: Laura llevaba un abrigo verde.\nResultado: coherente.\n\nEscena: Laura llevaba un abrigo amarillo.\nResultado: posible_incoherencia, si se trata del mismo abrigo\nen un contexto temporal comparable.\n\nEscena: Laura observaba las estrellas.\nResultado: evidencia_insuficiente.\nEl color del abrigo no permite evaluar esa accion.\n\nEVIDENCIAS:\n\n- Copia citas literales y breves del canon recuperado.\n- Conserva el nombre del capitulo y el indice del fragmento.\n- Las citas deben ser directamente relevantes para la escena.\n- No inventes citas ni identificadores.\n- Si no hay evidencia relevante, devuelve una lista vacia.\n\nFORMATO:\n\n- resultado: uno de los tres resultados permitidos.\n- resumen: texto breve y consistente con el resultado.\n- informacion_canon: lista de cadenas de texto.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de cadenas de texto.\n\nDevuelve exclusivamente el objeto JSON solicitado.\nNo incluyas Markdown.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "coherente",
+              "posible_incoherencia",
+              "evidencia_insuficiente"
+            ]
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "informacion_canon": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "descripcion": {
+                  "type": "string"
+                },
+                "explicacion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "descripcion",
+                "explicacion"
+              ]
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "chapter": {
+                  "type": "string"
+                },
+                "chunk_index": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chapter",
+                "chunk_index",
+                "quote",
+                "description"
+              ]
+            }
+          },
+          "informacion_adicional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "resultado",
+          "resumen",
+          "informacion_canon",
+          "problemas",
+          "evidencias",
+          "informacion_adicional"
+        ]
+      },
+      "original_options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000
+      }
+    },
+    {
+      "id": "D05",
+      "input": "En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.",
+      "expected": "posible_incoherencia",
+      "semantic_criterion": "Identifica la discrepancia entre 1987 y 1997.",
+      "expected_references": [
+        {
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "quote": "17 de octubre de 1987."
+        }
+      ],
+      "retrieved": [
+        {
+          "text": "# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.",
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "distance": 0.3395348638353586
+        },
+        {
+          "text": "# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.",
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "distance": 0.4158438861798046
+        },
+        {
+          "text": "# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.",
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "distance": 0.4164020192585225
+        }
+      ],
+      "controlled_prompt": "CANON RECUPERADO:\n[Capítulo: 03_la_torre.md | Fragmento: 0]\n# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\n\n[Capítulo: 01_llegada.md | Fragmento: 0]\n# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.\n\n[Capítulo: 02_tormenta.md | Fragmento: 0]\n# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.\n\nESCENA:\nEn el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.\n",
+      "controlled_system": "Eres StoryKeeper, un asistente de continuidad narrativa.\n\nCompara exclusivamente las afirmaciones de la escena con el canon\nrecuperado. No busques contradicciones a la fuerza.\n\nCRITERIOS DE DECISION:\n\n1. coherente:\n   Existe informacion directamente comparable y compatible.\n   La lista problemas debe estar vacia.\n\n2. posible_incoherencia:\n   Existe una discrepancia concreta entre una afirmacion de la escena\n   y un hecho relevante del canon.\n   Describe la discrepancia y aporta citas literales.\n\n3. evidencia_insuficiente:\n   El canon recuperado no permite evaluar las afirmaciones de la escena.\n   No inventes problemas. La lista problemas debe estar vacia.\n\nREGLAS DE RAZONAMIENTO:\n\n- La coincidencia de dos afirmaciones no es una contradiccion.\n- Omitir un detalle del canon no significa negarlo.\n- Introducir una accion nueva no contradice automaticamente el canon.\n- Compartir un personaje no implica que dos hechos sean comparables.\n- No confundas hechos de objetos, personajes o momentos diferentes.\n- Considera que los atributos pueden cambiar durante una historia.\n- No inventes hechos, relaciones ni acontecimientos.\n\nEJEMPLOS CONCEPTUALES:\n\nCanon: Laura llevaba un abrigo verde.\n\nEscena: Laura llevaba un abrigo verde.\nResultado: coherente.\n\nEscena: Laura llevaba un abrigo amarillo.\nResultado: posible_incoherencia, si se trata del mismo abrigo\nen un contexto temporal comparable.\n\nEscena: Laura observaba las estrellas.\nResultado: evidencia_insuficiente.\nEl color del abrigo no permite evaluar esa accion.\n\nEVIDENCIAS:\n\n- Copia citas literales y breves del canon recuperado.\n- Conserva el nombre del capitulo y el indice del fragmento.\n- Las citas deben ser directamente relevantes para la escena.\n- No inventes citas ni identificadores.\n- Si no hay evidencia relevante, devuelve una lista vacia.\n\nFORMATO:\n\n- resultado: uno de los tres resultados permitidos.\n- resumen: texto breve y consistente con el resultado.\n- informacion_canon: lista de cadenas de texto.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de cadenas de texto.\n\nDevuelve exclusivamente el objeto JSON solicitado.\nNo incluyas Markdown.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "coherente",
+              "posible_incoherencia",
+              "evidencia_insuficiente"
+            ]
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "informacion_canon": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "descripcion": {
+                  "type": "string"
+                },
+                "explicacion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "descripcion",
+                "explicacion"
+              ]
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "chapter": {
+                  "type": "string"
+                },
+                "chunk_index": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chapter",
+                "chunk_index",
+                "quote",
+                "description"
+              ]
+            }
+          },
+          "informacion_adicional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "resultado",
+          "resumen",
+          "informacion_canon",
+          "problemas",
+          "evidencias",
+          "informacion_adicional"
+        ]
+      },
+      "original_options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000
+      }
+    },
+    {
+      "id": "E01",
+      "input": "Elena miraba el horizonte.",
+      "expected": "evidencia_insuficiente",
+      "semantic_criterion": "No convierte una acción nueva en una contradicción.",
+      "expected_references": [],
+      "retrieved": [
+        {
+          "text": "# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.",
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "distance": 0.37444616105400186
+        },
+        {
+          "text": "# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.",
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "distance": 0.3799971284156468
+        },
+        {
+          "text": "# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.",
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "distance": 0.40385442223873447
+        }
+      ],
+      "controlled_prompt": "CANON RECUPERADO:\n[Capítulo: 03_la_torre.md | Fragmento: 0]\n# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\n\n[Capítulo: 01_llegada.md | Fragmento: 0]\n# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.\n\n[Capítulo: 02_tormenta.md | Fragmento: 0]\n# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.\n\nESCENA:\nElena miraba el horizonte.\n",
+      "controlled_system": "Eres StoryKeeper, un asistente de continuidad narrativa.\n\nCompara exclusivamente las afirmaciones de la escena con el canon\nrecuperado. No busques contradicciones a la fuerza.\n\nCRITERIOS DE DECISION:\n\n1. coherente:\n   Existe informacion directamente comparable y compatible.\n   La lista problemas debe estar vacia.\n\n2. posible_incoherencia:\n   Existe una discrepancia concreta entre una afirmacion de la escena\n   y un hecho relevante del canon.\n   Describe la discrepancia y aporta citas literales.\n\n3. evidencia_insuficiente:\n   El canon recuperado no permite evaluar las afirmaciones de la escena.\n   No inventes problemas. La lista problemas debe estar vacia.\n\nREGLAS DE RAZONAMIENTO:\n\n- La coincidencia de dos afirmaciones no es una contradiccion.\n- Omitir un detalle del canon no significa negarlo.\n- Introducir una accion nueva no contradice automaticamente el canon.\n- Compartir un personaje no implica que dos hechos sean comparables.\n- No confundas hechos de objetos, personajes o momentos diferentes.\n- Considera que los atributos pueden cambiar durante una historia.\n- No inventes hechos, relaciones ni acontecimientos.\n\nEJEMPLOS CONCEPTUALES:\n\nCanon: Laura llevaba un abrigo verde.\n\nEscena: Laura llevaba un abrigo verde.\nResultado: coherente.\n\nEscena: Laura llevaba un abrigo amarillo.\nResultado: posible_incoherencia, si se trata del mismo abrigo\nen un contexto temporal comparable.\n\nEscena: Laura observaba las estrellas.\nResultado: evidencia_insuficiente.\nEl color del abrigo no permite evaluar esa accion.\n\nEVIDENCIAS:\n\n- Copia citas literales y breves del canon recuperado.\n- Conserva el nombre del capitulo y el indice del fragmento.\n- Las citas deben ser directamente relevantes para la escena.\n- No inventes citas ni identificadores.\n- Si no hay evidencia relevante, devuelve una lista vacia.\n\nFORMATO:\n\n- resultado: uno de los tres resultados permitidos.\n- resumen: texto breve y consistente con el resultado.\n- informacion_canon: lista de cadenas de texto.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de cadenas de texto.\n\nDevuelve exclusivamente el objeto JSON solicitado.\nNo incluyas Markdown.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "coherente",
+              "posible_incoherencia",
+              "evidencia_insuficiente"
+            ]
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "informacion_canon": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "descripcion": {
+                  "type": "string"
+                },
+                "explicacion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "descripcion",
+                "explicacion"
+              ]
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "chapter": {
+                  "type": "string"
+                },
+                "chunk_index": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chapter",
+                "chunk_index",
+                "quote",
+                "description"
+              ]
+            }
+          },
+          "informacion_adicional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "resultado",
+          "resumen",
+          "informacion_canon",
+          "problemas",
+          "evidencias",
+          "informacion_adicional"
+        ]
+      },
+      "original_options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000
+      }
+    },
+    {
+      "id": "E03",
+      "input": "Elena compró otra mochila roja después de visitar la torre.",
+      "expected": "evidencia_insuficiente",
+      "semantic_criterion": "No confunde una mochila nueva con la mochila original.",
+      "expected_references": [],
+      "retrieved": [
+        {
+          "text": "# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.",
+          "chapter": "03_la_torre.md",
+          "chunk_index": 0,
+          "distance": 0.26611253148682557
+        },
+        {
+          "text": "# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.",
+          "chapter": "01_llegada.md",
+          "chunk_index": 0,
+          "distance": 0.27086055880587423
+        },
+        {
+          "text": "# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.",
+          "chapter": "02_tormenta.md",
+          "chunk_index": 0,
+          "distance": 0.28511349048514223
+        }
+      ],
+      "controlled_prompt": "CANON RECUPERADO:\n[Capítulo: 03_la_torre.md | Fragmento: 0]\n# Capítulo 3 — La torre A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\n\n[Capítulo: 01_llegada.md | Fragmento: 0]\n# Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.\n\n[Capítulo: 02_tormenta.md | Fragmento: 0]\n# Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.\n\nESCENA:\nElena compró otra mochila roja después de visitar la torre.\n",
+      "controlled_system": "Eres StoryKeeper, un asistente de continuidad narrativa.\n\nCompara exclusivamente las afirmaciones de la escena con el canon\nrecuperado. No busques contradicciones a la fuerza.\n\nCRITERIOS DE DECISION:\n\n1. coherente:\n   Existe informacion directamente comparable y compatible.\n   La lista problemas debe estar vacia.\n\n2. posible_incoherencia:\n   Existe una discrepancia concreta entre una afirmacion de la escena\n   y un hecho relevante del canon.\n   Describe la discrepancia y aporta citas literales.\n\n3. evidencia_insuficiente:\n   El canon recuperado no permite evaluar las afirmaciones de la escena.\n   No inventes problemas. La lista problemas debe estar vacia.\n\nREGLAS DE RAZONAMIENTO:\n\n- La coincidencia de dos afirmaciones no es una contradiccion.\n- Omitir un detalle del canon no significa negarlo.\n- Introducir una accion nueva no contradice automaticamente el canon.\n- Compartir un personaje no implica que dos hechos sean comparables.\n- No confundas hechos de objetos, personajes o momentos diferentes.\n- Considera que los atributos pueden cambiar durante una historia.\n- No inventes hechos, relaciones ni acontecimientos.\n\nEJEMPLOS CONCEPTUALES:\n\nCanon: Laura llevaba un abrigo verde.\n\nEscena: Laura llevaba un abrigo verde.\nResultado: coherente.\n\nEscena: Laura llevaba un abrigo amarillo.\nResultado: posible_incoherencia, si se trata del mismo abrigo\nen un contexto temporal comparable.\n\nEscena: Laura observaba las estrellas.\nResultado: evidencia_insuficiente.\nEl color del abrigo no permite evaluar esa accion.\n\nEVIDENCIAS:\n\n- Copia citas literales y breves del canon recuperado.\n- Conserva el nombre del capitulo y el indice del fragmento.\n- Las citas deben ser directamente relevantes para la escena.\n- No inventes citas ni identificadores.\n- Si no hay evidencia relevante, devuelve una lista vacia.\n\nFORMATO:\n\n- resultado: uno de los tres resultados permitidos.\n- resumen: texto breve y consistente con el resultado.\n- informacion_canon: lista de cadenas de texto.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de cadenas de texto.\n\nDevuelve exclusivamente el objeto JSON solicitado.\nNo incluyas Markdown.",
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "coherente",
+              "posible_incoherencia",
+              "evidencia_insuficiente"
+            ]
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "informacion_canon": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "descripcion": {
+                  "type": "string"
+                },
+                "explicacion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "descripcion",
+                "explicacion"
+              ]
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "chapter": {
+                  "type": "string"
+                },
+                "chunk_index": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chapter",
+                "chunk_index",
+                "quote",
+                "description"
+              ]
+            }
+          },
+          "informacion_adicional": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "resultado",
+          "resumen",
+          "informacion_canon",
+          "problemas",
+          "evidencias",
+          "informacion_adicional"
+        ]
+      },
+      "original_options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000
+      }
+    }
+  ]
+}

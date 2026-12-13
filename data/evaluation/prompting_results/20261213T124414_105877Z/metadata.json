@@ -1,0 +1,38 @@
+{
+  "run_id": "20261213T124414_105877Z",
+  "dataset_sha256": "7a8f1394ba28e1f61a65a5632a28965e533198df97b99aae4807f225da94d15c",
+  "source_run": "20261213T122911_853430Z",
+  "generation_model": "gemma3:4b",
+  "fixed_retrieval": true,
+  "independent_test": false,
+  "complete_battery": false,
+  "planned_generations": 3,
+  "case_ids": [
+    "C01"
+  ],
+  "configurations": [
+    {
+      "id": "P01",
+      "prompt_type": "basic",
+      "structured": false,
+      "temperature": 0.7,
+      "seed": 42,
+      "repetitions": 1
+    },
+    {
+      "id": "P04",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.0,
+      "seed": 42,
+      "repetitions": 2
+    }
+  ],
+  "basic_system": "Eres un asistente de continuidad narrativa.\n\nCompara la escena con el canon proporcionado.\n\nDevuelve un objeto JSON con estos campos:\n\n- resultado: coherente, posible_incoherencia o\n  evidencia_insuficiente.\n- resumen: texto.\n- informacion_canon: lista de textos.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de textos.\n\nNo incluyas Markdown.",
+  "git": {
+    "commit": "95f52789a12a84d7bd1c6123fc1903df035c6e41",
+    "branch": "evaluation/prompting-and-agent",
+    "working_tree": "?? data/evaluation/prompting_cases.json\n?? experiments/evaluate_prompting.py"
+  },
+  "final_diagnosis_method": "Experimental literal-evidence consistency gate"
+}
