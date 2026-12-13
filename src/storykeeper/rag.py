@@ -35,9 +35,7 @@ def build_prompt(question: str, results: list[dict]) -> str:
         for item in results
     )
 
-    return f"""{SYSTEM_INSTRUCTIONS}
-
-CONTEXTO RECUPERADO:
+    return f"""CONTEXTO RECUPERADO:
 {context}
 
 PREGUNTA DEL ESCRITOR:
@@ -53,7 +51,14 @@ def answer_question(client, question, results):
         return "No he encontrado información relevante en la historia."
 
     prompt = build_prompt(question, results)
-    return client.generate(prompt)
+    return client.generate(
+        prompt,
+        system=SYSTEM_INSTRUCTIONS.strip(),
+        options={
+            "temperature": 0,
+            "seed": 42,
+        },
+    )
 
 
 def read_scene() -> str:

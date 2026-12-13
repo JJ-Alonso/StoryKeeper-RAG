@@ -32,7 +32,11 @@ class FakeClient:
         prompt,
         options=None,
         response_schema=None,
+        system=None,
     ):
+        self.prompt = prompt
+        self.options = options
+        self.system = system
         self.response_schema = response_schema
         return self.response
 
@@ -537,3 +541,61 @@ def test_agent_retrieves_context_only_once():
     assert indexer.calls == 1
     assert "COMPROBACION LINGUISTICA:" in report
     assert "EVALUACION AUXILIAR ML:" in report
+
+
+def test_agent_uses_independent_system_prompt():
+    client = FakeClient(create_agent_response())
+
+    agent = ContinuityAgent(
+        FakeIndexer(),
+        client,
+    )
+
+    agent.review_scene(
+        "Elena llevaba una mochila roja."
+    )
+
+    assert isinstance(client.system, str)
+    assert "Eres StoryKeeper" in client.system
+    assert "CRITERIOS DE DECISION" in client.system
+    assert "EJEMPLOS CONCEPTUALES" in client.system
+    assert "Eres StoryKeeper" not in client.prompt
+
+
+def test_agent_separates_scene_and_retrieved_context():
+    client = FakeClient(create_agent_response())
+
+    agent = ContinuityAgent(
+        FakeIndexer(),
+        client,
+    )
+
+    scene = "Elena llevaba una mochila roja."
+
+    agent.review_scene(scene)
+
+    assert "CANON RECUPERADO:" in client.prompt
+    assert "ESCENA:" in client.prompt
+    assert "Llevaba una mochila azul." in client.prompt
+    assert scene in client.prompt
+    assert scene not in client.system
+    assert "Llevaba una mochila azul." not in client.system
+
+
+def test_agent_uses_fixed_generation_parameters():
+    client = FakeClient(create_agent_response())
+
+    agent = ContinuityAgent(
+        FakeIndexer(),
+        client,
+    )
+
+    agent.review_scene(
+        "Elena llevaba una mochila roja."
+    )
+
+    assert client.options == {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1000,
+    }

@@ -41,12 +41,16 @@ class OllamaClient:
         prompt: str,
         options: dict | None = None,
         response_schema: dict | None = None,
+        system: str | None = None,
     ) -> str:
         payload = {
             "model": self.generation_model,
             "prompt": prompt,
             "stream": False,
         }
+
+        if system is not None:
+            payload["system"] = system
 
         if options is not None:
             payload["options"] = options

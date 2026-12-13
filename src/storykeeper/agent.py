@@ -336,7 +336,7 @@ class ContinuityAgent:
             for item in retrieved
         )
 
-        prompt = f"""
+        system_prompt = """
 Eres StoryKeeper, un asistente de continuidad narrativa.
 
 Compara exclusivamente las afirmaciones de la escena con el canon
@@ -402,8 +402,9 @@ FORMATO:
 
 Devuelve exclusivamente el objeto JSON solicitado.
 No incluyas Markdown.
+""".strip()
 
-CANON RECUPERADO:
+        prompt = f"""CANON RECUPERADO:
 {context}
 
 ESCENA:
@@ -414,9 +415,11 @@ ESCENA:
             prompt,
             options={
                 "temperature": 0,
+                "seed": 42,
                 "num_predict": 1000,
             },
             response_schema=REVIEW_RESPONSE_SCHEMA,
+            system=system_prompt,
         )
 
         # Elimina posibles bloques Markdown alrededor del JSON.
