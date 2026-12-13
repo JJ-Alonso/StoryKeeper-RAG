@@ -1,0 +1,19 @@
+{
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "architecture": "AMD64",
+  "ollama_version": "ollama version is 0.34.0",
+  "ollama_models": "NAME                       ID              SIZE      MODIFIED     \nnomic-embed-text:latest    0a109f422b47    274 MB    6 weeks ago     \ngemma3:4b                  68ceab7e468a    3.4 GB    6 weeks ago     \ngemma3:latest              a2af6cc3eb7f    3.3 GB    3 months ago",
+  "dependencies": {
+    "qdrant-client": "1.20.0",
+    "requests": "2.34.2",
+    "python-dotenv": "1.2.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "pytest": "9.2.0"
+  }
+}

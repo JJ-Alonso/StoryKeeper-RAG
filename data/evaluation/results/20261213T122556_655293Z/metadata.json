@@ -1,0 +1,28 @@
+{
+  "run_id": "20261213T122556_655293Z",
+  "complete_battery": false,
+  "case_ids": [
+    "A01",
+    "D01",
+    "E01"
+  ],
+  "dataset_sha256": "1c54438ed3ed95ea040435508674fb8be7b5c056d6d04a0860742746fedd608e",
+  "git": {
+    "commit": "ac04680bd24afe479cd8c66ae678e6615a6dea3b",
+    "branch": "evaluation/prompting-and-agent",
+    "working_tree": "?? experiments/\n?? \"h .dataevaluationagent_cases.json -Algorithm SHA256\""
+  },
+  "generation_model": "gemma3:4b",
+  "embedding_model": "nomic-embed-text",
+  "chunk_size": 900,
+  "chunk_overlap": 150,
+  "top_k": 4,
+  "indexed_chunks": 3,
+  "ml_model_sha256": "15d5b35ce6320a1b19b9bb0a635ad36ace031b0259584acd28b1e1d2ea5be639",
+  "ml_metadata_sha256": "262e41d8c8068f0a46f3eef8be8b822e55ab131abff49f30c753e485cf00c8b1",
+  "corpus_hashes": {
+    "01_llegada.md": "99e5898b93cef4031eded41ece41d71b7ac59c6a3cdd245139dad8b973d03cc9",
+    "02_tormenta.md": "30452b1c0aaa91beaf3c06c3dd4105aa7d69d12485002c539bfdfb0d13fbd2c7",
+    "03_la_torre.md": "fdce6f36558493eec0931faa7a63e2eca63009b10beaa3be0d3c5727abcc2e47"
+  }
+}
