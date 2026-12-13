@@ -1,0 +1,48 @@
+{
+  "run_id": "20261213T124859_850132Z",
+  "automatic_summary_sha256": "fd88cfdf36ca69e3efc693ffa67e69e1abaf2195f81c1851ca504fd34111aff7",
+  "semantic_summary_sha256": "da94f8de5eab61f50edc8f4b14cf8b0d5bc71260420b80e4cd2ea9c604dad2ac",
+  "dpi": 300,
+  "figures": [
+    {
+      "filename": "01_structural_compliance.png",
+      "sha256": "830ba5de58e49bbcfff5d607f395dcf2b8bd558f1a1cb800533946ad43ce6d0f",
+      "bytes": 84186
+    },
+    {
+      "filename": "02_diagnostic_semantic_accuracy.png",
+      "sha256": "879c1495b2e063ecb5ecfc9405ee25ed9a00825133d580326dfbeb4e62b0b4bb",
+      "bytes": 95236
+    },
+    {
+      "filename": "03_temperature_stability.png",
+      "sha256": "ad69bb6b1098336edc1b1797d9437dbede19930739a66d8ffaa288ffce146433",
+      "bytes": 84750
+    },
+    {
+      "filename": "04_seed_stability.png",
+      "sha256": "02c4564cc2a0e3158861b6d31d557de102acc9eaf6b3e4097ba891594dd75606",
+      "bytes": 81411
+    },
+    {
+      "filename": "05_evidence_quality.png",
+      "sha256": "bc9a32d5b2c48c041bde0f3a8d0c9762ab4efa45bfbd533f050b1037645c883a",
+      "bytes": 69330
+    },
+    {
+      "filename": "06_case_diagnostic_heatmap.png",
+      "sha256": "f7fa7636a2b9533e4fe4d4c1391d8bda531e2776db5140888fbec36b5c84aa37",
+      "bytes": 130381
+    },
+    {
+      "filename": "07_generation_time.png",
+      "sha256": "5983d7fcd227abb7d0a68cb20d9737104fe98f1b9a03301258ac5535e6e31bc9",
+      "bytes": 69974
+    },
+    {
+      "filename": "08_validation_impact.png",
+      "sha256": "0e35c6d4cb55028536535e384ba5e1ed13aa9c62861eed5936af3127ae0f2626",
+      "bytes": 69639
+    }
+  ]
+}

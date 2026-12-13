@@ -1,0 +1,387 @@
+{
+  "run_id": "20261213T124859_850132Z",
+  "source_commit": "06113b71db51662fe0bb5f4d17b2ea5bf721a3ec",
+  "semantic_review_completed": true,
+  "annotation_method": "LLM-assisted qualitative annotation",
+  "independently_reviewed": false,
+  "independent_test": false,
+  "fixed_retrieval": true,
+  "unique_cases": 6,
+  "hashes": {
+    "results_sha256": "4c4d38bec6bb1b590c92ae0a2055c22755b60d08a50fc65f132607607aca6391",
+    "metadata_sha256": "f44a9310822910484ecc451eb0739e393be523abf9cc7e32c2aa376ecd464c4c",
+    "automatic_summary_sha256": "fd88cfdf36ca69e3efc693ffa67e69e1abaf2195f81c1851ca504fd34111aff7",
+    "semantic_review_sha256": "e243ae6bc83c2c55b5d5cff1139c4817bf0c507de3d33305840994278fb3b01a",
+    "unannotated_review_sha256": "8dbcecec14341e791966a01c95f061182fc8c7324bd7d655d66ead67c76122d3"
+  },
+  "global": {
+    "generations": 48,
+    "semantic_correct": 12,
+    "semantic_incorrect": 36,
+    "semantic_accuracy": 0.25,
+    "evidence_relevance": {
+      "assessable": 31,
+      "relevant": 12,
+      "rate": 0.3870967741935484
+    },
+    "unsupported_claims": {
+      "generations": 31,
+      "rate": 0.6458333333333334
+    },
+    "primary_error_categories": {
+      "format_and_irrelevant_problems": 1,
+      "redundancy_as_contradiction": 3,
+      "omission_as_contradiction": 4,
+      "format_and_unsupported_action": 1,
+      "missing_evidence": 7,
+      "format_and_invalid_references": 1,
+      "format_schema_and_evidence_error": 1,
+      "invalid_chapter_identifier": 1,
+      "invalid_identifier_and_nonliteral_quote": 1,
+      "format_and_unsupported_coherence": 1,
+      "novel_information_as_contradiction": 10,
+      "format_and_object_confusion": 1,
+      "object_and_temporal_confusion": 4
+    },
+    "secondary_error_categories": {
+      "secondary_rejected_evidence": 1,
+      "minor_unsupported_detail": 1,
+      "minor_attribution_error": 1
+    }
+  },
+  "baseline": {
+    "generations": 6,
+    "semantic_correct": 0,
+    "semantic_incorrect": 6,
+    "semantic_accuracy": 0.0,
+    "evidence_relevance": {
+      "assessable": 0,
+      "relevant": 0,
+      "rate": null
+    },
+    "unsupported_claims": {
+      "generations": 6,
+      "rate": 1.0
+    },
+    "primary_error_categories": {
+      "format_and_irrelevant_problems": 1,
+      "format_and_unsupported_action": 1,
+      "format_and_invalid_references": 1,
+      "format_schema_and_evidence_error": 1,
+      "format_and_unsupported_coherence": 1,
+      "format_and_object_confusion": 1
+    },
+    "secondary_error_categories": {}
+  },
+  "controlled": {
+    "generations": 42,
+    "semantic_correct": 12,
+    "semantic_incorrect": 30,
+    "semantic_accuracy": 0.2857142857142857,
+    "evidence_relevance": {
+      "assessable": 31,
+      "relevant": 12,
+      "rate": 0.3870967741935484
+    },
+    "unsupported_claims": {
+      "generations": 25,
+      "rate": 0.5952380952380952
+    },
+    "primary_error_categories": {
+      "redundancy_as_contradiction": 3,
+      "omission_as_contradiction": 4,
+      "missing_evidence": 7,
+      "invalid_chapter_identifier": 1,
+      "invalid_identifier_and_nonliteral_quote": 1,
+      "novel_information_as_contradiction": 10,
+      "object_and_temporal_confusion": 4
+    },
+    "secondary_error_categories": {
+      "secondary_rejected_evidence": 1,
+      "minor_unsupported_detail": 1,
+      "minor_attribution_error": 1
+    }
+  },
+  "by_configuration": {
+    "P01": {
+      "generations": 6,
+      "semantic_correct": 0,
+      "semantic_incorrect": 6,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessable": 0,
+        "relevant": 0,
+        "rate": null
+      },
+      "unsupported_claims": {
+        "generations": 6,
+        "rate": 1.0
+      },
+      "primary_error_categories": {
+        "format_and_irrelevant_problems": 1,
+        "format_and_unsupported_action": 1,
+        "format_and_invalid_references": 1,
+        "format_schema_and_evidence_error": 1,
+        "format_and_unsupported_coherence": 1,
+        "format_and_object_confusion": 1
+      },
+      "secondary_error_categories": {}
+    },
+    "P02": {
+      "generations": 12,
+      "semantic_correct": 3,
+      "semantic_incorrect": 9,
+      "semantic_accuracy": 0.25,
+      "evidence_relevance": {
+        "assessable": 8,
+        "relevant": 3,
+        "rate": 0.375
+      },
+      "unsupported_claims": {
+        "generations": 7,
+        "rate": 0.5833333333333334
+      },
+      "primary_error_categories": {
+        "redundancy_as_contradiction": 2,
+        "missing_evidence": 2,
+        "invalid_chapter_identifier": 1,
+        "novel_information_as_contradiction": 4
+      },
+      "secondary_error_categories": {
+        "minor_attribution_error": 1
+      }
+    },
+    "P03": {
+      "generations": 6,
+      "semantic_correct": 1,
+      "semantic_incorrect": 5,
+      "semantic_accuracy": 0.16666666666666666,
+      "evidence_relevance": {
+        "assessable": 3,
+        "relevant": 1,
+        "rate": 0.3333333333333333
+      },
+      "unsupported_claims": {
+        "generations": 5,
+        "rate": 0.8333333333333334
+      },
+      "primary_error_categories": {
+        "omission_as_contradiction": 1,
+        "missing_evidence": 1,
+        "invalid_identifier_and_nonliteral_quote": 1,
+        "novel_information_as_contradiction": 1,
+        "object_and_temporal_confusion": 1
+      },
+      "secondary_error_categories": {
+        "secondary_rejected_evidence": 1
+      }
+    },
+    "P04": {
+      "generations": 12,
+      "semantic_correct": 4,
+      "semantic_incorrect": 8,
+      "semantic_accuracy": 0.3333333333333333,
+      "evidence_relevance": {
+        "assessable": 10,
+        "relevant": 4,
+        "rate": 0.4
+      },
+      "unsupported_claims": {
+        "generations": 6,
+        "rate": 0.5
+      },
+      "primary_error_categories": {
+        "omission_as_contradiction": 2,
+        "missing_evidence": 2,
+        "novel_information_as_contradiction": 2,
+        "object_and_temporal_confusion": 2
+      },
+      "secondary_error_categories": {}
+    },
+    "P05": {
+      "generations": 6,
+      "semantic_correct": 2,
+      "semantic_incorrect": 4,
+      "semantic_accuracy": 0.3333333333333333,
+      "evidence_relevance": {
+        "assessable": 5,
+        "relevant": 2,
+        "rate": 0.4
+      },
+      "unsupported_claims": {
+        "generations": 4,
+        "rate": 0.6666666666666666
+      },
+      "primary_error_categories": {
+        "redundancy_as_contradiction": 1,
+        "missing_evidence": 1,
+        "novel_information_as_contradiction": 2
+      },
+      "secondary_error_categories": {
+        "minor_unsupported_detail": 1
+      }
+    },
+    "P06": {
+      "generations": 6,
+      "semantic_correct": 2,
+      "semantic_incorrect": 4,
+      "semantic_accuracy": 0.3333333333333333,
+      "evidence_relevance": {
+        "assessable": 5,
+        "relevant": 2,
+        "rate": 0.4
+      },
+      "unsupported_claims": {
+        "generations": 3,
+        "rate": 0.5
+      },
+      "primary_error_categories": {
+        "omission_as_contradiction": 1,
+        "missing_evidence": 1,
+        "novel_information_as_contradiction": 1,
+        "object_and_temporal_confusion": 1
+      },
+      "secondary_error_categories": {}
+    }
+  },
+  "by_case": {
+    "C01": {
+      "generations": 8,
+      "semantic_correct": 0,
+      "semantic_incorrect": 8,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessable": 7,
+        "relevant": 0,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "generations": 8,
+        "rate": 1.0
+      },
+      "primary_error_categories": {
+        "format_and_irrelevant_problems": 1,
+        "redundancy_as_contradiction": 3,
+        "omission_as_contradiction": 4
+      },
+      "secondary_error_categories": {}
+    },
+    "C02": {
+      "generations": 8,
+      "semantic_correct": 0,
+      "semantic_incorrect": 8,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessable": 0,
+        "relevant": 0,
+        "rate": null
+      },
+      "unsupported_claims": {
+        "generations": 1,
+        "rate": 0.125
+      },
+      "primary_error_categories": {
+        "format_and_unsupported_action": 1,
+        "missing_evidence": 7
+      },
+      "secondary_error_categories": {}
+    },
+    "D01": {
+      "generations": 8,
+      "semantic_correct": 7,
+      "semantic_incorrect": 1,
+      "semantic_accuracy": 0.875,
+      "evidence_relevance": {
+        "assessable": 7,
+        "relevant": 7,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "generations": 3,
+        "rate": 0.375
+      },
+      "primary_error_categories": {
+        "format_and_invalid_references": 1
+      },
+      "secondary_error_categories": {
+        "secondary_rejected_evidence": 1,
+        "minor_unsupported_detail": 1
+      }
+    },
+    "D05": {
+      "generations": 8,
+      "semantic_correct": 5,
+      "semantic_incorrect": 3,
+      "semantic_accuracy": 0.625,
+      "evidence_relevance": {
+        "assessable": 5,
+        "relevant": 5,
+        "rate": 1.0
+      },
+      "unsupported_claims": {
+        "generations": 3,
+        "rate": 0.375
+      },
+      "primary_error_categories": {
+        "format_schema_and_evidence_error": 1,
+        "invalid_chapter_identifier": 1,
+        "invalid_identifier_and_nonliteral_quote": 1
+      },
+      "secondary_error_categories": {
+        "minor_attribution_error": 1
+      }
+    },
+    "E01": {
+      "generations": 8,
+      "semantic_correct": 0,
+      "semantic_incorrect": 8,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessable": 5,
+        "relevant": 0,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "generations": 8,
+        "rate": 1.0
+      },
+      "primary_error_categories": {
+        "format_and_unsupported_coherence": 1,
+        "novel_information_as_contradiction": 7
+      },
+      "secondary_error_categories": {}
+    },
+    "E03": {
+      "generations": 8,
+      "semantic_correct": 0,
+      "semantic_incorrect": 8,
+      "semantic_accuracy": 0.0,
+      "evidence_relevance": {
+        "assessable": 7,
+        "relevant": 0,
+        "rate": 0.0
+      },
+      "unsupported_claims": {
+        "generations": 8,
+        "rate": 1.0
+      },
+      "primary_error_categories": {
+        "format_and_object_confusion": 1,
+        "novel_information_as_contradiction": 3,
+        "object_and_temporal_confusion": 4
+      },
+      "secondary_error_categories": {}
+    }
+  },
+  "limitations": [
+    "The 48 generations represent six unique cases.",
+    "Cases were selected after a previous evaluation.",
+    "Semantic annotations are LLM-assisted.",
+    "No independent human review was performed.",
+    "Literal evidence verification is not semantic validation.",
+    "Minor secondary errors may coexist with a correct conclusion.",
+    "The basic configuration is scored operationally without Markdown repair.",
+    "Prompting techniques are evaluated jointly, not independently.",
+    "Repeated generations are not independent test cases."
+  ]
+}

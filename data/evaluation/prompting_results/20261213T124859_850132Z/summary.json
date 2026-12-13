@@ -1,0 +1,1179 @@
+{
+  "run_id": "20261213T124859_850132Z",
+  "source_commit": "06113b71db51662fe0bb5f4d17b2ea5bf721a3ec",
+  "dataset_sha256": "7a8f1394ba28e1f61a65a5632a28965e533198df97b99aae4807f225da94d15c",
+  "results_sha256": "4c4d38bec6bb1b590c92ae0a2055c22755b60d08a50fc65f132607607aca6391",
+  "global": {
+    "generations": 48,
+    "execution_errors": 0,
+    "json_parseable": 42,
+    "json_parseable_rate": 0.875,
+    "schema_valid": 42,
+    "schema_valid_rate": 0.875,
+    "original_correct": 21,
+    "original_accuracy": 0.4375,
+    "final_correct": 14,
+    "final_accuracy": 0.2916666666666667,
+    "diagnosis_adjustments": 11,
+    "diagnosis_transitions": {
+      "unavailable": 6,
+      "incorrect_to_incorrect": 19,
+      "correct_to_incorrect": 9,
+      "correct_to_correct": 12,
+      "incorrect_to_correct": 2
+    },
+    "provided_evidence": 48,
+    "verified_evidence": 31,
+    "rejected_evidence": 17,
+    "literal_verification_rate": 0.6458333333333334,
+    "evidence_assessable_generations": 42,
+    "generations_with_verified_evidence": 31,
+    "timing": {
+      "total_seconds": 320.27614339999764,
+      "mean_seconds": 6.672419654166617,
+      "median_seconds": 6.562783999999965,
+      "min_seconds": 4.079269899999872,
+      "max_seconds": 10.322936300000038
+    }
+  },
+  "basic": {
+    "generations": 6,
+    "execution_errors": 0,
+    "json_parseable": 0,
+    "json_parseable_rate": 0.0,
+    "schema_valid": 0,
+    "schema_valid_rate": 0.0,
+    "original_correct": 0,
+    "original_accuracy": 0.0,
+    "final_correct": 0,
+    "final_accuracy": 0.0,
+    "diagnosis_adjustments": 0,
+    "diagnosis_transitions": {
+      "unavailable": 6
+    },
+    "provided_evidence": 0,
+    "verified_evidence": 0,
+    "rejected_evidence": 0,
+    "literal_verification_rate": null,
+    "evidence_assessable_generations": 0,
+    "generations_with_verified_evidence": 0,
+    "timing": {
+      "total_seconds": 50.0554747999995,
+      "mean_seconds": 8.34257913333325,
+      "median_seconds": 7.854582149999942,
+      "min_seconds": 6.611901499999931,
+      "max_seconds": 10.322936300000038
+    }
+  },
+  "controlled": {
+    "generations": 42,
+    "execution_errors": 0,
+    "json_parseable": 42,
+    "json_parseable_rate": 1.0,
+    "schema_valid": 42,
+    "schema_valid_rate": 1.0,
+    "original_correct": 21,
+    "original_accuracy": 0.5,
+    "final_correct": 14,
+    "final_accuracy": 0.3333333333333333,
+    "diagnosis_adjustments": 11,
+    "diagnosis_transitions": {
+      "incorrect_to_incorrect": 19,
+      "correct_to_incorrect": 9,
+      "correct_to_correct": 12,
+      "incorrect_to_correct": 2
+    },
+    "provided_evidence": 48,
+    "verified_evidence": 31,
+    "rejected_evidence": 17,
+    "literal_verification_rate": 0.6458333333333334,
+    "evidence_assessable_generations": 42,
+    "generations_with_verified_evidence": 31,
+    "timing": {
+      "total_seconds": 270.22066859999813,
+      "mean_seconds": 6.433825442857098,
+      "median_seconds": 6.502092549999816,
+      "min_seconds": 4.079269899999872,
+      "max_seconds": 9.666391799999928
+    }
+  },
+  "by_configuration": {
+    "P01": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 0,
+      "json_parseable_rate": 0.0,
+      "schema_valid": 0,
+      "schema_valid_rate": 0.0,
+      "original_correct": 0,
+      "original_accuracy": 0.0,
+      "final_correct": 0,
+      "final_accuracy": 0.0,
+      "diagnosis_adjustments": 0,
+      "diagnosis_transitions": {
+        "unavailable": 6
+      },
+      "provided_evidence": 0,
+      "verified_evidence": 0,
+      "rejected_evidence": 0,
+      "literal_verification_rate": null,
+      "evidence_assessable_generations": 0,
+      "generations_with_verified_evidence": 0,
+      "timing": {
+        "total_seconds": 50.0554747999995,
+        "mean_seconds": 8.34257913333325,
+        "median_seconds": 7.854582149999942,
+        "min_seconds": 6.611901499999931,
+        "max_seconds": 10.322936300000038
+      }
+    },
+    "P02": {
+      "generations": 12,
+      "execution_errors": 0,
+      "json_parseable": 12,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 12,
+      "schema_valid_rate": 1.0,
+      "original_correct": 6,
+      "original_accuracy": 0.5,
+      "final_correct": 4,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 4,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 5,
+        "correct_to_incorrect": 3,
+        "correct_to_correct": 3,
+        "incorrect_to_correct": 1
+      },
+      "provided_evidence": 14,
+      "verified_evidence": 8,
+      "rejected_evidence": 6,
+      "literal_verification_rate": 0.5714285714285714,
+      "evidence_assessable_generations": 12,
+      "generations_with_verified_evidence": 8,
+      "timing": {
+        "total_seconds": 76.79303829999799,
+        "mean_seconds": 6.399419858333165,
+        "median_seconds": 6.50998044999983,
+        "min_seconds": 4.100238900000022,
+        "max_seconds": 8.758922499999699
+      }
+    },
+    "P03": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 3,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 2,
+        "correct_to_incorrect": 2,
+        "correct_to_correct": 1,
+        "incorrect_to_correct": 1
+      },
+      "provided_evidence": 6,
+      "verified_evidence": 3,
+      "rejected_evidence": 3,
+      "literal_verification_rate": 0.5,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 3,
+      "timing": {
+        "total_seconds": 37.44444999999996,
+        "mean_seconds": 6.24074166666666,
+        "median_seconds": 6.549434199999951,
+        "min_seconds": 4.172265799999877,
+        "max_seconds": 7.425332100000105
+      }
+    },
+    "P04": {
+      "generations": 12,
+      "execution_errors": 0,
+      "json_parseable": 12,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 12,
+      "schema_valid_rate": 1.0,
+      "original_correct": 6,
+      "original_accuracy": 0.5,
+      "final_correct": 4,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 2,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 6,
+        "correct_to_incorrect": 2,
+        "correct_to_correct": 4
+      },
+      "provided_evidence": 14,
+      "verified_evidence": 10,
+      "rejected_evidence": 4,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 12,
+      "generations_with_verified_evidence": 10,
+      "timing": {
+        "total_seconds": 77.16131859999996,
+        "mean_seconds": 6.43010988333333,
+        "median_seconds": 6.37507114999994,
+        "min_seconds": 4.151784000000134,
+        "max_seconds": 8.407957800000077
+      }
+    },
+    "P05": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 1,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 3,
+        "correct_to_incorrect": 1,
+        "correct_to_correct": 2
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 5,
+      "rejected_evidence": 2,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 40.24002860000064,
+        "mean_seconds": 6.70667143333344,
+        "median_seconds": 6.459048050000092,
+        "min_seconds": 4.079269899999872,
+        "max_seconds": 9.666391799999928
+      }
+    },
+    "P06": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 1,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 3,
+        "correct_to_incorrect": 1,
+        "correct_to_correct": 2
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 5,
+      "rejected_evidence": 2,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 38.581833099999585,
+        "mean_seconds": 6.430305516666597,
+        "median_seconds": 6.353712649999807,
+        "min_seconds": 4.143917500000043,
+        "max_seconds": 8.401681399999688
+      }
+    }
+  },
+  "first_repetition_by_configuration": {
+    "P01": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 0,
+      "json_parseable_rate": 0.0,
+      "schema_valid": 0,
+      "schema_valid_rate": 0.0,
+      "original_correct": 0,
+      "original_accuracy": 0.0,
+      "final_correct": 0,
+      "final_accuracy": 0.0,
+      "diagnosis_adjustments": 0,
+      "diagnosis_transitions": {
+        "unavailable": 6
+      },
+      "provided_evidence": 0,
+      "verified_evidence": 0,
+      "rejected_evidence": 0,
+      "literal_verification_rate": null,
+      "evidence_assessable_generations": 0,
+      "generations_with_verified_evidence": 0,
+      "timing": {
+        "total_seconds": 50.0554747999995,
+        "mean_seconds": 8.34257913333325,
+        "median_seconds": 7.854582149999942,
+        "min_seconds": 6.611901499999931,
+        "max_seconds": 10.322936300000038
+      }
+    },
+    "P02": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 3,
+      "final_accuracy": 0.5,
+      "diagnosis_adjustments": 2,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 2,
+        "correct_to_incorrect": 1,
+        "correct_to_correct": 2,
+        "incorrect_to_correct": 1
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 4,
+      "rejected_evidence": 3,
+      "literal_verification_rate": 0.5714285714285714,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 4,
+      "timing": {
+        "total_seconds": 39.38651399999844,
+        "mean_seconds": 6.564418999999741,
+        "median_seconds": 6.568692349999765,
+        "min_seconds": 4.373417399999653,
+        "max_seconds": 8.758922499999699
+      }
+    },
+    "P03": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 3,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 2,
+        "correct_to_incorrect": 2,
+        "correct_to_correct": 1,
+        "incorrect_to_correct": 1
+      },
+      "provided_evidence": 6,
+      "verified_evidence": 3,
+      "rejected_evidence": 3,
+      "literal_verification_rate": 0.5,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 3,
+      "timing": {
+        "total_seconds": 37.44444999999996,
+        "mean_seconds": 6.24074166666666,
+        "median_seconds": 6.549434199999951,
+        "min_seconds": 4.172265799999877,
+        "max_seconds": 7.425332100000105
+      }
+    },
+    "P04": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 1,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 3,
+        "correct_to_incorrect": 1,
+        "correct_to_correct": 2
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 5,
+      "rejected_evidence": 2,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 38.58699370000022,
+        "mean_seconds": 6.4311656166667035,
+        "median_seconds": 6.426107049999928,
+        "min_seconds": 4.151784000000134,
+        "max_seconds": 8.398851299999933
+      }
+    },
+    "P05": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 1,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 3,
+        "correct_to_incorrect": 1,
+        "correct_to_correct": 2
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 5,
+      "rejected_evidence": 2,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 40.24002860000064,
+        "mean_seconds": 6.70667143333344,
+        "median_seconds": 6.459048050000092,
+        "min_seconds": 4.079269899999872,
+        "max_seconds": 9.666391799999928
+      }
+    },
+    "P06": {
+      "generations": 6,
+      "execution_errors": 0,
+      "json_parseable": 6,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 6,
+      "schema_valid_rate": 1.0,
+      "original_correct": 3,
+      "original_accuracy": 0.5,
+      "final_correct": 2,
+      "final_accuracy": 0.3333333333333333,
+      "diagnosis_adjustments": 1,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 3,
+        "correct_to_incorrect": 1,
+        "correct_to_correct": 2
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 5,
+      "rejected_evidence": 2,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 6,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 38.581833099999585,
+        "mean_seconds": 6.430305516666597,
+        "median_seconds": 6.353712649999807,
+        "min_seconds": 4.143917500000043,
+        "max_seconds": 8.401681399999688
+      }
+    }
+  },
+  "by_case_controlled": {
+    "C01": {
+      "generations": 7,
+      "execution_errors": 0,
+      "json_parseable": 7,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 7,
+      "schema_valid_rate": 1.0,
+      "original_correct": 0,
+      "original_accuracy": 0.0,
+      "final_correct": 0,
+      "final_accuracy": 0.0,
+      "diagnosis_adjustments": 0,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 7
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 7,
+      "rejected_evidence": 0,
+      "literal_verification_rate": 1.0,
+      "evidence_assessable_generations": 7,
+      "generations_with_verified_evidence": 7,
+      "timing": {
+        "total_seconds": 43.75873419999925,
+        "mean_seconds": 6.2512477428570365,
+        "median_seconds": 6.239474800000153,
+        "min_seconds": 6.076781199999914,
+        "max_seconds": 6.493517599999905
+      }
+    },
+    "C02": {
+      "generations": 7,
+      "execution_errors": 0,
+      "json_parseable": 7,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 7,
+      "schema_valid_rate": 1.0,
+      "original_correct": 7,
+      "original_accuracy": 1.0,
+      "final_correct": 0,
+      "final_accuracy": 0.0,
+      "diagnosis_adjustments": 7,
+      "diagnosis_transitions": {
+        "correct_to_incorrect": 7
+      },
+      "provided_evidence": 0,
+      "verified_evidence": 0,
+      "rejected_evidence": 0,
+      "literal_verification_rate": null,
+      "evidence_assessable_generations": 7,
+      "generations_with_verified_evidence": 0,
+      "timing": {
+        "total_seconds": 29.180235599999378,
+        "mean_seconds": 4.168605085714197,
+        "median_seconds": 4.151784000000134,
+        "min_seconds": 4.079269899999872,
+        "max_seconds": 4.373417399999653
+      }
+    },
+    "D01": {
+      "generations": 7,
+      "execution_errors": 0,
+      "json_parseable": 7,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 7,
+      "schema_valid_rate": 1.0,
+      "original_correct": 7,
+      "original_accuracy": 1.0,
+      "final_correct": 7,
+      "final_accuracy": 1.0,
+      "diagnosis_adjustments": 0,
+      "diagnosis_transitions": {
+        "correct_to_correct": 7
+      },
+      "provided_evidence": 8,
+      "verified_evidence": 7,
+      "rejected_evidence": 1,
+      "literal_verification_rate": 0.875,
+      "evidence_assessable_generations": 7,
+      "generations_with_verified_evidence": 7,
+      "timing": {
+        "total_seconds": 41.69965610000099,
+        "mean_seconds": 5.957093728571571,
+        "median_seconds": 5.831841499999882,
+        "min_seconds": 5.629098100000192,
+        "max_seconds": 6.671202500000163
+      }
+    },
+    "D05": {
+      "generations": 7,
+      "execution_errors": 0,
+      "json_parseable": 7,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 7,
+      "schema_valid_rate": 1.0,
+      "original_correct": 7,
+      "original_accuracy": 1.0,
+      "final_correct": 5,
+      "final_accuracy": 0.7142857142857143,
+      "diagnosis_adjustments": 2,
+      "diagnosis_transitions": {
+        "correct_to_correct": 5,
+        "correct_to_incorrect": 2
+      },
+      "provided_evidence": 7,
+      "verified_evidence": 5,
+      "rejected_evidence": 2,
+      "literal_verification_rate": 0.7142857142857143,
+      "evidence_assessable_generations": 7,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 46.366479599999366,
+        "mean_seconds": 6.623782799999909,
+        "median_seconds": 6.558936899999935,
+        "min_seconds": 6.42457850000028,
+        "max_seconds": 6.90927099999999
+      }
+    },
+    "E01": {
+      "generations": 7,
+      "execution_errors": 0,
+      "json_parseable": 7,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 7,
+      "schema_valid_rate": 1.0,
+      "original_correct": 0,
+      "original_accuracy": 0.0,
+      "final_correct": 2,
+      "final_accuracy": 0.2857142857142857,
+      "diagnosis_adjustments": 2,
+      "diagnosis_transitions": {
+        "incorrect_to_correct": 2,
+        "incorrect_to_incorrect": 5
+      },
+      "provided_evidence": 12,
+      "verified_evidence": 5,
+      "rejected_evidence": 7,
+      "literal_verification_rate": 0.4166666666666667,
+      "evidence_assessable_generations": 7,
+      "generations_with_verified_evidence": 5,
+      "timing": {
+        "total_seconds": 57.83992009999929,
+        "mean_seconds": 8.262845728571326,
+        "median_seconds": 8.401681399999688,
+        "min_seconds": 6.566631099999995,
+        "max_seconds": 9.666391799999928
+      }
+    },
+    "E03": {
+      "generations": 7,
+      "execution_errors": 0,
+      "json_parseable": 7,
+      "json_parseable_rate": 1.0,
+      "schema_valid": 7,
+      "schema_valid_rate": 1.0,
+      "original_correct": 0,
+      "original_accuracy": 0.0,
+      "final_correct": 0,
+      "final_accuracy": 0.0,
+      "diagnosis_adjustments": 0,
+      "diagnosis_transitions": {
+        "incorrect_to_incorrect": 7
+      },
+      "provided_evidence": 14,
+      "verified_evidence": 7,
+      "rejected_evidence": 7,
+      "literal_verification_rate": 0.5,
+      "evidence_assessable_generations": 7,
+      "generations_with_verified_evidence": 7,
+      "timing": {
+        "total_seconds": 51.375642999999855,
+        "mean_seconds": 7.3393775714285505,
+        "median_seconds": 7.425332100000105,
+        "min_seconds": 6.684026899999935,
+        "max_seconds": 7.614131299999826
+      }
+    }
+  },
+  "repetition_stability": {
+    "P02": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": false,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": false,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 2,
+        "rate": 0.3333333333333333
+      },
+      "original_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "final_diagnosis_match": {
+        "comparable": 6,
+        "matches": 4,
+        "rate": 0.6666666666666666
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 2,
+        "rate": 0.3333333333333333
+      }
+    },
+    "P04": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "original_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "final_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      }
+    }
+  },
+  "paired_comparisons": {
+    "P01_vs_P02": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": null,
+          "final_diagnosis_match": null,
+          "metrics_match": false
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": null,
+          "final_diagnosis_match": null,
+          "metrics_match": false
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": null,
+          "final_diagnosis_match": null,
+          "metrics_match": false
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": null,
+          "final_diagnosis_match": null,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": null,
+          "final_diagnosis_match": null,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": null,
+          "final_diagnosis_match": null,
+          "metrics_match": false
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 0,
+        "rate": 0.0
+      },
+      "original_diagnosis_match": {
+        "comparable": 0,
+        "matches": 0,
+        "rate": null
+      },
+      "final_diagnosis_match": {
+        "comparable": 0,
+        "matches": 0,
+        "rate": null
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 0,
+        "rate": 0.0
+      }
+    },
+    "P02_vs_P03": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": false,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 1,
+        "rate": 0.16666666666666666
+      },
+      "original_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "final_diagnosis_match": {
+        "comparable": 6,
+        "matches": 5,
+        "rate": 0.8333333333333334
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 1,
+        "rate": 0.16666666666666666
+      }
+    },
+    "P03_vs_P04": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": false,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": false,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 1,
+        "rate": 0.16666666666666666
+      },
+      "original_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "final_diagnosis_match": {
+        "comparable": 6,
+        "matches": 4,
+        "rate": 0.6666666666666666
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 1,
+        "rate": 0.16666666666666666
+      }
+    },
+    "P02_vs_P05": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": false,
+          "metrics_match": false
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": false,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": false
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 0,
+        "rate": 0.0
+      },
+      "original_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "final_diagnosis_match": {
+        "comparable": 6,
+        "matches": 5,
+        "rate": 0.8333333333333334
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 1,
+        "rate": 0.16666666666666666
+      }
+    },
+    "P04_vs_P06": {
+      "pairs": 6,
+      "details": [
+        {
+          "case_id": "C01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "C02",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "D05",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "E01",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        },
+        {
+          "case_id": "E03",
+          "available": true,
+          "exact_response_match": true,
+          "original_diagnosis_match": true,
+          "final_diagnosis_match": true,
+          "metrics_match": true
+        }
+      ],
+      "exact_response_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "original_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "final_diagnosis_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      },
+      "metrics_match": {
+        "comparable": 6,
+        "matches": 6,
+        "rate": 1.0
+      }
+    }
+  },
+  "semantic_review_completed": false,
+  "limitations": [
+    "Diagnostic cases selected after previous evaluation.",
+    "Repeated generations are not independent cases.",
+    "Basic and controlled prompts differ in multiple techniques.",
+    "Invalid responses count as operational failures.",
+    "Literal evidence verification is not semantic validation.",
+    "Final diagnosis uses an experimental consistency gate.",
+    "Timing includes possible model loading and runtime effects."
+  ]
+}

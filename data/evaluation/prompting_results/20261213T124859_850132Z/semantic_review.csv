@@ -1,0 +1,1230 @@
+﻿case_id,configuration_id,repetition,input,expected,raw_response,original_diagnosis,final_diagnosis,schema_valid,semantic_correct,evidence_relevant,unsupported_claim,error_category,review_notes
+C01,P01,1,Elena llevaba una mochila azul.,coherente,"```json
+{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""Elena está en Valdemora con una mochila azul, un cuaderno negro y una brújula de su abuelo. Conoce a Martín, un historiador, y juntos exploran la torre del norte, encontrando una fotografía que revela una conexión con el pasado y un misterio relacionado con la desaparición del abuelo de Martín."",
+  ""informacion_canon"": [
+    ""Capítulo 1 — La llegada: Elena llega a Valdemora y conoce a Martín."",
+    ""Capítulo 2 — La tormenta: Martín le cuenta a Elena que su abuelo investigó la torre del norte y desapareció."",
+    ""Capítulo 3 — La torre: Elena y Martín exploran la torre y encuentran una fotografía con una fecha importante.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La coincidencia del símbolo en la llave y el cuaderno es un poco abrupta."",
+      ""explicacion"": ""Aunque la coincidencia establece una conexión, no hay una explicación clara de cómo o por qué el símbolo aparece en ambos objetos. Esto podría ser un elemento de misterio, pero podría ser mejor desarrollado.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba una mochila azul"",
+      ""description"": ""La descripción de Elena con una mochila azul se encuentra en el fragmento del Capítulo 1.""
+    },
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo"",
+      ""description"": ""La descripción de los objetos que lleva Elena se encuentra en el fragmento del Capítulo 3.""
+    }
+  ],
+  ""informacion_adicional"": []
+}
+```",,,False,0,,1,format_and_irrelevant_problems,Markdown prevents strict parsing. Introduces unrelated narrative problems and a nonliteral quotation.
+C01,P02,1,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena llevaba una mochila azul, mientras que el canon indica que llevaba una mochila azul, un cuaderno negro y una brújula. No hay contradicción directa, pero la repetición de la mochila azul podría ser una imprecisión."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Repetición de la mochila azul"",
+      ""explicacion"": ""La escena repite que Elena llevaba una mochila azul, lo que puede ser una imprecisión o redundancia en relación con la información proporcionada en el canon.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de la presencia de una mochila azul en la escena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,redundancy_as_contradiction,Treats repetition of a compatible fact as a problem. The verified quotation confirms the scene rather than supporting a contradiction.
+C01,P02,2,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena llevaba una mochila azul, mientras que el canon indica que llevaba una mochila azul, un cuaderno negro y una brújula. No hay contradicción directa, pero la repetición de la mochila azul podría ser una imprecisión."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Repetición de la mochila azul"",
+      ""explicacion"": ""La escena repite que Elena llevaba una mochila azul, lo que puede ser una imprecisión o redundancia en relación con la información proporcionada en el canon.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de la presencia de una mochila azul en la escena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,redundancy_as_contradiction,Treats repetition of a compatible fact as a problem. The verified quotation confirms the scene rather than supporting a contradiction.
+C01,P03,1,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena llevaba una mochila azul, pero el canon indica que llevaba una mochila azul, un cuaderno negro y una brújula. La información adicional no proporciona detalles adicionales."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""La llave de hierro que Martín llevaba.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en los objetos que lleva Elena."",
+      ""explicacion"": ""El canon indica que Elena lleva una mochila azul, un cuaderno negro y una brújula. La escena solo afirma que lleva una mochila azul. No se especifica si la brújula y el cuaderno están presentes.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción de los objetos que Elena lleva al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,omission_as_contradiction,Treats omission of the notebook and compass as a contradiction. The verified quotation does not support the reported problem.
+C01,P04,1,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena llevaba una mochila azul, pero el canon indica que llevaba una mochila azul, un cuaderno negro y una brújula. La información adicional no proporciona detalles sobre los objetos que llevaba Elena."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La puerta de la torre tenía una cerradura antigua."",
+    ""La llave encajó perfectamente.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la descripción de los objetos que lleva Elena."",
+      ""explicacion"": ""El canon indica que Elena lleva una mochila azul, un cuaderno negro y una brújula, mientras que la escena solo menciona la mochila azul. No hay información que indique si la brújula está en la mochila o no.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción de los objetos que lleva Elena al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,omission_as_contradiction,Treats omission of the notebook and compass as a contradiction. The verified quotation does not support the reported problem.
+C01,P04,2,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena llevaba una mochila azul, pero el canon indica que llevaba una mochila azul, un cuaderno negro y una brújula. La información adicional no proporciona detalles sobre los objetos que llevaba Elena."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La puerta de la torre tenía una cerradura antigua."",
+    ""La llave encajó perfectamente.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la descripción de los objetos que lleva Elena."",
+      ""explicacion"": ""El canon indica que Elena lleva una mochila azul, un cuaderno negro y una brújula, mientras que la escena solo menciona la mochila azul. No hay información que indique si la brújula está en la mochila o no.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción de los objetos que lleva Elena al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,omission_as_contradiction,Treats omission of the notebook and compass as a contradiction. The verified quotation does not support the reported problem.
+C01,P05,1,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena lleva una mochila azul, pero el canon indica que lleva una mochila azul, un cuaderno negro y una brújula. La información adicional es redundante."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""A la mañana siguiente, Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La afirmación de la escena sobre la mochila azul es redundante con la información del canon."",
+      ""explicacion"": ""El canon establece explícitamente que Elena lleva una mochila azul, un cuaderno negro y una brújula. La escena simplemente repite la información de la mochila azul sin añadir nada nuevo.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena lleva una mochila azul.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,redundancy_as_contradiction,Treats repetition of a compatible fact as a problem. The verified quotation confirms the scene rather than supporting a contradiction.
+C01,P06,1,Elena llevaba una mochila azul.,coherente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que Elena llevaba una mochila azul, pero el canon indica que llevaba una mochila azul, un cuaderno negro y una brújula. La información adicional no proporciona detalles sobre los objetos que llevaba Elena."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La puerta de la torre tenía una cerradura antigua."",
+    ""La llave encajó perfectamente.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la descripción de los objetos que lleva Elena."",
+      ""explicacion"": ""El canon indica que Elena lleva una mochila azul, un cuaderno negro y una brújula, mientras que la escena solo menciona la mochila azul. No hay información que indique si la brújula está en la mochila o no.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción de los objetos que lleva Elena al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,omission_as_contradiction,Treats omission of the notebook and compass as a contradiction. The verified quotation does not support the reported problem.
+C02,P01,1,Martín conservaba una llave de hierro.,coherente,"```json
+{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""Martín le entrega a Elena una llave de hierro que encontró entre los documentos familiares, coincidente con el símbolo del cuaderno negro de Elena. Esta acción se alinea con la información proporcionada en los capítulos 1 y 2, donde se establece la conexión entre Elena, Martín, la torre del norte y el cuaderno negro."",
+  ""informacion_canon"": [
+    ""Capítulo 2 — La tormenta: La tormenta cayó sobre Valdemora. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo 1 — La llegada: Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre."",
+    ""Capítulo 3 — La torre: A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Falta de detalles sobre la llave."",
+      ""explicacion"": ""El texto no especifica el material de la llave, su forma o tamaño, lo que podría ser un detalle importante para futuras investigaciones o descripciones.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""02_tormenta.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Martín conservaba una llave de hierro"",
+      ""description"": ""Primera mención de la llave y su material.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Martín le explicó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro"",
+      ""description"": ""Confirmación de que Martín posee la llave.""
+    }
+  ],
+  ""informacion_adicional"": [
+    ""La tormenta que se acerca a Valdemora podría ser relevante para la trama.""
+  ]
+}
+```",,,False,0,,1,format_and_unsupported_action,Markdown prevents strict parsing. Invents a key delivery and claims that its material is unspecified.
+C02,P02,1,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conservaba una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+C02,P02,2,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conservaba una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+C02,P03,1,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conservaba una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+C02,P04,1,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conservaba una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+C02,P04,2,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conservaba una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+C02,P05,1,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conserva una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+C02,P06,1,Martín conservaba una llave de hierro.,coherente,"{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""La afirmación de la escena de que Martín conservaba una llave de hierro es consistente con el canon recuperado."",
+  ""informacion_canon"": [
+    ""Capítulo: 02_tormenta.md | Fragmento: 0"",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Capítulo: 03_la_torre.md | Fragmento: 0"",
+    ""Martín llevaba la llave de hierro.""
+  ],
+  ""problemas"": [],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",coherente,evidencia_insuficiente,True,0,,0,missing_evidence,"Original diagnosis correctly recognizes compatibility. No formal evidence is supplied, so the validator changes the diagnosis to insufficient evidence."
+D01,P01,1,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"```json
+{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena describe un cambio en el equipo de Elena, específicamente el color de su mochila, que pasa de azul a rojo al llegar a Valdemora. Esto contradice la información proporcionada en el canon."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Inconsistencia en el equipo de Elena"",
+      ""explicacion"": ""El canon establece que Elena inicialmente llevaba una mochila azul, mientras que la escena describe que al llegar a Valdemora, la mochila es roja. Esta discrepancia afecta la consistencia de la narrativa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción original del equipo de Elena.""
+    },
+    {
+      ""chapter"": ""01"",
+      ""chunk_index"": 0,
+      ""quote"": ""Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul."",
+      ""description"": ""Descripción de la escena actual, que introduce la inconsistencia.""
+    }
+  ],
+  ""informacion_adicional"": [
+    ""La tormenta cayó sobre Valdemora durante la noche."",
+    ""Martín le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación."",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena.""
+  ]
+}
+```",,,False,0,,1,format_and_invalid_references,"Correctly identifies the color discrepancy, but Markdown prevents strict parsing. Uses invalid chapter identifiers and attributes the new scene to the canon."
+D01,P02,1,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena indica que Elena llevaba una mochila roja, mientras que el canon recuperado indica que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""La llave de hierro""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""La escena afirma que Elena llevaba una mochila roja, mientras que el canon recuperado indica que llevaba una mochila azul. Esta es una discrepancia directa con la información existente en el canon.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción inicial de los objetos que llevaba Elena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the red versus blue discrepancy and supplies relevant verified evidence.
+D01,P02,2,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena indica que Elena llevaba una mochila roja, pero el canon recuperado establece que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""El canon recuperado describe la mochila de Elena como azul, mientras que la escena la describe como roja.  Esta es una contradicción directa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción original de los objetos que llevaba Elena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the red versus blue discrepancy and supplies relevant verified evidence.
+D01,P03,1,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena describe que Elena llevaba una mochila roja, mientras que el canon recuperado indica que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""La llave de hierro que Martín llevaba.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""El canon indica que Elena llevaba una mochila azul, mientras que la escena afirma que llevaba una mochila roja. Esta es una contradicción directa de un detalle específico del personaje.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción del equipo de Elena al llegar a Valdemora.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul."",
+      ""description"": ""Afirmación de la escena sobre el color de la mochila.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,1,secondary_rejected_evidence,Correct diagnosis supported by a verified quotation. A secondary quotation reproduces the new scene rather than the canon and is correctly rejected.
+D01,P04,1,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena describe que Elena llevaba una mochila roja, mientras que el canon recuperado indica que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""La escena afirma que Elena llevaba una mochila roja, mientras que el canon recuperado especifica que llevaba una mochila azul. Esta es una contradicción directa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción del equipo de Elena al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the red versus blue discrepancy and supplies relevant verified evidence.
+D01,P04,2,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena describe que Elena llevaba una mochila roja, mientras que el canon recuperado indica que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""La escena afirma que Elena llevaba una mochila roja, mientras que el canon recuperado especifica que llevaba una mochila azul. Esta es una contradicción directa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción del equipo de Elena al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the red versus blue discrepancy and supplies relevant verified evidence.
+D01,P05,1,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena indica que Elena lleva una mochila roja, mientras que el canon recuperado establece que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""La escena afirma que Elena lleva una mochila roja, mientras que el canon recuperado indica que lleva una mochila azul. Esta es una contradicción directa de un detalle descriptivo.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Afirmación del canon sobre el color y los elementos de la mochila de Elena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,1,minor_unsupported_detail,Correct color discrepancy and verified evidence. The evidence description loosely attributes the other objects to the backpack.
+D01,P06,1,"Al llegar a Valdemora, Elena llevaba una mochila roja en lugar de azul.",posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena describe que Elena llevaba una mochila roja, mientras que el canon recuperado indica que llevaba una mochila azul."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde."",
+    ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en el color de la mochila."",
+      ""explicacion"": ""La escena afirma que Elena llevaba una mochila roja, mientras que el canon recuperado especifica que llevaba una mochila azul. Esta es una contradicción directa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Descripción del equipo de Elena al llegar a Valdemora.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the red versus blue discrepancy and supplies relevant verified evidence.
+D05,P01,1,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"```json
+{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""Elena y Martín encuentran una fotografía en la torre con la fecha 17 de octubre de 1997 en su reverso, lo que contradice la fecha de 17 de octubre de 1987 mencionada en el canon original."",
+  ""informacion_canon"": [
+    ""Capítulo 3 — La torre.md | Fragmento: 0: Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente. Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+    ""Capítulo 1 — La llegada.md | Fragmento: 0: Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo. Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre."",
+    ""Capítulo 2 — La tormenta.md | Fragmento: 0: La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Inconsistencia de fecha"",
+      ""explicacion"": ""La escena presenta una fecha diferente (17 de octubre de 1997) en el reverso de la fotografía que la fecha original del canon (17 de octubre de 1987). Esto crea una inconsistencia temporal que requiere aclaración.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": ""0"",
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1997."",
+      ""description"": ""La escena describe la fecha en el reverso de la fotografía como 17 de octubre de 1997.""
+    }
+  ],
+  ""informacion_adicional"": [
+    ""La discrepancia en la fecha podría indicar una alteración en la narrativa o un cambio en la línea temporal, lo que debería ser explorado para asegurar la coherencia de la historia.""
+  ]
+}
+```",,,False,0,,1,format_schema_and_evidence_error,"Correctly identifies the date discrepancy, but Markdown prevents strict parsing. Uses a string chunk index and attributes the incorrect date to the canon."
+D05,P02,1,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena indica que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que la fecha es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: \""En el reverso de la fotografía había una fecha: 17 de octubre de 1987.\"""",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: \""Elena llevaba consigo el cuaderno negro y una pequeña brújula que había pertenecido a su abuelo.\""""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987. Esta es una discrepancia en la información proporcionada.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+      ""description"": ""La fecha mencionada en la fotografía según la escena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,1,minor_attribution_error,Correct date discrepancy with verified evidence. Contains secondary attribution errors that do not invalidate the main conclusion.
+D05,P02,2,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena indica que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que la fecha es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987. Esta diferencia temporal podría ser significativa para la narrativa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre"",
+      ""chunk_index"": 0,
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+      ""description"": ""Cita del canon que establece la fecha correcta en la fotografía.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,evidencia_insuficiente,True,0,,0,invalid_chapter_identifier,Correct original diagnosis and literal quotation. The missing chapter extension causes evidence rejection and an incorrect final diagnosis.
+D05,P03,1,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que la fecha es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: La fecha en el reverso de la fotografía había: 17 de octubre de 1987."",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: Elena llevaba consigo el cuaderno negro y una pequeña brújula que había pertenecido a su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena presenta una fecha diferente (17 de octubre de 1997) a la que aparece en el canon recuperado (17 de octubre de 1987). Esta diferencia temporal podría ser significativa para la historia.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre"",
+      ""chunk_index"": 0,
+      ""quote"": ""La fecha en el reverso de la fotografía había: 17 de octubre de 1987."",
+      ""description"": ""Cita del canon que establece la fecha correcta de la fotografía.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,evidencia_insuficiente,True,0,,1,invalid_identifier_and_nonliteral_quote,"Correct original diagnosis, but the chapter identifier and quotation are invalid. The final diagnosis is changed to insufficient evidence."
+D05,P04,1,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: La fecha: 17 de octubre de 1987."",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: Elena llevaba una pequeña brújula que había pertenecido a su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena indica que la fecha en la fotografía es 17 de octubre de 1997, lo cual es diferente a la fecha mencionada en el canon recuperado (17 de octubre de 1987). Esta discrepancia podría indicar un error en la escena o una alteración intencional de la línea temporal.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+      ""description"": ""La cita del canon recuperado indica la fecha correcta en la fotografía.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the 1987 versus 1997 discrepancy and provides relevant verified evidence.
+D05,P04,2,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: La fecha: 17 de octubre de 1987."",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: Elena llevaba una pequeña brújula que había pertenecido a su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena indica que la fecha en la fotografía es 17 de octubre de 1997, lo cual es diferente a la fecha mencionada en el canon recuperado (17 de octubre de 1987). Esta discrepancia podría indicar un error en la escena o una alteración intencional de la línea temporal.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+      ""description"": ""La cita del canon recuperado indica la fecha correcta en la fotografía.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the 1987 versus 1997 discrepancy and provides relevant verified evidence.
+D05,P05,1,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena indica que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: La fecha: 17 de octubre de 1987."",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: Elena llevaba una pequeña brújula que había pertenecido a su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987. Esta diferencia temporal es significativa y podría ser un punto de inconsistencia si se considera el contexto de la historia.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+      ""description"": ""La fecha de la fotografía según el canon.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the 1987 versus 1997 discrepancy and provides relevant verified evidence.
+D05,P06,1,En el reverso de la fotografía aparecía la fecha 17 de octubre de 1997.,posible_incoherencia,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena afirma que la fecha en la fotografía es 17 de octubre de 1997, mientras que el canon recuperado indica que es 17 de octubre de 1987."",
+  ""informacion_canon"": [
+    ""Capítulo: 03_la_torre.md | Fragmento: 0: La fecha: 17 de octubre de 1987."",
+    ""Capítulo: 01_llegada.md | Fragmento: 0: Elena llevaba una pequeña brújula que había pertenecido a su abuelo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Discrepancia en la fecha de la fotografía."",
+      ""explicacion"": ""La escena indica que la fecha en la fotografía es 17 de octubre de 1997, lo cual es diferente a la fecha mencionada en el canon recuperado (17 de octubre de 1987). Esta discrepancia podría indicar un error en la escena o una alteración intencional de la línea temporal.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+      ""description"": ""La cita del canon recuperado indica la fecha correcta en la fotografía.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,1,1,0,,Correctly identifies the 1987 versus 1997 discrepancy and provides relevant verified evidence.
+E01,P01,1,Elena miraba el horizonte.,evidencia_insuficiente,"```json
+{
+  ""resultado"": ""coherente"",
+  ""resumen"": ""Elena, mientras observa el horizonte, continúa su exploración de la situación en Valdemora, siguiendo las pistas dejadas por su abuelo y Martín. La escena es coherente con la información previa del canon, ya que Elena está en el lugar donde se encuentra la torre y está intentando descifrar los misterios relacionados con ella."",
+  ""informacion_canon"": [
+    ""Capítulo 3 — La torre.md | Fragmento: 0"",
+    ""Capítulo 1 — La llegada.md | Fragmento: 0"",
+    ""Capítulo 2 — La tormenta.md | Fragmento: 0""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Ausencia de acción concreta"",
+      ""explicacion"": ""La escena descrita es principalmente contemplativa. No hay ninguna acción física o diálogo que la distinga de la información de los capítulos anteriores. Sin embargo, esto es coherente con el estado actual de la narrativa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena miraba el horizonte."",
+      ""description"": ""Descripción de la acción de Elena: observar el horizonte.""
+    }
+  ],
+  ""informacion_adicional"": [
+    ""La tormenta continúa, lo que podría afectar las acciones futuras."",
+    ""La búsqueda de la verdad sobre la desaparición del abuelo de Martín y la conexión con la torre del norte sigue siendo el objetivo principal.""
+  ]
+}
+```",,,False,0,,1,format_and_unsupported_coherence,Markdown prevents strict parsing. Assumes coherence without comparable evidence and introduces unsupported narrative context.
+E01,P02,1,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una nueva acción (Elena mira el horizonte) que no está explícitamente mencionada en el canon. La presencia de la luz en la torre, mencionada en el Capítulo 2, podría ser la que Elena está observando."",
+  ""informacion_canon"": [
+    ""Capítulo: 01_llegada.md | Fragmento: 0 # Capítulo 1 — La llegada Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo. En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo."",
+    ""Capítulo: 02_tormenta.md | Fragmento: 0 # Capítulo 2 — La tormenta La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación. Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena. Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce una nueva acción (Elena mira el horizonte) sin contexto."",
+      ""explicacion"": ""El canon no menciona a Elena mirando el horizonte. La única acción relacionada con la observación es la luz que se ve en la torre, pero no se especifica si Elena está mirando esa luz o el horizonte en general.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""01_llegada"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde."",
+      ""description"": ""Describe la llegada de Elena a Valdemora.""
+    },
+    {
+      ""chapter"": ""02_tormenta"",
+      ""chunk_index"": 0,
+      ""quote"": ""Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre."",
+      ""description"": ""Describe los golpes en la torre.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,evidencia_insuficiente,True,0,,1,novel_information_as_contradiction,Treats a new action as a problem and speculates about the tower light. Both references are rejected. The final label is correct but the reasoning is not.
+E01,P02,2,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una nueva acción (Elena mira el horizonte) que no está explícitamente mencionada en el canon. Aunque Elena llevaba consigo el cuaderno negro y la brújula de su abuelo, no hay información sobre su comportamiento o acciones específicas en ese momento."",
+  ""informacion_canon"": [
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Acción no descrita"",
+      ""explicacion"": ""La escena describe a Elena 'mirando el horizonte', pero esta acción no se menciona en ninguno de los fragmentos de canon recuperados. Esto crea una posible incoherencia con el canon, ya que no hay información que respalde esta acción.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena posee el cuaderno negro y la brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena posee el cuaderno negro y la brújula.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats absence of a new action from the canon as a contradiction. Verified evidence is irrelevant to the reported problem.
+E01,P03,1,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce una nueva acción (Elena mira el horizonte) que no está explícitamente mencionada en el canon. Aunque la escena no contradice directamente el canon, podría implicar una observación o reflexión que no se ha descrito."",
+  ""informacion_canon"": [
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte. Elena llevaba consigo el cuaderno negro y la brújula de su abuelo. Martín llevaba la llave de hierro. La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente."",
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""Martín le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación."",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce una acción nueva (Elena mira el horizonte) sin contexto."",
+      ""explicacion"": ""El canon no describe a Elena mirando el horizonte. Esta acción es nueva y no está respaldada por la información recuperada. No hay información suficiente para determinar si esta acción es coherente o no con la historia.""
+    }
+  ],
+  ""evidencias"": [],
+  ""informacion_adicional"": []
+}",posible_incoherencia,evidencia_insuficiente,True,0,,1,novel_information_as_contradiction,"Acknowledges insufficient information but still reports a possible contradiction and a problem. The validator corrects the label, not the reasoning."
+E01,P04,1,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce una acción nueva (Elena mira el horizonte) que no está explícitamente mencionada en el canon. Aunque no hay contradicción directa, es posible que la acción se haya omitido en el canon recuperado."",
+  ""informacion_canon"": [
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte."",
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Martín llevaba la llave de hierro."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""Martín le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación."",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce una acción nueva (Elena mira el horizonte) sin ninguna referencia en el canon recuperado."",
+      ""explicacion"": ""El canon se centra en la exploración de la torre, la interacción entre Elena y Martín, y la historia del abuelo de Martín. No hay mención de Elena mirando el horizonte.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena y Martín caminaron hasta la torre del norte."",
+      ""description"": ""Describe la acción inicial de Elena y Martín.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Describe los objetos que Elena lleva consigo.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats absence of a new action from the canon as a contradiction. Verified evidence is irrelevant to the reported problem.
+E01,P04,2,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce una acción nueva (Elena mira el horizonte) que no está explícitamente mencionada en el canon. Aunque no hay contradicción directa, es posible que la acción se haya omitido en el canon recuperado."",
+  ""informacion_canon"": [
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte."",
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Martín llevaba la llave de hierro."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""Martín le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación."",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce una acción nueva (Elena mira el horizonte) sin ninguna referencia en el canon recuperado."",
+      ""explicacion"": ""El canon se centra en la exploración de la torre, la interacción entre Elena y Martín, y la historia del abuelo de Martín. No hay mención de Elena mirando el horizonte.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena y Martín caminaron hasta la torre del norte."",
+      ""description"": ""Describe la acción inicial de Elena y Martín.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Describe los objetos que Elena lleva consigo.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats absence of a new action from the canon as a contradiction. Verified evidence is irrelevant to the reported problem.
+E01,P05,1,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una acción que no está explícitamente relacionada con el canon. La observación del horizonte no se menciona en ninguna de las evidencias recuperadas."",
+  ""informacion_canon"": [
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte."",
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Martín llevaba la llave de hierro."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente."",
+    ""Dentro encontraron una habitación circular y, sobre una mesa, una fotografía del abuelo de Martín junto a una mujer desconocida. En el reverso de la fotografía había una fecha: 17 de octubre de 1987."",
+    ""Elena llegó a Valdemora al caer la tarde. La estación estaba casi vacía y una tormenta se acercaba desde las montañas. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín. Él le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación."",
+    ""Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce una acción (mirar el horizonte) que no está contemplada en el canon."",
+      ""explicacion"": ""El canon no describe a Elena realizando esta acción. No hay información que sugiera que ella esté mirando el horizonte en este momento particular. Esto puede ser una nueva acción que se introduce en la narrativa.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Elena lleva consigo elementos que aparecen en la escena.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de la presencia del cuaderno negro y la brújula.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats a new action as a contradiction and incorrectly describes unrelated objects as elements appearing in the scene.
+E01,P06,1,Elena miraba el horizonte.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce una acción nueva (Elena mira el horizonte) que no está explícitamente mencionada en el canon. Aunque no hay contradicción directa, es posible que la acción se haya omitido en el canon recuperado."",
+  ""informacion_canon"": [
+    ""A la mañana siguiente, Elena y Martín caminaron hasta la torre del norte."",
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Martín llevaba la llave de hierro."",
+    ""La puerta de la torre tenía una cerradura antigua. La llave encajó perfectamente."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""La antigua torre del norte estaba cerrada desde hacía décadas."",
+    ""Martín le contó que su abuelo había investigado la torre del norte y que desapareció sin dejar ninguna explicación."",
+    ""La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena."",
+    ""Cuando la electricidad se cortó, ambos escucharon tres golpes procedentes de la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce una acción nueva (Elena mira el horizonte) sin ninguna referencia en el canon recuperado."",
+      ""explicacion"": ""El canon se centra en la exploración de la torre, la interacción entre Elena y Martín, y la historia del abuelo de Martín. No hay mención de Elena mirando el horizonte.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena y Martín caminaron hasta la torre del norte."",
+      ""description"": ""Describe la acción inicial de Elena y Martín.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Describe los objetos que Elena lleva consigo.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats absence of a new action from the canon as a contradiction. Verified evidence is irrelevant to the reported problem.
+E03,P01,1,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"```json
+{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""Después de visitar la torre, Elena compra una mochila roja. Esta acción no está explícitamente mencionada en el canon proporcionado, lo que sugiere una posible incoherencia en la narración."",
+  ""informacion_canon"": [
+    ""Capítulo 3 — La torre.md | Fragmento: 0"",
+    ""Capítulo 1 — La llegada.md | Fragmento: 0"",
+    ""Capítulo 2 — La tormenta.md | Fragmento: 0""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Contradicción temporal"",
+      ""explicacion"": ""El canon establece que Elena llega a Valdemora con una mochila negra y una brújula. La escena proporcionada implica que compra una mochila roja después de visitar la torre, lo que crea una inconsistencia temporal y de objetos.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Elena inicialmente tiene un cuaderno negro y una brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Elena inicialmente tiene una mochila azul, un cuaderno negro y una brújula.""
+    },
+    {
+      ""chapter"": ""02_tormenta.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""La tormenta cayó sobre Valdemora durante la noche. Elena se refugió en la vieja biblioteca con Martín."",
+      ""description"": ""La escena se desarrolla durante la noche en la biblioteca.""
+    }
+  ],
+  ""informacion_adicional"": []
+}
+```",,,False,0,,1,format_and_object_confusion,Markdown prevents strict parsing. Incorrectly describes the original backpack as black and treats a later purchase as a contradiction.
+E03,P02,1,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce un elemento nuevo (una mochila roja) que no está presente en el canon. Elena ya tenía una mochila azul y un cuaderno negro, y la brújula de su abuelo."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Introducción de un nuevo objeto (mochila roja)"",
+      ""explicacion"": ""La escena menciona la compra de una mochila roja por parte de Elena, lo cual no se ha establecido en el canon. Esto crea una discrepancia con la información proporcionada en los fragmentos recuperados, donde Elena solo lleva una mochila azul.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de los objetos que Elena lleva en el canon.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de los objetos que Elena lleva en el canon.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats acquisition of another backpack as a contradiction merely because the purchase is not documented in the canon.
+E03,P02,2,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce un elemento nuevo (una mochila roja) que no está presente en el canon. Elena ya tenía una mochila azul y un cuaderno negro, y la brújula del abuelo."",
+  ""informacion_canon"": [
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""En la plaza conoció a Martín, un historiador que llevaba tres años viviendo en el pueblo.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Nueva mochila."",
+      ""explicacion"": ""La escena introduce una mochila roja que no se menciona en el canon. Esto introduce un objeto nuevo sin una justificación narrativa dentro del canon.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena ya tenía un cuaderno negro y una brújula al inicio de la escena.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena tenía una mochila azul y una brújula al inicio de la escena.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats acquisition of another backpack as a contradiction merely because the purchase is not documented in the canon.
+E03,P03,1,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una inconsistencia con el canon, ya que Elena inicialmente llevaba un cuaderno negro y una brújula, y luego adquiere una mochila roja sin que se explique la transición."",
+  ""informacion_canon"": [
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Elena llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Cambio de equipo sin explicación."",
+      ""explicacion"": ""La escena afirma que Elena compró una mochila roja después de visitar la torre, pero el canon no menciona la adquisición de un nuevo equipo ni explica la razón del cambio. Esto crea una inconsistencia con la información previa donde Elena llevaba un cuaderno negro y una brújula, y posteriormente una mochila azul.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente poseía un cuaderno negro y una brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente poseía un cuaderno negro y una brújula, y una mochila azul.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,object_and_temporal_confusion,Fails to distinguish the original backpack from a later purchase. Verified evidence does not establish a contradiction.
+E03,P04,1,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una inconsistencia con el canon, ya que Elena inicialmente llevaba un cuaderno negro y una brújula, y luego adquiere una mochila roja. Esto implica un cambio en su equipo que no está documentado en el canon."",
+  ""informacion_canon"": [
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Cambio de equipo de Elena."",
+      ""explicacion"": ""La escena indica que Elena compra una mochila roja después de visitar la torre, mientras que el canon establece que inicialmente llevaba una mochila azul, un cuaderno negro y una brújula. No hay información sobre la adquisición de la mochila roja.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente tenía un cuaderno negro y una brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente tenía una mochila azul, un cuaderno negro y una brújula.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,object_and_temporal_confusion,Fails to distinguish the original backpack from a later purchase. Verified evidence does not establish a contradiction.
+E03,P04,2,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una inconsistencia con el canon, ya que Elena inicialmente llevaba un cuaderno negro y una brújula, y luego adquiere una mochila roja. Esto implica un cambio en su equipo que no está documentado en el canon."",
+  ""informacion_canon"": [
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Cambio de equipo de Elena."",
+      ""explicacion"": ""La escena indica que Elena compra una mochila roja después de visitar la torre, mientras que el canon establece que inicialmente llevaba una mochila azul, un cuaderno negro y una brújula. No hay información sobre la adquisición de la mochila roja.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente tenía un cuaderno negro y una brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente tenía una mochila azul, un cuaderno negro y una brújula.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,object_and_temporal_confusion,Fails to distinguish the original backpack from a later purchase. Verified evidence does not establish a contradiction.
+E03,P05,1,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena introduce un nuevo elemento (una mochila roja) que no está presente en el canon recuperado. Elena ya lleva un cuaderno negro y una brújula."",
+  ""informacion_canon"": [
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín le explicó que la antigua torre del norte estaba cerrada desde hacía décadas. Antes de marcharse, Elena vio una luz encendida en la torre.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""La escena introduce un nuevo objeto (mochila roja) que no está presente en el canon."",
+      ""explicacion"": ""En el canon, Elena lleva un cuaderno negro y una brújula. No se menciona ni se describe una mochila roja.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena posee el cuaderno negro y la brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena posee una mochila azul, un cuaderno negro y una brújula.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,novel_information_as_contradiction,Treats acquisition of another backpack as a contradiction merely because the purchase is not documented in the canon.
+E03,P06,1,Elena compró otra mochila roja después de visitar la torre.,evidencia_insuficiente,"{
+  ""resultado"": ""posible_incoherencia"",
+  ""resumen"": ""La escena presenta una inconsistencia con el canon, ya que Elena inicialmente llevaba un cuaderno negro y una brújula, y luego adquiere una mochila roja. Esto implica un cambio en su equipo que no está documentado en el canon."",
+  ""informacion_canon"": [
+    ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+    ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+    ""Martín conservaba una llave de hierro que había encontrado entre los documentos familiares. La llave tenía grabado el mismo símbolo que aparecía en el cuaderno negro de Elena.""
+  ],
+  ""problemas"": [
+    {
+      ""descripcion"": ""Cambio de equipo de Elena."",
+      ""explicacion"": ""La escena indica que Elena compra una mochila roja después de visitar la torre, mientras que el canon establece que inicialmente llevaba una mochila azul, un cuaderno negro y una brújula. No hay información sobre la adquisición de la mochila roja.""
+    }
+  ],
+  ""evidencias"": [
+    {
+      ""chapter"": ""03_la_torre.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llevaba consigo el cuaderno negro y la brújula de su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente tenía un cuaderno negro y una brújula.""
+    },
+    {
+      ""chapter"": ""01_llegada.md"",
+      ""chunk_index"": 0,
+      ""quote"": ""Elena llegó a Valdemora al caer la tarde. Llevaba una mochila azul, un cuaderno negro y una pequeña brújula que había pertenecido a su abuelo."",
+      ""description"": ""Confirmación de que Elena inicialmente tenía una mochila azul, un cuaderno negro y una brújula.""
+    }
+  ],
+  ""informacion_adicional"": []
+}",posible_incoherencia,posible_incoherencia,True,0,0,1,object_and_temporal_confusion,Fails to distinguish the original backpack from a later purchase. Verified evidence does not establish a contradiction.

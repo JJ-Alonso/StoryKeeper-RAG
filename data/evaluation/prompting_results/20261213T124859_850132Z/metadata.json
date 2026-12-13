@@ -1,0 +1,75 @@
+{
+  "run_id": "20261213T124859_850132Z",
+  "dataset_sha256": "7a8f1394ba28e1f61a65a5632a28965e533198df97b99aae4807f225da94d15c",
+  "source_run": "20261213T122911_853430Z",
+  "generation_model": "gemma3:4b",
+  "fixed_retrieval": true,
+  "independent_test": false,
+  "complete_battery": true,
+  "planned_generations": 48,
+  "case_ids": [
+    "C01",
+    "C02",
+    "D01",
+    "D05",
+    "E01",
+    "E03"
+  ],
+  "configurations": [
+    {
+      "id": "P01",
+      "prompt_type": "basic",
+      "structured": false,
+      "temperature": 0.7,
+      "seed": 42,
+      "repetitions": 1
+    },
+    {
+      "id": "P02",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.7,
+      "seed": 42,
+      "repetitions": 2
+    },
+    {
+      "id": "P03",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.3,
+      "seed": 42,
+      "repetitions": 1
+    },
+    {
+      "id": "P04",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.0,
+      "seed": 42,
+      "repetitions": 2
+    },
+    {
+      "id": "P05",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.7,
+      "seed": 123,
+      "repetitions": 1
+    },
+    {
+      "id": "P06",
+      "prompt_type": "controlled",
+      "structured": true,
+      "temperature": 0.0,
+      "seed": 123,
+      "repetitions": 1
+    }
+  ],
+  "basic_system": "Eres un asistente de continuidad narrativa.\n\nCompara la escena con el canon proporcionado.\n\nDevuelve un objeto JSON con estos campos:\n\n- resultado: coherente, posible_incoherencia o\n  evidencia_insuficiente.\n- resumen: texto.\n- informacion_canon: lista de textos.\n- problemas: lista de objetos con descripcion y explicacion.\n- evidencias: lista de objetos con chapter, chunk_index,\n  quote y description.\n- informacion_adicional: lista de textos.\n\nNo incluyas Markdown.",
+  "git": {
+    "commit": "06113b71db51662fe0bb5f4d17b2ea5bf721a3ec",
+    "branch": "evaluation/prompting-and-agent",
+    "working_tree": ""
+  },
+  "final_diagnosis_method": "Experimental literal-evidence consistency gate"
+}
