@@ -1,0 +1,10 @@
+# Preserve exact bytes of datasets and experimental artifacts.
+# SHA-256 integrity checks depend on their original representation.
+data/** -text
+
+# Binary artifacts.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.joblib binary
